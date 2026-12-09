@@ -150,7 +150,7 @@ FOOTER = f"""  <footer class="site-footer">
       <div class="footer-col"><h4>Account</h4><a href="{LOGIN}">Log in</a><a href="{APP}/privacy">Privacy</a><a href="/data-deletion.html">Data deletion</a><a href="{APP}/terms">Terms</a></div>
       <div class="footer-col"><h4>Support</h4><a href="/help/">Help center</a><a href="{SUPPORT}">Contact Sync Socials</a><a href="/referral.html">Referral Program</a></div>
     </div>
-    <div class="container footer-bottom"><span>© <span id="year">2026</span> Sync Socials. All rights reserved.</span><div class="theme-toggle-wrap"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">🌙</button></div></div>
+    <div class="container footer-bottom"><span>© <span id="year">2026</span> Sync Socials, operated by Evolve AI LLC. All rights reserved.</span><div class="theme-toggle-wrap"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">🌙</button></div></div>
   </footer>
   <script src="/script.js?v={SCRIPT_VERSION}"></script>
   <script src="/sky.js?v={SKY_VERSION}" defer></script>
