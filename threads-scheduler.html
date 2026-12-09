@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Threads Scheduler | Schedule Threads Posts</title>
-  <meta name="description" content="Schedule Threads posts where your workspace has access. Text up to 500 characters, up to 10 images, or a video, from one calendar." />
+  <meta name="description" content="Schedule Threads posts with Sync Socials. Text up to 500 characters, up to 10 images, or a video, from one calendar." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sync Socials" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Threads Scheduler | Schedule Threads Posts" />
-  <meta property="og:description" content="Schedule Threads posts where your workspace has access. Text up to 500 characters, up to 10 images, or a video, from one calendar." />
+  <meta property="og:description" content="Schedule Threads posts with Sync Socials. Text up to 500 characters, up to 10 images, or a video, from one calendar." />
   <meta property="og:url" content="https://sync-socials.com/threads-scheduler.html" />
   <meta property="og:image" content="https://sync-socials.com/assets/og-home-v3.png" />
   <meta property="og:image:secure_url" content="https://sync-socials.com/assets/og-home-v3.png" />
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@syncyoursocials" />
   <meta name="twitter:title" content="Threads Scheduler | Schedule Threads Posts" />
-  <meta name="twitter:description" content="Schedule Threads posts where your workspace has access. Text up to 500 characters, up to 10 images, or a video, from one calendar." />
+  <meta name="twitter:description" content="Schedule Threads posts with Sync Socials. Text up to 500 characters, up to 10 images, or a video, from one calendar." />
   <meta name="twitter:image" content="https://sync-socials.com/assets/og-home-v3.png" />
   <meta name="twitter:image:alt" content="Sync Socials: schedule once, publish everywhere." />
   <link rel="canonical" href="https://sync-socials.com/threads-scheduler.html" />
@@ -42,7 +42,7 @@
         "@id": "https://sync-socials.com/threads-scheduler.html",
         "url": "https://sync-socials.com/threads-scheduler.html",
         "name": "Threads Scheduler | Schedule Threads Posts",
-        "description": "Schedule Threads posts where your workspace has access. Text up to 500 characters, up to 10 images, or a video, from one calendar.",
+        "description": "Schedule Threads posts with Sync Socials. Text up to 500 characters, up to 10 images, or a video, from one calendar.",
         "inLanguage": "en-US",
         "isPartOf": { "@id": "https://sync-socials.com/#website" },
         "about": { "@id": "https://sync-socials.com/#software" },
@@ -75,7 +75,7 @@
             "name": "Can every workspace schedule Threads posts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Threads connects through Meta sign-in where your workspace has access. If the Threads card is not in Connections yet, access is still being enabled for that workspace. Email contact@sync-socials.com and support can switch it on."
+              "text": "Yes. Threads is live for every workspace. Open Connections, choose Connect Threads, and sign in with the Instagram account that owns the Threads profile. A free workspace can connect one Threads account and save drafts."
             }
           },
           {
@@ -107,7 +107,7 @@
             "name": "Can ChatGPT or Claude schedule Threads posts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The ChatGPT app and the Claude plugin list Threads for workspaces where Threads access is enabled, after the account is connected. A free workspace can save drafts. Scheduling starts the 7-day trial. The MCP server guide does not list Threads as an API-key destination. Confirm the account in your workspace before you rely on an API-key agent."
+              "text": "Yes, once the Threads account is connected in Connections. The ChatGPT app, the Claude plugin and API-key agents on the MCP server can all draft and schedule Threads posts. A free workspace can save drafts. Scheduling starts the 7-day trial."
             }
           },
           {
@@ -167,10 +167,9 @@
             <a class="btn btn-outline" href="help/connect-threads-bluesky.html">Threads setup guide</a>
           </div>
         </div>
-        <!-- VERIFY: Homepage and llms.txt list Threads as a live destination. help/connect-threads-bluesky.html says the Threads card may be absent until access is enabled for the workspace. This page uses the help-center wording. -->
         <aside class="availability-notice" aria-label="Threads availability">
-          <strong>Threads is available where your workspace has access.</strong>
-          If the Threads card is not shown in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fconnections">Connections</a> yet, access is still being enabled for this workspace. Email <a href="mailto:contact@sync-socials.com">contact@sync-socials.com</a> and support can switch it on.
+          <strong>Threads is live for every workspace.</strong>
+          Connect it through Meta sign-in in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fconnections">Connections</a>.
         </aside>
       </div>
     </section>
@@ -215,13 +214,12 @@
 
         <section id="ai">
           <h2>Draft and schedule Threads with an assistant</h2>
-          <p>The <a href="chatgpt.html">ChatGPT app</a> and the <a href="claude.html">Claude plugin</a> list Threads for workspaces where Threads access is enabled. Connect Threads in Connections before you ask an assistant to schedule it. Connecting the assistant does not connect Threads.</p>
-          <!-- VERIFY: social-media-mcp-server.html says Threads is absent from the public agent README platform table, so that page does not claim Threads works through the API-key MCP server. This page repeats that limit. -->
-          <p>The <a href="social-media-mcp-server.html">MCP server guide</a> does not list Threads as an API-key destination. Confirm the accounts in your workspace before you rely on an API-key agent to post there. ChatGPT and Claude Chat or Cowork use account authorization and do not need an API key.</p>
+          <p>The <a href="chatgpt.html">ChatGPT app</a> and the <a href="claude.html">Claude plugin</a> can draft and schedule Threads posts once the account is connected. Connect Threads in Connections before you ask an assistant to schedule it. Connecting the assistant does not connect Threads.</p>
+          <p>API-key agents such as Codex, Claude Code and OpenClaw can post to Threads through the <a href="social-media-mcp-server.html">MCP server</a>. ChatGPT and Claude Chat or Cowork use account authorization and do not need an API key.</p>
           <p>A free workspace can save drafts. Scheduling and publishing start the 7-day trial. Ask the assistant to keep the caption within 500 characters, including hashtags.</p>
           <blockquote>Save this caption as an untargeted Sync Socials draft: “A small update that makes the everyday easier.” Name it “Threads draft.” Do not schedule or publish it.</blockquote>
           <blockquote>Schedule my approved “Threads draft” to the Threads account I selected on October 15, 2026, at 2:30 p.m. America/New_York. Keep the caption within 500 characters, including hashtags. Keep the media unchanged. Show me the saved schedule.</blockquote>
-          <p>Claude uses existing images and videos. It does not generate images, footage, speech, or music. Text concepts need a workspace AI provider and use that provider's allowance. Content Studio can save a caption and hashtags as a draft. Nothing is scheduled until you approve it. See <a href="help/content-studio-and-ai-keys.html">Content Studio and your own AI key</a> and the <a href="ai-social-media-agent.html">agent overview</a>.</p>
+          <p>Claude uses existing images and videos, and can make template videos that Sync Socials draws from a script you approve. It does not generate images, footage, speech, or music with AI models. Text concepts need a workspace AI provider and use that provider's allowance. Content Studio can save a caption and hashtags as a draft. Nothing is scheduled until you approve it. See <a href="help/content-studio-and-ai-keys.html">Content Studio and your own AI key</a> and the <a href="ai-social-media-agent.html">agent overview</a>.</p>
         </section>
 
         <section id="plans">
@@ -241,7 +239,7 @@
           <div class="faq-list">
             <details class="faq-item">
               <summary>Can every workspace schedule Threads posts?<span class="chev"></span></summary>
-              <div class="faq-a"><p>Threads connects through Meta sign-in where your workspace has access. If the Threads card is not in Connections yet, access is still being enabled for that workspace. Email contact@sync-socials.com and support can switch it on.</p></div>
+              <div class="faq-a"><p>Yes. Threads is live for every workspace. Open Connections, choose Connect Threads, and sign in with the Instagram account that owns the Threads profile. A free workspace can connect one Threads account and save drafts.</p></div>
             </details>
             <details class="faq-item">
               <summary>How do I schedule a Threads post?<span class="chev"></span></summary>
@@ -257,7 +255,7 @@
             </details>
             <details class="faq-item">
               <summary>Can ChatGPT or Claude schedule Threads posts?<span class="chev"></span></summary>
-              <div class="faq-a"><p>The ChatGPT app and the Claude plugin list Threads for workspaces where Threads access is enabled, after the account is connected. A free workspace can save drafts. Scheduling starts the 7-day trial. The MCP server guide does not list Threads as an API-key destination. Confirm the account in your workspace before you rely on an API-key agent.</p></div>
+              <div class="faq-a"><p>Yes, once the Threads account is connected in Connections. The ChatGPT app, the Claude plugin and API-key agents on the MCP server can all draft and schedule Threads posts. A free workspace can save drafts. Scheduling starts the 7-day trial.</p></div>
             </details>
             <details class="faq-item">
               <summary>How much does it cost to schedule Threads posts?<span class="chev"></span></summary>

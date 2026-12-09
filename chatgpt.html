@@ -100,7 +100,15 @@
             "name": "Which social platforms can ChatGPT post to?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Facebook Pages, linked Instagram professional accounts, TikTok, YouTube, LinkedIn personal profiles, Bluesky, Telegram, Discord and Slack, plus X/Twitter on an active paid Growth plan. Threads is available in workspaces where Threads access is enabled. Pinterest and LinkedIn company pages are not supported."
+              "text": "Facebook Pages, linked Instagram professional accounts, Threads, TikTok, YouTube, LinkedIn personal profiles, Bluesky, Telegram, Discord and Slack, plus X/Twitter on an active paid Growth plan. Pinterest and LinkedIn company pages are not supported."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can ChatGPT make videos for my posts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It can make template videos (Night Cam, Blueprint and Big Number), which Sync Socials draws from a script you approve with no footage needed. It can also assemble vertical videos from footage in your media library. Both start with the 7-day trial."
             }
           },
           {
@@ -162,7 +170,7 @@
         <div class="section-head">
           <p class="kicker">Published ChatGPT app</p>
           <h1>Schedule social media posts with ChatGPT</h1>
-          <p class="lead">Sync Socials is published as an app in ChatGPT. Connect it once, and you can ask ChatGPT to draft posts, schedule the ones you approve, and check whether they went out. You stay in the chat. The posts publish through the social accounts you have already connected.</p>
+          <p class="lead">Sync Socials is published as an app in ChatGPT. Connect it once, and you can ask ChatGPT to draft posts, make template videos, schedule the ones you approve, and check whether they went out. You stay in the chat. The posts publish through the social accounts you have already connected.</p>
           <div class="guide-actions">
             <a class="btn btn-primary" href="https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f">Open in ChatGPT</a>
             <a class="btn btn-outline" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Start free</a>
@@ -194,7 +202,10 @@
             <li>Show your workspace, connected accounts and scheduled posts</li>
             <li>Save drafts, with or without a destination account</li>
             <li>Use images and video already in your media library</li>
+            <li>Make template videos (Night Cam, Blueprint and Big Number) from a script you approve, with no footage needed</li>
+            <li>Turn a website or brief into campaign concepts, and assemble vertical videos from your own footage</li>
             <li>Schedule an approved post for the date, time and timezone you name</li>
+            <li>Add a post to your posting queue, so it takes your next free slot</li>
             <li>Publish now, only when you ask it to</li>
             <li>Edit drafts, reschedule planned posts, or cancel a scheduled post before it goes out</li>
             <li>Check the delivery result after a post goes out</li>
@@ -234,6 +245,10 @@
           <h3>Adding media</h3>
           <p>Pick an asset already in your media library, upload through the dashboard, or give ChatGPT a downloadable HTTPS URL you are allowed to use. Files you attach in a ChatGPT conversation are not added to your Sync Socials media library automatically.</p>
           <p>Concept and media-generation features may need an AI provider configured in your workspace, billed separately by that provider. Generation can run asynchronously; check the saved post for completion before scheduling it. See <a href="help/content-studio-and-ai-keys.html">Content Studio and your own AI key</a>.</p>
+          <h3>Template videos</h3>
+          <p>Template videos are short vertical videos that Sync Socials draws from a script, in your brand's name and accent colour. There are three to start: Night Cam (a scenario told as security footage), Blueprint (your product or process as a technical drawing) and Big Number (one question, answered one number at a time). They need no footage and no separate AI key. ChatGPT writes the script, shows it to you, and renders only after you approve it. The finished video is saved as a draft.</p>
+          <blockquote>Make a Big Number template video from this stat: “62% of our customers reorder within 30 days.” Show me the script first. After I approve it, render it and save it as a draft. Do not schedule or publish it.</blockquote>
+          <p>Rendering starts with the 7-day trial and uses your workspace's production allowance.</p>
         </section>
 
         <section id="publishing">
@@ -241,6 +256,9 @@
           <p>When you are ready, name the exact post, the destination accounts, the date, the time and the timezone. Include any privacy or disclosure choice the platform asks for. See <a href="help/schedule-and-publish.html">how scheduling and publishing work</a> and <a href="help/timezones.html">how timezones are applied</a>.</p>
           <blockquote>Schedule my approved “Product update draft” to the Facebook Page I selected on October 15, 2026, at 2:30 p.m. America/New_York. Keep the caption and media unchanged. Show me the saved schedule.</blockquote>
           <p>To publish now, ask ChatGPT to publish the selected post to the accounts you name. Saving a draft never publishes it.</p>
+          <h3>Use your posting queue</h3>
+          <p>If you have set weekly posting times under <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23posting-schedule">Settings → Posting schedule</a>, you can ask ChatGPT to add a post to your queue without naming a time. Sync Socials gives it the next free slot, and ChatGPT tells you the time it picked.</p>
+          <blockquote>Add my approved “Product update draft” to my posting queue for the Facebook Page I selected. Tell me which slot it gets.</blockquote>
           <h3>After it is scheduled</h3>
           <p>Check the delivery result. Queued or processing does not mean a post is live. You can reschedule or cancel a scheduled post before delivery. Canceling a Sync Socials post does not remove a post that has already gone out on a social network.</p>
         </section>
@@ -273,10 +291,9 @@
                   <th scope="row"><a href="help/connect-linkedin.html">LinkedIn</a></th>
                   <td>Personal profiles. Company pages are not supported.</td>
                 </tr>
-                <!-- VERIFY: Homepage and llms.txt list Threads as live. help/connect-threads-bluesky.html says the Threads card is shown only where access is enabled for the workspace. This row uses the more limited help-center wording. -->
                 <tr>
                   <th scope="row"><a href="help/connect-threads-bluesky.html">Threads</a></th>
-                  <td>Available in workspaces where Threads access is enabled. If the Threads card is not shown in Connections yet, access is still being enabled for that workspace.</td>
+                  <td>Live. Connects through Meta sign-in. Text up to 500 characters, up to 10 images, or a video.</td>
                 </tr>
                 <tr>
                   <th scope="row"><a href="help/connect-threads-bluesky.html">Bluesky</a></th>
@@ -311,7 +328,7 @@
                 </tr>
                 <tr>
                   <th scope="row">7-day trial, then Growth</th>
-                  <td>Scheduling, publishing, campaign concepts and video production. The trial needs a card and costs $0 today, then $19.95/month ($199.50/year) unless you cancel first. Unlimited scheduling, no per-post fees, up to 20 accounts per platform.</td>
+                  <td>Scheduling, publishing, campaign concepts, template videos and video production. The trial needs a card and costs $0 today, then $19.95/month ($199.50/year) unless you cancel first. Unlimited scheduling, no per-post fees, up to 20 accounts per platform.</td>
                 </tr>
                 <tr>
                   <th scope="row">Agency</th>
@@ -320,7 +337,7 @@
               </tbody>
             </table>
           </div>
-          <p>On a free workspace, ChatGPT can show your workspace and connected accounts, use your media library, and save drafts. Scheduling, publishing, Viral Machine concepts, and video production start with the 7-day trial, and ChatGPT gives you the link when you ask for one of them.</p>
+          <p>On a free workspace, ChatGPT can show your workspace and connected accounts, use your media library, and save drafts. Scheduling, publishing, Viral Machine concepts, template videos, and video production start with the 7-day trial, and ChatGPT gives you the link when you ask for one of them.</p>
           <p>Your ChatGPT plan is separate from your Sync Socials plan. Concept and media-generation features may need an AI provider configured in your workspace, billed separately by that provider. See <a href="help/billing-trial-and-cancellation.html">billing, the trial, and cancellation</a>.</p>
         </section>
 
@@ -359,8 +376,11 @@
             </details>
             <details class="faq-item">
               <summary>Which social platforms can ChatGPT post to?<span class="chev"></span></summary>
-              <!-- VERIFY: Same Threads wording as the destination table. Homepage and llms.txt say Threads is live; this answer says access is enabled per workspace. -->
-              <div class="faq-a"><p>Facebook Pages, linked Instagram professional accounts, TikTok, YouTube, LinkedIn personal profiles, Bluesky, Telegram, Discord and Slack, plus X/Twitter on an active paid Growth plan. Threads is available in workspaces where Threads access is enabled. Pinterest and LinkedIn company pages are not supported.</p></div>
+              <div class="faq-a"><p>Facebook Pages, linked Instagram professional accounts, Threads, TikTok, YouTube, LinkedIn personal profiles, Bluesky, Telegram, Discord and Slack, plus X/Twitter on an active paid Growth plan. Pinterest and LinkedIn company pages are not supported.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Can ChatGPT make videos for my posts?<span class="chev"></span></summary>
+              <div class="faq-a"><p>Yes. It can make template videos (Night Cam, Blueprint and Big Number), which Sync Socials draws from a script you approve with no footage needed. It can also assemble vertical videos from footage in your media library. Both start with the 7-day trial.</p></div>
             </details>
             <details class="faq-item">
               <summary>Will ChatGPT post without my approval?<span class="chev"></span></summary>

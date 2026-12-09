@@ -387,7 +387,6 @@ page(
   <li>Hashtags count toward the 500 characters.</li>
   <li>The connection lasts about 60 days and renews itself while you keep using it; if it shows <strong>Needs reconnect</strong>, connect again.</li>
 </ul>
-<p>If the Threads card isn't shown in Connections yet, Threads access is still being enabled for this workspace; email support and we'll switch it on.</p>
 """),
         ("bluesky", "Bluesky", f"""
 <ol>
@@ -674,7 +673,7 @@ page(
     kicker="Agents",
     title="Use Sync Socials from ChatGPT, Claude, or any MCP agent",
     description="Connect the published ChatGPT app or Claude plugin, or use the hosted MCP server with an API key from Codex, Claude Code, OpenClaw, and other clients.",
-    lead="Your agent can upload media, draft, schedule, publish, and check delivery, limited to the workspace you approve.",
+    lead="Your agent can upload media, draft, make template videos, schedule, publish, and check delivery, limited to the workspace you approve.",
     sections=[
         ("options", "Three ways to connect", """
 <ul>
@@ -690,6 +689,7 @@ page(
 <ul>
   <li>It works only inside the workspace you approved and only with accounts already connected in Connections. Agent access does not connect social accounts for you.</li>
   <li>Scheduling and publishing happen only when you ask. Drafts can be saved without a destination.</li>
+  <li>It can make template videos (Night Cam, Blueprint, and Big Number) from a script you approve, and add a post to your posting queue so it takes the next free slot.</li>
   <li>Disconnect an agent any time from Settings → Connected agents. Scheduled posts stay in the queue.</li>
 </ul>
 """),

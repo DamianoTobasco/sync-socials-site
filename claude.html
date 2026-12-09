@@ -100,7 +100,7 @@
             "name": "Can Claude create images or videos for my posts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The Claude connector works with images and videos you already have in your media library. It can write captions and text campaign ideas."
+              "text": "It can make template videos: short animated videos that Sync Socials draws from a script you approve, with no footage needed. It can also assemble a video from footage in your media library, and write captions and text campaign ideas. It does not generate images, footage, speech or music with AI models."
             }
           },
           {
@@ -116,7 +116,7 @@
             "name": "Which social platforms can Claude post to?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "TikTok, YouTube, LinkedIn personal profiles, Facebook Pages, linked Instagram professional accounts, Bluesky, Telegram, Discord and Slack. Threads is available in workspaces where Threads access is enabled. X/Twitter is live in Sync Socials on an active paid Growth plan, but the published Claude plugin's X instructions are awaiting an update, so use the dashboard for X for now. Pinterest and LinkedIn company pages are not supported."
+              "text": "TikTok, YouTube, LinkedIn personal profiles, Facebook Pages, linked Instagram professional accounts, Threads, Bluesky, Telegram, Discord and Slack. X/Twitter is live in Sync Socials on an active paid Growth plan, but the published Claude plugin's X instructions are awaiting an update, so use the dashboard for X for now. Pinterest and LinkedIn company pages are not supported."
             }
           }
         ]
@@ -162,7 +162,7 @@
         <div class="section-head">
           <p class="kicker">Claude Chat &amp; Cowork</p>
           <h1>Schedule social media posts with Claude</h1>
-          <p class="lead">Sync Socials has a plugin for Claude Chat and Cowork. Connect your workspace, and you can ask Claude to review your accounts, work with media you have already uploaded, save drafts, and schedule the posts you approve.</p>
+          <p class="lead">Sync Socials has a plugin for Claude Chat and Cowork. Connect your workspace, and you can ask Claude to review your accounts, work with media you have already uploaded, make template videos, save drafts, and schedule the posts you approve.</p>
           <div class="guide-actions">
             <a class="btn btn-primary" href="https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory">View Claude plugin</a>
             <a class="btn btn-outline" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Start free</a>
@@ -198,11 +198,14 @@
             <li>Browse your media library and attach existing images and video</li>
             <li>Save a caption as a draft, with or without a destination</li>
             <li>Write text campaign ideas from your business brief (needs an AI provider configured in Sync Socials)</li>
+            <li>Make template videos (Night Cam, Blueprint and Big Number) from a script you approve, with no footage needed</li>
+            <li>Assemble a short vertical video from footage already in your media library</li>
             <li>Schedule or publish a post you have approved</li>
+            <li>Add a post to your posting queue, so it takes your next free slot</li>
             <li>Edit drafts, reschedule planned posts, or cancel a scheduled post before it goes out</li>
             <li>Check the delivery result</li>
           </ul>
-          <p>The Claude connector uses images and videos you already have. It does not generate images, video footage, speech or music. Text ideas and captions are supported.</p>
+          <p>Template videos are drawn by Sync Socials from a script you approve. Other videos are assembled from footage you already have. The Claude connector does not generate images, video footage, speech or music with AI models. Text ideas and captions are supported.</p>
         </section>
 
         <section id="requirements">
@@ -239,6 +242,10 @@
           <p>With an AI provider configured in your workspace (Viral Studio → Configure), Claude can write text ideas for review. See <a href="help/content-studio-and-ai-keys.html">Content Studio and your own AI key</a>.</p>
           <blockquote>Use my business brief to generate three campaign concepts in Sync Socials. Show me the hooks and captions for review. Do not produce media, schedule, or publish anything.</blockquote>
           <p>Concept generation can analyze and save a brand profile. It returns text ideas for review. Ask Claude to save the ones you like as drafts. Files attached in a Claude conversation are not added to your media library. Upload through the dashboard or give a downloadable HTTPS URL you are allowed to use. The hosted connector cannot read a file path on your computer.</p>
+          <h3>Template videos</h3>
+          <p>Template videos are short vertical videos that Sync Socials draws from a script, in your brand's name and accent colour. There are three to start: Night Cam (a scenario told as security footage), Blueprint (your product or process as a technical drawing) and Big Number (one question, answered one number at a time). They need no footage and no separate AI key. Claude writes the script, shows it to you, and renders only after you approve it. The finished video is saved as a draft.</p>
+          <blockquote>Make a Big Number template video from this stat: “62% of our customers reorder within 30 days.” Show me the script first. After I approve it, render it and save it as a draft. Do not schedule or publish it.</blockquote>
+          <p>Rendering starts with the 7-day trial and uses your workspace's production allowance.</p>
         </section>
 
         <section id="publishing">
@@ -246,6 +253,9 @@
           <p>Name the exact draft, the destination accounts, the date, the time and the timezone. Review the caption, media and any platform privacy or disclosure choices first. See <a href="help/schedule-and-publish.html">how scheduling and publishing work</a> and <a href="help/timezones.html">how timezones are applied</a>.</p>
           <blockquote>Schedule the approved “Product update draft” to the account I selected on October 15, 2026, at 2:30 p.m. America/New_York. Keep its approved caption and media unchanged. Show me the saved schedule afterward.</blockquote>
           <p>To publish now, ask Claude to publish the approved post to the accounts you name. Saving a draft never publishes. Claude may ask you to confirm a tool action before it changes anything.</p>
+          <h3>Use your posting queue</h3>
+          <p>If you have set weekly posting times under <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23posting-schedule">Settings → Posting schedule</a>, you can ask Claude to add a post to your queue without naming a time. Sync Socials gives it the next free slot, and Claude tells you the time it picked.</p>
+          <blockquote>Add my approved “Product update draft” to my posting queue for the account I selected. Tell me which slot it gets.</blockquote>
           <h3>After it is scheduled</h3>
           <p>Check the delivery result. Queued or processing is not necessarily live. If one destination reports an error, review it before retrying. Canceling deletes the queued Sync Socials post; it does not remove content already published on a social network.</p>
         </section>
@@ -278,10 +288,9 @@
                   <th scope="row"><a href="help/connect-threads-bluesky.html">Bluesky</a>, <a href="help/connect-telegram-discord-slack.html">Telegram, Discord, Slack</a></th>
                   <td>Live. Bluesky connects with an app password. Telegram uses a bot token; Discord and Slack use channel webhooks.</td>
                 </tr>
-                <!-- VERIFY: Homepage and llms.txt list Threads as live. This page keeps the existing limit: Threads is available only in workspaces where access is enabled. -->
                 <tr>
                   <th scope="row"><a href="help/connect-threads-bluesky.html">Threads</a></th>
-                  <td>Available in workspaces where Threads access is enabled. If the Threads card is not shown in Connections yet, access is still being enabled for that workspace.</td>
+                  <td>Live. Connects through Meta sign-in. Text up to 500 characters, up to 10 images, or a video.</td>
                 </tr>
                 <!-- VERIFY: llms.txt says X is live on active paid Growth. claude.html and llms.txt also say the published Claude plugin's X instructions are awaiting an update, so this page still points X publishing to the dashboard. -->
                 <tr>
@@ -315,12 +324,12 @@
                 </tr>
                 <tr>
                   <th scope="row">7-day trial, then Growth</th>
-                  <td>Scheduling, publishing, campaign concepts and video production. The trial needs a card and costs $0 today, then $19.95/month ($199.50/year) unless you cancel first.</td>
+                  <td>Scheduling, publishing, campaign concepts, template videos and video production. The trial needs a card and costs $0 today, then $19.95/month ($199.50/year) unless you cancel first.</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p>Scheduling, publishing, campaign concepts, and video production start with the 7-day trial, and Claude gives you the link when you ask for one of them. Connector requests, uploads, and production use your workspace allowances. See <a href="help/billing-trial-and-cancellation.html">billing, the trial, and cancellation</a>.</p>
+          <p>Scheduling, publishing, campaign concepts, template videos, and video production start with the 7-day trial, and Claude gives you the link when you ask for one of them. Connector requests, uploads, and production use your workspace allowances. See <a href="help/billing-trial-and-cancellation.html">billing, the trial, and cancellation</a>.</p>
         </section>
 
         <section id="access">
@@ -373,7 +382,7 @@
             </details>
             <details class="faq-item">
               <summary>Can Claude create images or videos for my posts?<span class="chev"></span></summary>
-              <div class="faq-a"><p>No. The Claude connector works with images and videos you already have in your media library. It can write captions and text campaign ideas.</p></div>
+              <div class="faq-a"><p>It can make template videos: short animated videos that Sync Socials draws from a script you approve, with no footage needed. It can also assemble a video from footage in your media library, and write captions and text campaign ideas. It does not generate images, footage, speech or music with AI models.</p></div>
             </details>
             <details class="faq-item">
               <summary>Is it free to connect Claude to Sync Socials?<span class="chev"></span></summary>
@@ -381,8 +390,8 @@
             </details>
             <details class="faq-item">
               <summary>Which social platforms can Claude post to?<span class="chev"></span></summary>
-              <!-- VERIFY: Threads uses the per-workspace wording, and X through the Claude plugin still points to the dashboard. See the destination table above. -->
-              <div class="faq-a"><p>TikTok, YouTube, LinkedIn personal profiles, Facebook Pages, linked Instagram professional accounts, Bluesky, Telegram, Discord and Slack. Threads is available in workspaces where Threads access is enabled. X/Twitter is live in Sync Socials on an active paid Growth plan, but the published Claude plugin's X instructions are awaiting an update, so use the dashboard for X for now. Pinterest and LinkedIn company pages are not supported.</p></div>
+              <!-- VERIFY: X through the Claude plugin still points to the dashboard until the updated plugin is live. See the destination table above. -->
+              <div class="faq-a"><p>TikTok, YouTube, LinkedIn personal profiles, Facebook Pages, linked Instagram professional accounts, Threads, Bluesky, Telegram, Discord and Slack. X/Twitter is live in Sync Socials on an active paid Growth plan, but the published Claude plugin's X instructions are awaiting an update, so use the dashboard for X for now. Pinterest and LinkedIn company pages are not supported.</p></div>
             </details>
           </div>
         </section>
