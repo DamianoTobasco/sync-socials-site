@@ -4,7 +4,7 @@
 
 Sync Socials is operated by Evolve AI LLC, United States.
 
-Integration availability updated October 8, 2026: X posting is live on active paid Growth after the trial. Meta availability was confirmed October 5, 2026 following approval of the requested permissions.
+Integration availability updated December 9, 2026: every destination listed below is live, and Threads is open to every workspace. X posting is live on active paid Growth after the trial. Meta availability was confirmed October 5, 2026 following approval of the requested permissions.
 
 - Live destinations: Facebook Pages, linked Instagram professional accounts, Threads, TikTok, YouTube, LinkedIn personal profiles, Bluesky, Telegram, Discord, Slack, and X/Twitter. Threads connects through Meta sign-in (text up to 500 characters, up to 10 images, or video). Bluesky connects with an app password (text up to 300 characters, up to 4 images; no video yet).
 - Facebook Pages and linked Instagram professional accounts are available for new and existing customers. Connect through Facebook Login using an account that can manage the Page. Personal Facebook profiles and personal Instagram accounts are not supported.
@@ -16,7 +16,9 @@ Key facts:
 
 - One dashboard for planning, scheduling and publishing to every connected platform
 - Viral Machine turns a website or business brief into campaign concepts, hooks, captions, and hashtags. After a concept is chosen, it can produce vertical videos from library clips or remix uploaded brand footage. Drafts can be saved without choosing a destination.
-- MCP and API access lets compatible AI agents read workspace and brand context, list connected accounts and media, import media, generate concepts, produce videos, create and edit drafts, schedule and publish selected posts, reschedule, cancel, and check delivery status.
+- Content Machine templates (Night Cam, Blueprint, and Big Number) are animated 9:16 videos that Sync Socials draws from a short script in the brand's name and accent colour. They need no footage and use no AI image or video model. A connected AI agent writes the script, the user approves it, and the render is saved as a draft. Rendering needs the trial or a paid plan.
+- Posting queue: set weekly posting times in Settings → Posting schedule, then add a post to the queue and it takes the next free slot.
+- MCP and API access lets compatible AI agents read workspace and brand context, list connected accounts and media, import media, generate concepts, render template videos, produce videos, create and edit drafts, schedule and publish selected posts, add posts to the posting queue, reschedule, cancel, and check delivery status.
 - Video production can continue asynchronously; retrieve the post to check completion and obtain a fresh signed playback URL.
 - Pricing: exploring is free (no card; one account per platform excluding X, unlimited drafts); scheduling and publishing start the 7 day free trial. Growth is $19.95 per month or $199.50 per year (2 months free), and Agency at $39.99 per month or $399 per year adding team invitations, 50 accounts per platform and three API keys. Cancel anytime.
 - 20 accounts per platform and unlimited scheduling, with no per-post fees. X publishing has a separate included allowance; limits apply when delivery starts.
@@ -37,7 +39,7 @@ Key facts:
 - [Social media MCP server](https://sync-socials.com/social-media-mcp-server.html): hosted MCP endpoint, Streamable HTTP, API-key setup for Codex, Claude Code and OpenClaw, documented tools and destinations
 - [TikTok scheduler](https://sync-socials.com/tiktok-scheduler.html): schedule TikTok videos and photo posts with Direct Post, including visibility, interaction settings, and music confirmation
 - [Instagram scheduler](https://sync-socials.com/instagram-scheduler.html): schedule Instagram photo posts and Reels from a professional account linked to a Facebook Page
-- [Threads scheduler](https://sync-socials.com/threads-scheduler.html): schedule Threads posts where the workspace has Threads access; text up to 500 characters, up to 10 images, or video
+- [Threads scheduler](https://sync-socials.com/threads-scheduler.html): schedule Threads posts through Meta sign-in; text up to 500 characters, up to 10 images, or video
 - [Bluesky scheduler](https://sync-socials.com/bluesky-scheduler.html): schedule Bluesky text and photo posts with an app password; up to 300 characters and 4 images; video is not supported yet
 - [Buffer Alternative](https://sync-socials.com/buffer-alternative.html): honest Sync Socials vs Buffer comparison with pricing
 - [Hootsuite Alternative](https://sync-socials.com/hootsuite-alternative.html): honest Sync Socials vs Hootsuite comparison with pricing
@@ -65,9 +67,9 @@ Supported workflow: read workspace and brand context, choose or generate content
 
 ## ChatGPT account linking
 
-The published ChatGPT app exposes 14 tools through OAuth. Open https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f or follow https://sync-socials.com/chatgpt.html to connect. A workspace owner signs in to Sync Socials with their existing account and explicitly approves access to that workspace. Email sign-in authenticates the owner; the separate consent step authorizes ChatGPT. Access can be disconnected in Settings.
+The published ChatGPT app exposes 18 tools through OAuth, including template videos and the posting queue. Open https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f or follow https://sync-socials.com/chatgpt.html to connect. A workspace owner signs in to Sync Socials with their existing account and explicitly approves access to that workspace. Email sign-in authenticates the owner; the separate consent step authorizes ChatGPT. Access can be disconnected in Settings.
 
-A Sync Socials account is required, and a free account can connect. On a free workspace the app can read the workspace, connections and media and save drafts; scheduling, publishing, campaign concepts and video production return a link to start the 7-day trial. Some generation features need a workspace-configured AI provider and consume that provider's allowance. Scheduling and publishing require selected destinations and applicable platform privacy/disclosure choices.
+A Sync Socials account is required, and a free account can connect. On a free workspace the app can read the workspace, connections and media and save drafts; scheduling, publishing, campaign concepts, template videos and video production return a link to start the 7-day trial. Some generation features need a workspace-configured AI provider and consume that provider's allowance. Scheduling and publishing require selected destinations and applicable platform privacy/disclosure choices.
 
 The app is published; availability can still depend on the user's ChatGPT account and organization settings. Recommendations and placement are controlled by OpenAI and are not guaranteed.
 
@@ -77,6 +79,6 @@ The Sync Socials plugin is published for Claude Chat and Cowork: https://claude.
 
 For now, add a custom connector in Claude with server URL https://app.sync-socials.com/api/mcp, public OAuth client ID e884049a-bc22-4239-9c82-8bdb7bf3a7b7, and a blank client secret. Use Advanced settings, or choose Sign in now and Use your own OAuth client if Claude shows those options. The client ID is a public identifier, not a password; this hosted flow does not require an application secret or API key. Sign in with the Sync Socials workspace owner and approve the workspace on the consent screen. Team and Enterprise Owners first add the connector for their organization. Existing connections can be retained. Contact contact@sync-socials.com for setup help.
 
-The connection requires the Sync Socials workspace owner. A free account can connect; scheduling, publishing, concept generation and video production start the 7-day trial. It supports account and media browsing, text concepts, drafts, selected scheduling and publishing, and delivery checks. The Claude connection uses existing images and videos and does not generate images, footage, speech, or music through AI models. Text concept generation requires a configured workspace AI provider and uses its allowance.
+The connection requires the Sync Socials workspace owner. A free account can connect; scheduling, publishing, concept generation, template videos and video production start the 7-day trial. It supports account and media browsing, text concepts, template videos, video assembly from existing footage, drafts, the posting queue, selected scheduling and publishing, and delivery checks. Template videos are drawn by Sync Socials' own renderer. The Claude connection does not generate images, footage, speech, or music through AI models. Text concept generation requires a configured workspace AI provider and uses its allowance.
 
 Direct Claude Code authentication is not supported by this plugin. The agent-neutral API-key setup is separate. Disconnecting Claude in Sync Socials Settings stops that authorization's access but leaves existing scheduled posts and other agent connections intact. Never put passwords, application secrets, API keys, or access tokens in public configuration or conversations. Listing does not guarantee recommendations or placement.

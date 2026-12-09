@@ -268,7 +268,7 @@
 
         <section id="tools">
           <h2>Tools your agent gets</h2>
-          <!-- VERIFY: These tool names match the public README at https://github.com/DamianoTobasco/sync-socials-agent (main) as fetched for this change. They are not listed in this marketing repo and were not rechecked against the live MCP server. -->
+          <!-- Tool names checked against the app's tool registry (src/lib/mcp-server.ts on app main) on 2026-12-09. -->
           <div class="cmp-table-wrap">
             <table class="cmp-table">
               <thead>
@@ -292,8 +292,16 @@
                   <td>Upload media from an HTTPS URL</td>
                 </tr>
                 <tr>
+                  <th scope="row"><code>syncsocials_create_media_upload</code></th>
+                  <td>Start an upload of an image or video from your own computer. Returns a one-time upload address that expires after 30 minutes.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>syncsocials_complete_media_upload</code></th>
+                  <td>Finish that upload and return its media asset ID</td>
+                </tr>
+                <tr>
                   <th scope="row"><code>syncsocials_upload_media_from_local_file</code></th>
-                  <td>Import from allowed server-local paths for eligible API-key clients. It cannot read files on your own device.</td>
+                  <td>Self-hosted setups only. Not offered on the hosted endpoint, and it cannot read files on your own device.</td>
                 </tr>
                 <tr>
                   <th scope="row"><code>syncsocials_create_content_draft</code></th>
@@ -312,8 +320,16 @@
                   <td>Assemble a short video from a concept, existing footage, text and music</td>
                 </tr>
                 <tr>
+                  <th scope="row"><code>syncsocials_get_content_templates</code></th>
+                  <td>List the video templates (Night Cam, Blueprint, Big Number) and read a template's recipe, field limits and sample</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>syncsocials_render_content_template</code></th>
+                  <td>Render a template video from an approved script and save it as a draft. No footage or AI media model needed.</td>
+                </tr>
+                <tr>
                   <th scope="row"><code>syncsocials_create_post</code></th>
-                  <td>Create a draft or scheduled post with platform targets</td>
+                  <td>Create a draft or scheduled post with platform targets, or add it to the posting queue</td>
                 </tr>
                 <tr>
                   <th scope="row"><code>syncsocials_get_post</code></th>
@@ -325,7 +341,7 @@
                 </tr>
                 <tr>
                   <th scope="row"><code>syncsocials_update_post</code></th>
-                  <td>Edit content, targets, timing or media</td>
+                  <td>Edit content, targets, timing or media, or move a post into the posting queue</td>
                 </tr>
                 <tr>
                   <th scope="row"><code>syncsocials_publish_post</code></th>
@@ -369,6 +385,14 @@
                   <td>Text, image and video posts to personal profiles</td>
                 </tr>
                 <tr>
+                  <th scope="row"><a href="help/connect-threads-bluesky.html">Threads</a></th>
+                  <td>Text up to 500 characters, up to 10 images, or a video</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="help/connect-threads-bluesky.html">Bluesky</a></th>
+                  <td>Text up to 300 characters and up to 4 images. Video is not supported yet.</td>
+                </tr>
+                <tr>
                   <th scope="row"><a href="help/connect-telegram-discord-slack.html">Telegram, Discord, Slack</a></th>
                   <td>Posts to connected chat destinations, within their media limits</td>
                 </tr>
@@ -379,8 +403,6 @@
               </tbody>
             </table>
           </div>
-          <!-- VERIFY: Threads and Bluesky are live destinations in llms.txt and on the homepage. They are absent from the public agent README platform table, so this page does not claim they work through the API-key MCP server. -->
-          <p>Threads is available in Sync Socials where Threads access is enabled for the workspace, and Bluesky is a live destination that connects with an app password. This page does not list either one as an API-key MCP destination. Confirm the accounts in your workspace before you rely on an agent to post there. See <a href="help/connect-threads-bluesky.html">Connect Threads and Bluesky</a>.</p>
           <p>Pinterest and LinkedIn company pages are not supported. Connecting an agent does not connect your social accounts. You add those in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fconnections">Connections</a>.</p>
         </section>
 
