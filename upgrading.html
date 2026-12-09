@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Upgrading Sync Socials</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --card: #fdfcf8;
+      --ink: #20221d;
+      --soft: #6b6a5f;
+      --line: rgba(32, 34, 29, 0.1);
+      --accent: #2f9d63;
+      --accent-soft: rgba(47, 157, 99, 0.14);
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #050505;
+        --card: #101113;
+        --ink: #f5f5f1;
+        --soft: #a4a7ae;
+        --line: rgba(245, 245, 241, 0.1);
+        --accent: #4fbe7a;
+        --accent-soft: rgba(79, 190, 122, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 28px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.06);
+    }
+    .wordmark {
+      margin: 0 0 28px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .wordmark span { color: var(--accent); }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0 0 14px; color: var(--soft); }
+    a { color: var(--accent); }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .pulse {
+      flex: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="wordmark">sync socials<span>.</span></div>
+    <h1>We're upgrading our systems</h1>
+    <p>Sync Socials is moving to a faster server. We'll be right back, and we expect this to take less than an hour.</p>
+    <p>Nothing is lost. Your posts, media and connected accounts are safe, and anything scheduled during the upgrade goes out right after it.</p>
+    <div class="status" role="status" aria-live="polite">
+      <span class="pulse" aria-hidden="true"></span>
+      <span id="status-text">This page takes you back to the app on its own as soon as we're ready.</span>
+    </div>
+    <noscript><p style="margin-top:18px">You can also <a href="https://app.sync-socials.com/">try the app again</a> in a few minutes.</p></noscript>
+  </main>
+  <script>
+    (function () {
+      // While the upgrade runs, every app address redirects here, so a real
+      // image from the app only loads once the app itself is serving again.
+      var APP = "https://app.sync-socials.com";
+      var attempts = 0;
+      function check() {
+        attempts += 1;
+        var probe = new Image();
+        probe.onload = function () {
+          if (probe.naturalWidth > 0) {
+            document.getElementById("status-text").textContent = "We're back. Taking you to the app…";
+            window.location.replace(APP + "/");
+            return;
+          }
+          schedule();
+        };
+        probe.onerror = schedule;
+        probe.src = APP + "/support-avatar.png?upgrade-check=" + Date.now();
+      }
+      function schedule() {
+        window.setTimeout(check, attempts < 60 ? 10000 : 20000);
+      }
+      schedule();
+    })();
+  </script>
+</body>
+</html>
