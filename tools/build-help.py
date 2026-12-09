@@ -27,7 +27,7 @@ BILLING = f"{APP}/login?next=%2Fapp%2Fbilling"
 CREATE = f"{APP}/login?next=%2Fapp%2Fcreate"
 POSTED = f"{APP}/login?next=%2Fapp%2Fposted"
 CALENDAR = f"{APP}/login?next=%2Fapp%2Fcalendar"
-SUPPORT = "mailto:contactsyncsocials@gmail.com"
+SUPPORT = "mailto:contact@sync-socials.com"
 
 
 def head(slug, title, description, kicker=None, breadcrumb=None):
@@ -190,7 +190,7 @@ def guide(slug, kicker, title, lead, sections, related=()):
 {body}{rel}
         <section id="contact" class="help-contact">
           <h2>Still stuck?</h2>
-          <p>Email <a href="{SUPPORT}">contactsyncsocials@gmail.com</a> from your account email with the platform, what you expected, and what you saw. The founder answers personally, usually the same day. Never include passwords, tokens, or card details.</p>
+          <p>Email <a href="{SUPPORT}">contact@sync-socials.com</a> from your account email with the platform, what you expected, and what you saw. The founder answers personally, usually the same day. Never include passwords, tokens, or card details.</p>
         </section>
       </article>
     </div>
@@ -738,7 +738,7 @@ page(
 <p>The workspace locks: Billing, Settings, and Referrals stay open, and your drafts, media, and history are kept, but scheduling and publishing stop and queued posts aren't sent. Subscribing again from Billing unlocks everything as it was.</p>
 """),
         ("refunds", "Refunds and billing questions", f"""
-<p>Email <a href="{SUPPORT}?subject=Billing%20question">contactsyncsocials@gmail.com</a> from the account email with your workspace name. Refund requests are reviewed by a person; the billing portal and your Stripe receipts are the record of what was charged.</p>
+<p>Email <a href="{SUPPORT}?subject=Billing%20question">contact@sync-socials.com</a> from the account email with your workspace name. Refund requests are reviewed by a person; the billing portal and your Stripe receipts are the record of what was charged.</p>
 """),
     ],
     related=("getting-started.html", "connect-x.html"),
