@@ -10,7 +10,14 @@ assert.ok(start > 0);
 for (const name of ['chatgpt', 'claude']) {
   const page = readFileSync(new URL('../' + name + '.html', import.meta.url), 'utf8');
   const prompt = page.match(/<blockquote id="first-draft">([^<>]+)<\/blockquote>/)[1];
-  assert.match(prompt, /Do not schedule or publish/);
+  test(name + ' asks for a draft without selecting accounts or scheduling', () => {
+    assert.match(prompt, /^Save (?:a|one) text draft in Sync Socials /);
+    if (name === 'claude') {
+      assert.match(prompt, /No hashtags, media or social accounts\. Leave it unscheduled\./);
+    } else {
+      assert.match(prompt, /Select no accounts\. Do not schedule or publish\./);
+    }
+  });
   assert.match(page, /<div hidden><button [^>]*data-copy-first-draft/);
 
   function setup(clipboard) {
