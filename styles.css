@@ -2327,6 +2327,30 @@ h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; letter-spacing: 
 .guide-prose section { display: grid; gap: 16px; scroll-margin-top: 100px; }
 .guide-prose h2 { color: var(--text); font-size: clamp(24px, 4vw, 30px); line-height: 1.25; }
 .guide-prose h3 { font-size: 20px; line-height: 1.35; }
+.draft-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 31%);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+.draft-demo-prompt { display: grid; gap: 16px; }
+.draft-demo figure { margin: 0; text-align: center; }
+.draft-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  background: var(--surface-2);
+}
+.draft-demo figcaption { margin-top: 12px; font-size: 13px; line-height: 1.4; }
+.draft-demo-text summary { cursor: pointer; color: var(--accent-ink); font-weight: 600; }
+.draft-demo-text p { margin-top: 8px; }
+@media (max-width: 680px) {
+  .draft-demo { grid-template-columns: minmax(0, 1fr); }
+  .draft-demo figure { width: min(100%, 276px); justify-self: center; }
+}
 .reel-example {
   margin: 0;
   display: grid;

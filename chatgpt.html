@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
   <link rel="stylesheet" href="sky.css?v=2" />
   <script type="application/ld+json">
   {
@@ -249,9 +249,25 @@
 
         <section id="drafts">
           <h2>Save your first draft in ChatGPT</h2>
-          <p>Try this sample for a fictional café or replace the caption with your own. ChatGPT should return a link to the saved draft and confirm it is unscheduled.</p>
-          <blockquote id="first-draft">Save a text draft in Sync Socials named “Product update draft” with the caption “Fresh cinnamon rolls are back this Friday at 8 am.” Show me the saved draft. Select no accounts. Do not schedule or publish.</blockquote>
-          <div hidden><button type="button" class="btn btn-outline" data-copy-first-draft aria-live="polite">Copy draft prompt</button></div>
+          <div class="draft-demo">
+            <div class="draft-demo-prompt">
+              <p>Try this sample for a fictional café or replace the caption with your own. ChatGPT should return a link to the saved draft and confirm it is unscheduled.</p>
+              <blockquote id="first-draft">Save a text draft in Sync Socials named “Product update draft” with the caption “Fresh cinnamon rolls are back this Friday at 8 am.” Show me the saved draft. Select no accounts. Do not schedule or publish.</blockquote>
+              <div hidden><button type="button" class="btn btn-outline" data-copy-first-draft aria-live="polite">Copy draft prompt</button></div>
+            </div>
+            <figure>
+              <video controls muted playsinline preload="none" width="720" height="1280" poster="assets/demos/sync-socials-chatgpt-cover.jpg" aria-label="Save a text draft in ChatGPT" aria-describedby="draft-demo-caption">
+                <source src="assets/demos/sync-socials-chatgpt.mp4" type="video/mp4" />
+                <track kind="captions" src="assets/demos/sync-socials-chatgpt.vtt" srclang="en" label="English" />
+                <a href="assets/demos/sync-socials-chatgpt.mp4">Watch the ChatGPT draft demo</a>
+              </video>
+              <figcaption id="draft-demo-caption">30-second illustrated demo · Silent</figcaption>
+            </figure>
+          </div>
+          <details class="draft-demo-text">
+            <summary>Read the walkthrough</summary>
+            <p>Connect Sync Socials as the workspace owner, review access and return to ChatGPT. Paste the example and approve the draft if asked. Open it in Sync Socials to review the caption. Nothing is scheduled or published.</p>
+          </details>
           <h3>Preview a draft for multiple accounts</h3>
           <p>Connect destinations in Sync Socials when you’re ready. New and existing customers can <a href="help/connect-facebook-instagram.html">connect Facebook Pages and linked Instagram professional accounts</a> through Facebook Login.</p>
           <p>Check the caption and the accounts before you schedule. For example, to reuse a text update on a Facebook Page and your personal LinkedIn profile, ask:</p>

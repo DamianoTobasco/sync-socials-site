@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=22" />
   <link rel="stylesheet" href="sky.css?v=2" />
   <script type="application/ld+json">
   {
@@ -241,10 +241,26 @@
 
         <section id="drafts">
           <h2>Start with a draft</h2>
-          <p>Paste this in Claude. If asked to approve <strong>Create Untargeted Content Draft</strong>, check the title and caption, then choose <strong>Allow once</strong>. No social account, card or trial is required.</p>
-          <blockquote id="first-draft">Save one text draft in Sync Socials titled “Weekend hours” with the exact caption “Our café is open Saturday from 8 to 2.” No hashtags, media or social accounts. Leave it unscheduled. Show me the saved draft link and status.</blockquote>
-          <div hidden><button type="button" class="btn btn-outline" data-copy-first-draft aria-live="polite">Copy draft prompt</button></div>
-          <p>Look for a link and the status <strong>draft</strong>. If Claude replies with only a caption, ask it to check your saved drafts before trying again.</p>
+          <div class="draft-demo">
+            <div class="draft-demo-prompt">
+              <p>Paste this in Claude. If asked to approve <strong>Create Untargeted Content Draft</strong>, check the title and caption, then choose <strong>Allow once</strong>. No social account, card or trial is required.</p>
+              <blockquote id="first-draft">Save one text draft in Sync Socials titled “Weekend hours” with the exact caption “Our café is open Saturday from 8 to 2.” No hashtags, media or social accounts. Leave it unscheduled. Show me the saved draft link and status.</blockquote>
+              <div hidden><button type="button" class="btn btn-outline" data-copy-first-draft aria-live="polite">Copy draft prompt</button></div>
+              <p>Look for a link and the status <strong>draft</strong>. If Claude replies with only a caption, ask it to check your saved drafts before trying again.</p>
+            </div>
+            <figure>
+              <video controls muted playsinline preload="none" width="720" height="1280" poster="assets/demos/sync-socials-claude-cover.jpg" aria-label="Save a text draft in Claude" aria-describedby="draft-demo-caption">
+                <source src="assets/demos/sync-socials-claude.mp4" type="video/mp4" />
+                <track kind="captions" src="assets/demos/sync-socials-claude.vtt" srclang="en" label="English" />
+                <a href="assets/demos/sync-socials-claude.mp4">Watch the Claude draft demo</a>
+              </video>
+              <figcaption id="draft-demo-caption">30-second illustrated demo · Silent</figcaption>
+            </figure>
+          </div>
+          <details class="draft-demo-text">
+            <summary>Read the walkthrough</summary>
+            <p>In Claude, confirm Sync Socials shows Added and Connected. Paste the example, check the title and caption, and choose Allow once if asked. Open the saved draft in the same workspace. Nothing is scheduled or published.</p>
+          </details>
           <h3>Campaign ideas from your brief</h3>
           <p>For optional campaign concepts, Sync Socials sends your brief and brand context to the provider you set in Viral Studio → Configure. An AI model run by OpenAI or Anthropic (Claude) writes the hooks, captions and ideas. <a href="help/content-studio-and-ai-keys.html">Learn how your AI key works</a>.</p>
           <blockquote>Use my business brief to generate three campaign concepts in Sync Socials. Show me the hooks and captions for review. Do not produce media, schedule, or publish anything.</blockquote>
