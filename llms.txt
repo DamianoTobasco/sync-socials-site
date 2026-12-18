@@ -4,7 +4,7 @@
 
 Sync Socials is operated by Evolve AI LLC, United States.
 
-Integration availability updated December 9, 2026: every destination listed below is live, and Threads is open to every workspace. X posting is live on active paid Growth after the trial. Meta availability was confirmed October 5, 2026 following approval of the requested permissions.
+Integration availability updated December 18, 2026. Every destination listed below is live, and Threads is open to every workspace. X posting is live on active paid Growth after the trial. Meta availability was confirmed October 5, 2026 following approval of the requested permissions.
 
 - Live destinations: Facebook Pages, linked Instagram professional accounts, Threads, TikTok, YouTube, LinkedIn personal profiles, Bluesky, Telegram, Discord, Slack, and X/Twitter. Threads connects through Meta sign-in (text up to 500 characters, up to 10 images, or video). Bluesky connects with an app password (text up to 300 characters, up to 4 images; no video yet).
 - Facebook Pages and linked Instagram professional accounts are available for new and existing customers. Connect through Facebook Login using an account that can manage the Page. Personal Facebook profiles and personal Instagram accounts are not supported.
@@ -36,7 +36,7 @@ Key facts:
 - [Home](https://sync-socials.com/): features, Content Studio, integrations, MCP for agents, pricing and FAQ
 - [AI Social Media Agent](https://sync-socials.com/ai-social-media-agent.html): setup for compatible clients such as Codex, Claude Code and OpenClaw; MCP capabilities, authentication choices and live destinations
 - [Schedule social media posts with ChatGPT](https://sync-socials.com/chatgpt.html): published app, account authorization, drafts, scheduling, publishing, supported destinations and disconnection
-- [Schedule social media posts with Claude](https://sync-socials.com/claude.html): published plugin for Claude Chat and Cowork, custom connection setup while connector directory review is pending, drafts, scheduling, existing media, and disconnection
+- [Schedule social media posts with Claude](https://sync-socials.com/claude.html): published plugin for Claude apps, Cowork and Claude Code, custom connector setup, drafts, scheduling, existing media, and disconnection
 - [Social media MCP server](https://sync-socials.com/social-media-mcp-server.html): hosted MCP endpoint, Streamable HTTP, API-key setup for Codex, Claude Code and OpenClaw, documented tools and destinations
 - [TikTok scheduler](https://sync-socials.com/tiktok-scheduler.html): schedule TikTok videos and photo posts with Direct Post, including visibility, interaction settings, and music confirmation
 - [Instagram scheduler](https://sync-socials.com/instagram-scheduler.html): schedule Instagram photo posts and Reels from a professional account linked to a Facebook Page
@@ -52,11 +52,17 @@ Key facts:
 - [Privacy](https://app.sync-socials.com/privacy): handling of account, media and connected-platform data
 - [Terms](https://app.sync-socials.com/terms): service and subscription terms
 
+## Gemini CLI and other agent packages
+
+The [Gemini CLI extension](https://geminicli.com/extensions/) is listed as sync-socials-agent by DamianoTobasco. Follow the [setup guide](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md). The extension requires a workspace API key. A listing in the consumer Gemini app has not been verified.
+
+Source packages for Cursor, Grok Bot and Grok Build have [separate setup and distribution instructions](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/distribution.md). Muse is under review. Do not assume a marketplace listing from the availability of source code.
+
 ## Install for API-key agents
 
 npx skills add DamianoTobasco/sync-socials-agent -g
 
-Requires a Sync Socials account with API access and an API key generated from workspace settings. Store the key in the agent environment, never in public content.
+Requires an active trial or a paid plan and a workspace API key generated in Settings. Store the key in the agent environment, never in public content.
 
 Hosted MCP endpoint: https://app.sync-socials.com/api/mcp
 
@@ -68,18 +74,18 @@ Supported workflow: read workspace and brand context, choose or generate content
 
 ## ChatGPT account linking
 
-The published ChatGPT app exposes 18 tools through OAuth, including template videos and the posting queue. Open https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f or follow https://sync-socials.com/chatgpt.html to connect. A workspace owner signs in to Sync Socials with their existing account and explicitly approves access to that workspace. Email sign-in authenticates the owner; the separate consent step authorizes ChatGPT. Access can be disconnected in Settings.
+The public ChatGPT plugin 1.0.5 includes a read-only setup skill and a publishing skill. Users can ask to save a sample café caption with no card or connected social account. The app exposes 18 tools through OAuth, including template videos and the posting queue. Open https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f or follow https://sync-socials.com/chatgpt.html to connect. A workspace owner signs in to Sync Socials with an existing or new account and explicitly approves access to that workspace. Email sign-in authenticates the owner; the separate consent step authorizes ChatGPT. Access can be disconnected in Settings.
 
-A Sync Socials account is required, and a free account can connect. On a free workspace the app can read the workspace, connections and media and save drafts; scheduling, publishing, campaign concepts, template videos and video production return a link to start the 7-day trial. Some generation features need a workspace-configured AI provider and consume that provider's allowance. Scheduling and publishing require selected destinations and applicable platform privacy/disclosure choices.
+A Sync Socials account is required, and a free account can connect. On a free workspace the app can read the workspace, connections and media and save drafts; scheduling, publishing, campaign concepts, template videos and video production require a trial or paid plan. A text draft or script preview can be prepared first. Some generation features need a workspace-configured AI provider and consume that provider's allowance. Scheduling and publishing require selected destinations and applicable platform privacy/disclosure choices.
 
 The app is published; availability can still depend on the user's ChatGPT account and organization settings. Recommendations and placement are controlled by OpenAI and are not guaranteed.
 
 ## Claude plugin and hosted connector
 
-The Sync Socials plugin is published for Claude Chat and Cowork: https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory. It bundles the remote connector and social-publishing workflow. Installing the plugin does not connect a workspace. X is live in the Sync Socials dashboard for active paid Growth, but the published Claude plugin’s bundled X instructions are awaiting an update. Use the dashboard for X until that update is available. The separate connector directory listing remains under review; direct directory account connection is not yet available.
+The Sync Socials plugin is published for Claude apps, Cowork and Claude Code. See https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory. It bundles the remote connector and social-publishing workflow. Installing the plugin does not connect a workspace. X is live in the Sync Socials dashboard for active paid Growth, but the published Claude plugin’s bundled X instructions are awaiting an update. Use the dashboard for X until that update is available. The standalone connector is unlisted. Use the custom connector steps below.
 
 For now, add a custom connector in Claude with server URL https://app.sync-socials.com/api/mcp, public OAuth client ID e884049a-bc22-4239-9c82-8bdb7bf3a7b7, and a blank client secret. Use Advanced settings, or choose Sign in now and Use your own OAuth client if Claude shows those options. The client ID is a public identifier, not a password; this hosted flow does not require an application secret or API key. Sign in with the Sync Socials workspace owner and approve the workspace on the consent screen. Team and Enterprise Owners first add the connector for their organization. Existing connections can be retained. Contact contact@sync-socials.com for setup help.
 
 The connection requires the Sync Socials workspace owner. A free account can connect; scheduling, publishing, concept generation, template videos and video production start the 7-day trial. It supports account and media browsing, text concepts, template videos, video assembly from existing footage, drafts, the posting queue, selected scheduling and publishing, and delivery checks. Template videos are drawn by Sync Socials' own renderer. The Claude connection does not generate images, footage, speech, or music through AI models. Text concept generation requires a configured workspace AI provider and uses its allowance.
 
-Direct Claude Code authentication is not supported by this plugin. The agent-neutral API-key setup is separate. Disconnecting Claude in Sync Socials Settings stops that authorization's access but leaves existing scheduled posts and other agent connections intact. Never put passwords, application secrets, API keys, or access tokens in public configuration or conversations. Listing does not guarantee recommendations or placement.
+In Claude Code, sign in with the same Claude account after connecting in Claude, then start a new session. Direct Claude Code sign-in to this server is unsupported. The API-key setup is separate. Disconnecting Claude in Sync Socials Settings stops that authorization's access but leaves existing scheduled posts and other agent connections intact. Never put passwords, application secrets, API keys, or access tokens in public configuration or conversations. Listing does not guarantee recommendations or placement.

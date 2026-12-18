@@ -701,12 +701,14 @@ page(
     description="Connect the published ChatGPT app or Claude plugin, or use the hosted MCP server with an API key from Codex, Claude Code, OpenClaw, and other clients.",
     lead="Your agent can upload media, draft, make template videos, schedule, publish, and check delivery, limited to the workspace you approve.",
     sections=[
-        ("options", "Three ways to connect", """
+        ("options", "Choose how to connect", """
 <ul>
   <li><strong>ChatGPT:</strong> the published Sync Socials app. Sign in as the workspace owner and approve access; no API key needed. <a href="/chatgpt.html">ChatGPT setup guide</a>.</li>
-  <li><strong>Claude Chat and Cowork:</strong> the published plugin with a custom connector. <a href="/claude.html">Claude setup guide</a>.</li>
+  <li><strong>Claude apps, Cowork and Claude Code</strong> use the published plugin with a custom connector. <a href="/claude.html">Claude setup guide</a>.</li>
+  <li><strong>Gemini CLI</strong> uses the <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md">Sync Socials extension</a> with a workspace API key.</li>
   <li><strong>API-key clients</strong> such as Codex, Claude Code, and OpenClaw: install the agent skill and configure a workspace API key against the hosted MCP server. <a href="/ai-social-media-agent.html">Agent guide</a>.</li>
 </ul>
+<p>After you connect, try “Save a text draft in Sync Socials with the caption ‘Orders close Friday.’ Show me the saved draft. Do not schedule or publish.” You can save a draft in ChatGPT or Claude on a free Sync Socials account without linking a social account. API-key clients require a trial or paid plan.</p>
 """),
         ("keys", "Workspace API keys", f"""
 <p>On a trial or paid plan, the workspace owner can create a key in <a href="{SETTINGS}%23api">Settings → API</a>. Growth includes one active key and Agency includes three. Revoking a key immediately stops every client using it. Store keys in the agent's secure settings and keep them out of prompts and public repositories.</p>

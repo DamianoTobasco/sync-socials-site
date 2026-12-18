@@ -92,7 +92,7 @@
             "name": "Does it work with Claude Code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not through this plugin. The plugin is for Claude Chat and Cowork. Claude Code connects with a workspace API key through the hosted MCP server."
+              "text": "Yes. Connect Sync Socials in your Claude account, then start a new Claude Code session with the same account. You can also use a workspace API key with the hosted MCP server."
             }
           },
           {
@@ -162,15 +162,14 @@
         <div class="section-head">
           <p class="kicker">Claude Chat &amp; Cowork</p>
           <h1>Schedule social media posts with Claude</h1>
-          <p class="lead">Sync Socials has a plugin for Claude Chat and Cowork. Connect your workspace, and you can ask Claude to review your accounts, work with media you have already uploaded, make template videos, save drafts, and schedule the posts you approve.</p>
+          <p class="lead">Save a caption in Claude before you connect a social account. Review it in Sync Socials, choose a destination and schedule the post when you’re ready. Your first text draft needs no card or Sync Socials trial.</p>
           <div class="guide-actions">
             <a class="btn btn-primary" href="https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory">View Claude plugin</a>
-            <a class="btn btn-outline" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Start free</a>
+            <a class="btn btn-outline" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fapp">Start free</a>
           </div>
         </div>
-        <!-- VERIFY: claude.html, ai-social-media-agent.html, and llms.txt still say the Claude connector directory listing is under review. Recheck on publish day and remove this notice if the listing is approved. -->
         <aside class="availability-notice" aria-label="Claude availability">
-          <strong>The plugin is published for Claude Chat and Cowork.</strong> The separate connector directory listing is still under review, so connect with the custom connector steps below.
+          <strong>Installing the plugin is the first step.</strong> Follow the <a href="#connection">custom connector instructions</a> to link your workspace, then <a href="#drafts">copy a first draft prompt</a>. The separate connector is not listed yet.
         </aside>
       </div>
     </section>
@@ -211,17 +210,17 @@
         <section id="requirements">
           <h2>What you need</h2>
           <ul>
-            <li>A Claude account with connector access. Organization settings can affect which connectors you can use.</li>
+            <li>A <a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude">Claude plan with plugin access</a> and permission to add a connector. Your organization may manage access.</li>
             <li>A Sync Socials account. A free account can connect Claude. No trial, card or API key needed to connect.</li>
             <li>The <strong>Owner</strong> role in that workspace, to approve the connection.</li>
             <li>Connected social accounts before you schedule or publish. Untargeted drafts can be saved without them.</li>
           </ul>
-          <p>New to Sync Socials? <a href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Create your free workspace</a>, then connect Claude. Claude access and your Sync Socials subscription are separate. A separate AI key is not needed just to save your caption, browse media, or edit a post.</p>
+          <p>New to Sync Socials? <a href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fapp">Create your free workspace</a>, then connect Claude. Claude access and your Sync Socials subscription are separate. A separate AI key is not needed just to save your caption, browse media, or edit a post.</p>
         </section>
 
         <section id="connection">
           <h2>Install the plugin and connect your workspace</h2>
-          <p>The plugin adds the social-publishing workflow. Connecting your workspace is what gives it access to your accounts, media and posts. Until the directory listing is approved, connect with a custom connector:</p>
+          <p>The plugin gives Claude the publishing instructions. The connection gives it access to your workspace. If your workspace already appears in Claude, skip to <a href="#drafts">your first draft</a>. Otherwise, add a custom connector.</p>
           <ol>
             <li><strong>Add the plugin.</strong> <a href="https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory">Open the Sync Socials plugin in Claude</a> and add it to your account.</li>
             <li><strong>Add a custom connector.</strong> In Claude, open <strong>Customize → Connectors → Add custom connector</strong>. On Team or Enterprise, an Owner first adds it under <strong>Organization settings → Connectors → Add → Custom</strong>. Choose <strong>Web</strong> if asked.</li>
@@ -236,8 +235,9 @@
 
         <section id="drafts">
           <h2>Start with a draft</h2>
-          <blockquote>Show my Sync Socials workspace, connected accounts, and scheduled posts. Do not change anything.</blockquote>
-          <blockquote>Save this caption as an untargeted Sync Socials draft: “A small update that makes the everyday easier.” Name it “Product update draft.” Do not schedule or publish it.</blockquote>
+          <p>Try this example without linking any social accounts. Approve the draft creation if Claude asks. Check the saved caption and confirm the post is still a draft.</p>
+          <blockquote id="first-draft">Save a text draft in Sync Socials named “Product update draft” with the caption “We’re open Saturday from 9 to 5.” Show me the saved caption and status. Do not schedule or publish.</blockquote>
+          <div hidden><button type="button" class="btn btn-outline" data-copy-first-draft aria-live="polite">Copy draft prompt</button></div>
           <h3>Campaign ideas from your brief</h3>
           <p>With an AI provider configured in your workspace (Viral Studio → Configure), Claude can write text ideas for review. See <a href="help/content-studio-and-ai-keys.html">Content Studio and your own AI key</a>.</p>
           <blockquote>Use my business brief to generate three campaign concepts in Sync Socials. Show me the hooks and captions for review. Do not produce media, schedule, or publish anything.</blockquote>
@@ -306,7 +306,7 @@
 
         <section id="other-agents">
           <h2>Claude Code and other agents</h2>
-          <p>This plugin is for Claude Chat and Cowork. It does not support direct Claude Code authentication. If you use Claude Code, Codex or OpenClaw, connect with a workspace API key instead. See the <a href="social-media-mcp-server.html">Sync Socials MCP server guide</a>.</p>
+          <p>The plugin is listed for Claude apps, Cowork and Claude Code. Connect in your Claude account first, then open a new Claude Code session with that account. Signing in directly from the Claude Code server prompt is unsupported. For a separate API-key connection in Claude Code, Codex, OpenClaw or Gemini CLI, use an active trial or paid plan. See the <a href="social-media-mcp-server.html">Sync Socials MCP server guide</a>.</p>
           <p>A connector provides tools; it does not guarantee recommendations or that Claude will select Sync Socials for every request. For the plain-English overview of every option, see <a href="ai-social-media-agent.html">For AI agents</a>.</p>
         </section>
 
@@ -378,7 +378,7 @@
             </details>
             <details class="faq-item">
               <summary>Does it work with Claude Code?<span class="chev"></span></summary>
-              <div class="faq-a"><p>Not through this plugin. The plugin is for Claude Chat and Cowork. Claude Code connects with a workspace API key through the <a href="social-media-mcp-server.html">hosted MCP server</a>.</p></div>
+              <div class="faq-a"><p>Yes. Connect Sync Socials in your Claude account, then start a new Claude Code session with the same account. You can also use a workspace API key with the <a href="social-media-mcp-server.html">hosted MCP server</a>.</p></div>
             </details>
             <details class="faq-item">
               <summary>Can Claude create images or videos for my posts?<span class="chev"></span></summary>
@@ -413,7 +413,7 @@
         <p>Save your first draft. The 7-day trial only starts when you are ready to schedule or publish.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory">View Claude plugin</a>
-          <a class="btn btn-outline btn-lg" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Start free</a>
+          <a class="btn btn-outline btn-lg" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fapp">Start free</a>
         </div>
         <p class="trial-disclosure">No card to start. Explore and draft for free; the 7-day Growth trial begins when you’re ready to schedule or publish: $0 today, then $19.95/month. Cancel before it ends to avoid a charge.</p>
       </div>
@@ -432,7 +432,7 @@
     </div>
     <div class="container footer-bottom"><span>© <span id="year">2026</span> Sync Socials, operated by Evolve AI LLC. All rights reserved.</span><div class="theme-toggle-wrap"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">🌙</button></div></div>
   </footer>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
   <script src="sky.js?v=2" defer></script>
 <script src="growth.js?v=5" data-ads="meta" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
 <script src="support-widget.js?v=3" defer></script>

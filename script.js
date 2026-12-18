@@ -621,3 +621,21 @@ document.querySelectorAll('.ss-mcp .ss-copy').forEach(function (btn) {
     } else { fallback(); }
   });
 });
+
+// First-draft prompts stay readable when clipboard access is unavailable.
+document.querySelectorAll('[data-copy-first-draft]').forEach(function (button) {
+  const prompt = document.getElementById('first-draft');
+  if (!prompt || !navigator.clipboard || !navigator.clipboard.writeText) return;
+  button.parentElement.hidden = false;
+  let timer;
+  button.addEventListener('click', async function () {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(prompt.textContent.trim());
+      button.textContent = 'Prompt copied';
+    } catch {
+      button.textContent = 'Copy manually above';
+    }
+    timer = setTimeout(function () { button.textContent = 'Copy draft prompt'; }, 2600);
+  });
+});

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Social Media Agent &amp; MCP Tools | Sync Socials</title>
-  <meta name="description" content="Connect Sync Socials with ChatGPT, Claude, Codex or OpenClaw. Choose the published app, plugin or MCP setup to create drafts and schedule approved social posts." />
+  <meta name="description" content="Connect ChatGPT, Claude, Codex, OpenClaw or Gemini CLI to Sync Socials. Save a first draft, then schedule approved posts across your social accounts." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sync Socials" />
@@ -69,7 +69,7 @@
         "about": {
           "@id": "https://sync-socials.com/#software"
         },
-        "description": "Connect Sync Socials with ChatGPT, Claude, Codex or OpenClaw. Choose the published app, plugin or MCP setup to create drafts and schedule approved social posts.",
+        "description": "Connect ChatGPT, Claude, Codex, OpenClaw or Gemini CLI to Sync Socials. Save a first draft, then schedule approved posts across your social accounts.",
         "inLanguage": "en-US",
         "publisher": {
           "@id": "https://sync-socials.com/#organization"
@@ -86,7 +86,7 @@
             "name": "Can I use Sync Socials in ChatGPT?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Sync Socials is published in ChatGPT. Open the app listing, connect as your Sync Socials workspace owner, and approve access. A free Sync Socials account can connect; scheduling and publishing start with the 7-day trial. No workspace API key is required for account linking. Follow the ChatGPT setup guide."
+              "text": "Yes. Open the Sync Socials app in ChatGPT and approve access as your workspace owner. You can save text drafts on a free Sync Socials account without a workspace API key. Scheduling and publishing require a trial or paid plan. Follow the ChatGPT setup guide."
             }
           },
           {
@@ -94,7 +94,7 @@
             "name": "Which social platforms can my agent publish to?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "TikTok, YouTube, LinkedIn personal profiles, Discord, Slack and Telegram are live. Facebook Pages and linked Instagram professional accounts are available for new and existing customers. X/Twitter is live on active paid Growth subscriptions after the trial, with usage limits. Connect X through OAuth in Connections. Pinterest and LinkedIn company pages are not currently supported. Refresh your client’s tool list or installed Sync Socials instructions if it still says X is unsupported. Check current workspace capabilities and the X allowance before publishing. The published Claude plugin’s X instructions are awaiting an update; use the dashboard for X until that update is available."
+              "text": "Connect TikTok, YouTube, Facebook Pages, linked Instagram professional accounts, LinkedIn personal profiles, Threads, Bluesky, Telegram, Discord or Slack. X requires an active paid Growth subscription after the trial and has separate limits. Pinterest and LinkedIn company pages are unsupported."
             }
           },
           {
@@ -102,7 +102,7 @@
             "name": "What is MCP and why does it matter for social media?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MCP, the Model Context Protocol, is an open standard that lets AI agents use external tools. Sync Socials exposes media upload, drafting, scheduling and publishing as MCP tools, so any compatible agent can run your social media accounts from a plain English prompt."
+              "text": "The Model Context Protocol (MCP) lets an AI agent use external tools. With the Sync Socials MCP server, a connected agent can save drafts, upload media, schedule approved posts and check delivery."
             }
           },
           {
@@ -110,7 +110,7 @@
             "name": "Which AI agents work with Sync Socials?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Choose ChatGPT, Claude Chat or Cowork, or the API-key instructions for Codex, Claude Code, OpenClaw and compatible MCP clients. Setup and capabilities vary by client."
+              "text": "Use the ChatGPT app or the plugin for Claude Code, Cowork and Claude apps. For API-key clients, see the Codex and OpenClaw setup guide or the Gemini CLI extension guide. Available tools vary by client."
             }
           },
           {
@@ -118,7 +118,7 @@
             "name": "Do I need to know how to code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You do not need to write application code. Use account authorization for ChatGPT or Claude Chat and Cowork. For API-key clients, install the skill and configure your key in the agent environment. Then create drafts or schedule posts to the accounts you select."
+              "text": "No. In ChatGPT and Claude you can approve access through your account. Other MCP clients may require a workspace API key and a configuration command. The agent skill is optional."
             }
           },
           {
@@ -126,7 +126,7 @@
             "name": "Is it safe to let an AI agent post for me?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can revoke the connected-agent authorization or workspace API key in Sync Socials Settings. Sync Socials does not ask for your social-network passwords. Social accounts use official OAuth where supported; Telegram uses a bot token, and Discord and Slack use channel webhooks. Ask the agent to create drafts for your review before scheduling or publishing."
+              "text": "An API key grants workspace read and write access, including publishing. Keep it out of chat. Ask for a draft first and review the content, account and timing before scheduling. You can revoke an agent connection or API key in Sync Socials Settings."
             }
           },
           {
@@ -134,7 +134,7 @@
             "name": "What can the agent actually do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Read workspace and brand context, list connected accounts and media, import media, generate text concepts, render template videos from a script you approve, create or edit drafts, schedule or publish selected posts, add posts to your posting queue, reschedule or cancel planned posts, and check delivery status. Media-generation capabilities vary by client: the Claude connector uses existing images and videos and template videos, and does not generate media with AI models. Supported generation may finish asynchronously."
+              "text": "A connected agent can browse media, draft captions, render template videos, schedule approved posts, manage the queue and check delivery. Claude uses existing media and template videos. Hosted concept generation requires a configured AI provider."
             }
           },
           {
@@ -142,7 +142,7 @@
             "name": "Does agent access cost extra?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MCP and API access is included in the Growth plan at $19.95 a month or $199.50 a year, after a free 7 day trial. Some generation features require a configured AI provider and use that provider's allowance; provider charges are separate."
+              "text": "You can link ChatGPT or Claude and save text drafts on a free Sync Socials account. Workspace API keys, scheduling and publishing require an active trial or a Growth or Agency plan. Your AI provider may charge separately for generation."
             }
           }
         ],
@@ -209,14 +209,14 @@
 
   <main>
     <aside class="availability-notice container" aria-label="Claude plugin availability">
-      <strong>The Sync Socials plugin is published for Claude Chat and Cowork.</strong> Its connector directory listing is still under review.
+      <strong>The Sync Socials plugin is available in Claude Code, Cowork and Claude apps.</strong> The separate connector is unlisted.
       Read the <a href="claude.html">Claude setup guide</a> to install the plugin and connect your workspace, or <a href="chatgpt.html">connect the published ChatGPT app</a>.
     </aside>
     <!-- ===== Hero ===== -->
     <section class="hero hero--sky">
       <div class="container hero-inner">
         <a class="eyebrow" href="#connections">
-          <span class="dot"></span> ChatGPT, Claude, Codex, OpenClaw and compatible MCP clients
+          <span class="dot"></span> ChatGPT, Claude, Codex, OpenClaw and Gemini CLI
         </a>
         <h1 class="hero-title">Your AI agent can <br /><span class="grad">run your social media.</span></h1>
         <p class="hero-sub">
@@ -227,33 +227,33 @@
           <a class="btn btn-primary btn-lg" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Get started free</a>
           <a class="btn btn-outline btn-lg" href="#connections">Choose your connection</a>
         </div>
-        <p class="hero-note">Published ChatGPT app · Claude plugin · API-key setup for compatible clients</p>
-        <p class="trial-disclosure">No card to start. Explore and draft for free; the 7-day Growth trial begins when you&rsquo;re ready to schedule or publish: $0 today, then $19.95/month. Cancel before it ends to avoid a charge.</p>
+        <p class="hero-note">Save a first draft with ChatGPT or Claude on a free Sync Socials account.</p>
+        <p class="trial-disclosure">No card needed to draft in a linked account. API keys, scheduling and publishing require a trial or paid plan. The 7-day Growth trial costs $0 today, then $19.95/month. Cancel before it ends to avoid a charge.</p>
       </div>
     </section>
 
     <section class="section" id="connections">
       <div class="container">
-        <div class="section-head"><p class="kicker">Connect your agent</p><h2>Choose the setup for your client.</h2><p class="lead">Start with the app or guide that matches where you work.</p></div>
+        <div class="section-head"><p class="kicker">Connect your agent</p><h2>Choose the setup for your client.</h2><p class="lead">ChatGPT and Claude use account authorization (OAuth). Codex, OpenClaw and Gemini CLI use a workspace API key.</p></div>
         <div class="steps-grid agent-connections" aria-label="Choose your AI connection">
           <article class="step-card">
             <span class="agent-connection-label">ChatGPT</span>
             <strong>Connect the published app</strong>
-            <p>Sign in as your workspace owner and approve access. No workspace API key is needed.</p>
+            <p>Sign in as the workspace owner and approve access. You can save drafts without a workspace API key.</p>
             <a href="chatgpt.html">Set up ChatGPT →</a>
           </article>
           <article class="step-card">
-            <span class="agent-connection-label">Claude Chat &amp; Cowork</span>
+            <span class="agent-connection-label">Claude Code, Cowork &amp; Claude apps</span>
             <strong>Install the published plugin</strong>
-            <p>Use the custom connector setup while its separate connector directory listing is in review.</p>
+            <p>Connect your workspace through your Claude account. Use the same account in Claude Code.</p>
             <a href="claude.html">Set up Claude →</a>
           </article>
           <article class="step-card">
-            <span class="agent-connection-label">Codex, Claude Code &amp; OpenClaw</span>
+            <span class="agent-connection-label">Codex, OpenClaw &amp; Gemini CLI</span>
             <strong>Connect an API-key agent</strong>
-            <p>Install the agent skill and configure a workspace API key in a client that supports the hosted MCP server.</p>
-            <a href="#install">API-key setup →</a><br />
-            <a href="social-media-mcp-server.html">MCP server guide →</a>
+            <p>Use a workspace API key with a trial or paid plan. Gemini CLI has its own extension.</p>
+            <a href="social-media-mcp-server.html#setup">Codex and OpenClaw setup →</a><br />
+            <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md">Gemini CLI setup →</a>
           </article>
         </div>
       </div>
@@ -265,24 +265,23 @@
         <div class="section-head">
           <p class="kicker">How it works</p>
           <h2>Three steps for API-key clients.</h2>
-          <p class="lead">No SDKs, no webhooks, no glue code. If your agent supports skills and MCP,
-            it is ready.</p>
+          <p class="lead">Use a client that supports remote MCP over Streamable HTTP and bearer tokens.</p>
         </div>
         <div class="steps-grid">
           <div class="step-card">
             <span class="step-number">01</span>
-            <strong>Install the skill</strong>
-            <p>One command adds the Sync Socials skill to your agent. Works with Claude Code, OpenClaw, Codex and any MCP compatible agent.</p>
+            <strong>Create a workspace key</strong>
+            <p>On a trial or paid plan, the workspace owner can create a key in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23api">Settings → API</a>. Keep it out of chat.</p>
           </div>
           <div class="step-card">
             <span class="step-number">02</span>
-            <strong>Add your API key</strong>
-            <p>Generate a key from your workspace settings. It scopes exactly what the agent can touch, and you can revoke it anytime.</p>
+            <strong>Connect your client</strong>
+            <p>Follow the <a href="social-media-mcp-server.html#setup">MCP setup guide</a> or the <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md">Gemini CLI instructions</a>. Store the key in your client’s secure settings.</p>
           </div>
           <div class="step-card">
             <span class="step-number">03</span>
-            <strong>Just ask</strong>
-            <p>Post this Reel everywhere at 9am. Queue a week of content from my drafts folder. What is scheduled for Friday? Done.</p>
+            <strong>Save your first draft</strong>
+            <p>“Save a text draft titled Weekend orders with the caption ‘Orders close Friday.’ Leave it unscheduled and show me the draft ID.”</p>
           </div>
         </div>
       </div>
@@ -295,19 +294,19 @@
           <div>
             <span class="ss-eyebrow">
               <span class="ss-eyebrow__dot"></span>
-              One install
+              Optional agent skill
             </span>
-            <h2 id="agent-install-headline" class="ss-how__title">Your agent gets <br />the keys.</h2>
+            <h2 id="agent-install-headline" class="ss-how__title">Add the skill <br />to your agent.</h2>
             <p class="ss-how__text">
-              Sync Socials ships as a skill for MCP compatible agents. Install it once and your agent gets a
-              secure link to your workspace, backed by your own API key, so it can act on your accounts
-              without you babysitting a dashboard.
+              The skill teaches your agent how to use Sync Socials. Connect your workspace separately
+              with the <a href="social-media-mcp-server.html#setup">MCP setup guide</a>.
+              The API key grants read and write access across your workspace, including publishing.
             </p>
             <ul class="ss-how__list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Upload images and video from the prompt</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Add media from a supported source</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Draft, schedule, and publish across channels</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Inspect, reschedule, or cancel planned posts</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Scoped by your API key, revokable any time</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Revoke the key in Settings at any time</li>
             </ul>
           </div>
 
@@ -326,10 +325,10 @@
                   <span class="ss-term__prompt">$</span>
                   <span class="ss-term__cmd">npx skills add DamianoTobasco/sync-socials-agent <span class="ss-term__flag">-g</span></span>
                 </div>
-                <span class="ss-term__comment"># Works with OpenClaw, Claude Code, Codex, and any agent that supports skills + MCP.</span>
+                <span class="ss-term__comment"># Adds instructions only. Connect the MCP server separately.</span>
               </div>
             </div>
-            <p class="ss-note">Hosted MCP endpoint: <code>https://app.sync-socials.com/api/mcp</code>. Requires a Sync Socials account with API access and a workspace API key. Generate yours from your workspace settings. <a href="social-media-mcp-server.html" style="color:inherit; text-decoration:underline;">MCP server guide</a>. <a href="https://github.com/DamianoTobasco/sync-socials-agent" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Full docs on GitHub</a>.</p>
+            <p class="ss-note">Hosted MCP endpoint: <code>https://app.sync-socials.com/api/mcp</code>. A workspace API key requires a trial or paid plan. <a href="social-media-mcp-server.html#setup" style="color:inherit; text-decoration:underline;">MCP server guide</a>. <a href="https://github.com/DamianoTobasco/sync-socials-agent" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Full docs on GitHub</a>.</p>
           </div>
         </div>
       </div>
@@ -347,17 +346,17 @@
           <article class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg></span>
             <h3>Media upload</h3>
-            <p>Drop assets straight from your agent: images, carousels, reels and long form video.</p>
+            <p>Choose an image or video from your library, import an HTTPS link or upload a file in supported clients.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
             <h3>Draft creation</h3>
-            <p>On brand captions, hooks and hashtags the agent can iterate on before anything goes live.</p>
+            <p>Save text for review without a website, connected social account or AI provider key.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
             <h3>Scheduling</h3>
-            <p>Queue single posts or entire campaigns. The agent respects your calendar and time zones.</p>
+            <p>Choose a time and time zone or add a post to the next open slot in your posting queue.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -376,21 +375,18 @@
           <h2>Talk to it like a social media manager.</h2>
         </div>
         <div class="cmp-prose">
-          <p>Once the skill is installed, your agent handles requests like these end to end:</p>
+          <p>Start with a draft. After connecting your workspace, try one of these prompts.</p>
           <ul>
-            <li>Schedule this video to my connected TikTok and YouTube accounts at 6pm.</li>
+            <li>Write a caption for our Friday launch. Show me two versions and wait for me to choose one.</li>
             <li>Check my X allowance, then save this caption as a draft for my connected X account.</li>
-            <li>Queue five posts from the drafts folder across this week at 9am.</li>
-            <li>Generate a month of content from sync-socials.com and schedule the best twelve.</li>
-            <li>Make a Big Number video from this stat, show me the script, then save it as a draft.</li>
+            <li>Add the approved launch post to the next open slot for my connected Threads account. Tell me the scheduled time.</li>
+            <li>List my connected social accounts and tell me which ones support video.</li>
+            <li>Write a Big Number video script about our 100th order. Wait for my approval before rendering a draft.</li>
             <li>What is scheduled for the rest of the week? Move Friday's post to Saturday morning.</li>
             <li>Write three caption variants for this product photo and save them as drafts.</li>
           </ul>
-          <p>The agent calls the same publishing pipeline the dashboard uses, so every post goes out natively
-            through supported platforms' APIs. Reach and engagement depend on the platform, content, audience and timing.</p>
-          <p>Prefer clicking? Everything works from the <a href="/#features">dashboard</a> too, and the
-            <a href="/#studio">Content Studio</a> generates the content either way. Comparing tools? See how we
-            stack up against <a href="buffer-alternative.html">Buffer</a> and
+          <p>A text draft needs no social account or AI provider key. To publish, connect a destination and confirm the post, account and timing. Scheduling, publishing and video rendering require a trial or paid plan.</p>
+          <p>Review your drafts in the <a href="https://app.sync-socials.com/app">dashboard</a> or explore <a href="/#studio">Content Studio</a>. Compare Sync Socials with <a href="buffer-alternative.html">Buffer</a> and
             <a href="hootsuite-alternative.html">Hootsuite</a>.</p>
         </div>
       </div>
@@ -406,39 +402,36 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>Can I use Sync Socials in ChatGPT?<span class="chev"></span></summary>
-            <div class="faq-a"><p>Yes. Sync Socials is published in ChatGPT. Open the app listing, connect as your Sync Socials workspace owner, and approve access. A free Sync Socials account can connect; scheduling and publishing start with the 7-day trial. No workspace API key is required for account linking. <a href="chatgpt.html">Follow the ChatGPT setup guide</a>.</p></div>
+            <div class="faq-a"><p>Yes. Open the Sync Socials app in ChatGPT and approve access as your workspace owner. You can save text drafts on a free Sync Socials account without a workspace API key. Scheduling and publishing require a trial or paid plan. <a href="chatgpt.html">Follow the ChatGPT setup guide</a>.</p></div>
           </details>
           <details class="faq-item">
             <summary>Which social platforms can my agent publish to?<span class="chev"></span></summary>
-            <div class="faq-a"><p>TikTok, YouTube, LinkedIn personal profiles, Discord, Slack and Telegram are live. Facebook Pages and linked Instagram professional accounts are available for new and existing customers. X/Twitter is live on active paid Growth subscriptions after the trial, with usage limits. Connect X through OAuth in Connections. Pinterest and LinkedIn company pages are not currently supported. Refresh your client’s tool list or installed Sync Socials instructions if it still says X is unsupported. Check current workspace capabilities and the X allowance before publishing. The published Claude plugin’s X instructions are awaiting an update; use the dashboard for X until that update is available.</p></div>
+            <div class="faq-a"><p>Connect TikTok, YouTube, Facebook Pages, linked Instagram professional accounts, LinkedIn personal profiles, Threads, Bluesky, Telegram, Discord or Slack. X requires an active paid Growth subscription after the trial and has <a href="help/connect-x.html">separate limits</a>. Pinterest and LinkedIn company pages are unsupported.</p></div>
           </details>
 
           <details class="faq-item">
             <summary>What is MCP and why does it matter for social media?<span class="chev"></span></summary>
-            <div class="faq-a"><p>MCP, the Model Context Protocol, is an open standard that lets AI agents
-              use external tools. Sync Socials exposes media upload, drafting, scheduling and publishing as
-              MCP tools, so any compatible agent can run your social media accounts from a plain English
-              prompt.</p></div>
+            <div class="faq-a"><p>The Model Context Protocol (MCP) lets an AI agent use external tools. With the <a href="social-media-mcp-server.html">Sync Socials MCP server</a>, a connected agent can save drafts, upload media, schedule approved posts and check delivery.</p></div>
           </details>
           <details class="faq-item">
             <summary>Which AI agents work with Sync Socials?<span class="chev"></span></summary>
-            <div class="faq-a"><p>Choose <a href="chatgpt.html">ChatGPT</a>, <a href="claude.html">Claude Chat or Cowork</a>, or the <a href="#install">API-key instructions for Codex, Claude Code, OpenClaw and compatible MCP clients</a>. Setup and capabilities vary by client.</p></div>
+            <div class="faq-a"><p>Use the <a href="chatgpt.html">ChatGPT app</a> or the <a href="claude.html">plugin for Claude Code, Cowork and Claude apps</a>. For API-key clients, see the <a href="social-media-mcp-server.html#setup">Codex and OpenClaw setup guide</a> or the <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md">Gemini CLI extension guide</a>. Available tools vary by client.</p></div>
           </details>
           <details class="faq-item">
             <summary>Do I need to know how to code?<span class="chev"></span></summary>
-            <div class="faq-a"><p>You do not need to write application code. Use account authorization for ChatGPT or Claude Chat and Cowork. For API-key clients, install the skill and configure your key in the agent environment. Then create drafts or schedule posts to the accounts you select.</p></div>
+            <div class="faq-a"><p>No. In ChatGPT and Claude you can approve access through your account. Other MCP clients may require a workspace API key and a configuration command. The agent skill is optional.</p></div>
           </details>
           <details class="faq-item">
             <summary>Is it safe to let an AI agent post for me?<span class="chev"></span></summary>
-            <div class="faq-a"><p>You can revoke the connected-agent authorization or workspace API key in Sync Socials Settings. Sync Socials does not ask for your social-network passwords. Social accounts use official OAuth where supported; Telegram uses a bot token, and Discord and Slack use channel webhooks. Ask the agent to create drafts for your review before scheduling or publishing.</p></div>
+            <div class="faq-a"><p>An API key grants workspace read and write access, including publishing. Keep it out of chat. Ask for a draft first and review the content, account and timing before scheduling. You can revoke an agent connection or API key in Sync Socials Settings.</p></div>
           </details>
           <details class="faq-item">
             <summary>What can the agent actually do?<span class="chev"></span></summary>
-            <div class="faq-a"><p>Read workspace and brand context, list connected accounts and media, import media, generate text concepts, render template videos from a script you approve, create or edit drafts, schedule or publish selected posts, add posts to your posting queue, reschedule or cancel planned posts, and check delivery status. Media-generation capabilities vary by client: the Claude connector uses existing images and videos and template videos, and does not generate media with AI models. Supported generation may finish asynchronously.</p></div>
+            <div class="faq-a"><p>A connected agent can browse media, draft captions, render template videos, schedule approved posts, manage the queue and check delivery. Claude uses existing media and template videos. Hosted concept generation requires a configured AI provider.</p></div>
           </details>
           <details class="faq-item">
             <summary>Does agent access cost extra?<span class="chev"></span></summary>
-            <div class="faq-a"><p>MCP and API access is included in the Growth plan at $19.95 a month or $199.50 a year, after a free 7 day trial. Some generation features require a configured AI provider and use that provider's allowance; provider charges are separate.</p></div>
+            <div class="faq-a"><p>You can link ChatGPT or Claude and save text drafts on a free Sync Socials account. Workspace API keys, scheduling and publishing require an active trial or a Growth or Agency plan. Your AI provider may charge separately for generation.</p></div>
           </details>
         </div>
         <p class="faq-foot">Still curious? <!--email_off--><a href="mailto:contact@sync-socials.com">Ask away</a><!--/email_off--></p>
@@ -448,10 +441,10 @@
     <!-- ===== Final CTA ===== -->
     <section class="section cta-band">
       <div class="container cta-inner" data-sky="night">
-        <h2>Stop posting. Start prompting.</h2>
-        <p>Install the skill, hand your agent the keys, and get back to building.</p>
+        <h2>Try your first draft.</h2>
+        <p>Link ChatGPT or Claude and save a caption for review. You can choose a social account later.</p>
         <a class="btn btn-primary btn-lg" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Get started free</a>
-        <p class="trial-disclosure">No card to start. Explore and draft for free; the 7-day Growth trial begins when you&rsquo;re ready to schedule or publish: $0 today, then $19.95/month. Cancel before it ends to avoid a charge.</p>
+        <p class="trial-disclosure">No card needed to draft in a linked account. API keys, scheduling and publishing require a trial or paid plan. The 7-day Growth trial costs $0 today, then $19.95/month. Cancel before it ends to avoid a charge.</p>
       </div>
     </section>
   </main>
