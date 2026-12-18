@@ -2327,6 +2327,25 @@ h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; letter-spacing: 
 .guide-prose section { display: grid; gap: 16px; scroll-margin-top: 100px; }
 .guide-prose h2 { color: var(--text); font-size: clamp(24px, 4vw, 30px); line-height: 1.25; }
 .guide-prose h3 { font-size: 20px; line-height: 1.35; }
+.reel-example {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 32px);
+  padding: clamp(16px, 3vw, 24px);
+  background: var(--surface-2);
+  border-radius: 20px;
+}
+.reel-example video { width: 100%; height: auto; display: block; border-radius: 12px; }
+.reel-example figcaption { display: grid; gap: 12px; }
+.reel-example figcaption h3, .reel-example .kicker { margin: 0; }
+.reel-example summary { cursor: pointer; color: var(--accent-ink); font-weight: 600; }
+.reel-example details p { margin-top: 8px; font-size: 15px; }
+@media (max-width: 640px) {
+  .reel-example { grid-template-columns: minmax(0, 1fr); }
+  .reel-example video { max-width: 250px; margin: 0 auto; }
+}
 .guide-prose ol { padding-left: 24px; display: grid; gap: 10px; }
 .guide-prose blockquote { padding: 18px 22px; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--surface-2); color: var(--text); }
 .seo-guide .guide-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }

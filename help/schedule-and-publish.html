@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Create, schedule, and publish a post | Sync Socials Help</title>
-  <meta name="description" content="How the composer works: quick post versus all options, per-channel captions, scheduling in your timezone, and what happens after you publish." />
+  <meta name="description" content="Customize captions for each account, schedule a post for a specific time or add it to your weekly posting queue, and check delivery." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Sync Socials" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Create, schedule, and publish a post" />
-  <meta property="og:description" content="How the composer works: quick post versus all options, per-channel captions, scheduling in your timezone, and what happens after you publish." />
+  <meta property="og:description" content="Customize captions for each account, schedule a post for a specific time or add it to your weekly posting queue, and check delivery." />
   <meta property="og:url" content="https://sync-socials.com/help/schedule-and-publish.html" />
   <meta property="og:image" content="https://sync-socials.com/assets/og-home-v3.png" />
   <meta property="og:image:secure_url" content="https://sync-socials.com/assets/og-home-v3.png" />
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@syncyoursocials" />
   <meta name="twitter:title" content="Create, schedule, and publish a post" />
-  <meta name="twitter:description" content="How the composer works: quick post versus all options, per-channel captions, scheduling in your timezone, and what happens after you publish." />
+  <meta name="twitter:description" content="Customize captions for each account, schedule a post for a specific time or add it to your weekly posting queue, and check delivery." />
   <meta name="twitter:image" content="https://sync-socials.com/assets/og-home-v3.png" />
   <meta name="twitter:image:alt" content="Sync Socials: schedule once, publish everywhere." />
   <link rel="canonical" href="https://sync-socials.com/help/schedule-and-publish.html" />
@@ -42,7 +42,7 @@
       "@id": "https://sync-socials.com/help/schedule-and-publish.html",
       "url": "https://sync-socials.com/help/schedule-and-publish.html",
       "name": "Create, schedule, and publish a post",
-      "description": "How the composer works: quick post versus all options, per-channel captions, scheduling in your timezone, and what happens after you publish.",
+      "description": "Customize captions for each account, schedule a post for a specific time or add it to your weekly posting queue, and check delivery.",
       "inLanguage": "en-US",
       "isPartOf": {
         "@id": "https://sync-socials.com/#website"
@@ -137,7 +137,7 @@
 
     <div class="container narrow guide-content">
       <nav class="guide-toc" aria-label="On this page">
-        <a href="#types">Text, image, or video</a><a href="#quick">Quick post and all options</a><a href="#destinations">Destinations</a><a href="#time">Scheduling</a><a href="#after">After publishing</a><a href="#recovery">Unsaved work</a>
+        <a href="#types">Text, image, or video</a><a href="#quick">Quick post and all options</a><a href="#destinations">Destinations</a><a href="#time">Scheduling</a><a href="#queue">How to set up a weekly posting queue</a><a href="#after">After publishing</a><a href="#recovery">Unsaved work</a>
       </nav>
 
       <article class="cmp-prose guide-prose">
@@ -168,8 +168,20 @@
 <section id="time">
 <h2>Scheduling</h2>
 
-<p>Enter a date and time, or use the suggested slots. Times are read in the workspace timezone shown beside the field; change it in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings">Settings</a> if it's wrong. <strong>Schedule</strong> queues the post; <strong>Publish now</strong> sends it immediately; <strong>Save draft</strong> keeps it without a time.</p>
+<p>To publish at a specific time, enter the date and time in the workspace timezone and choose <strong>Schedule</strong>. Check the timezone beside the field and change it in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings">Settings</a> if needed. <strong>Publish now</strong> starts delivery immediately. <strong>Save draft</strong> keeps the post without a time.</p>
 <p>Scheduled posts show on the <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fcalendar">Calendar</a>. Drag one to a new day or time to reschedule it without rebuilding the post. Edit a scheduled post from Home or Drafts until it starts publishing.</p>
+
+</section>
+<section id="queue">
+<h2>How to set up a weekly posting queue</h2>
+
+<ol>
+  <li>As the workspace owner, open <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23posting-schedule">Settings → Posting schedule</a>. Choose up to 50 times a week in your workspace timezone and select <strong>Save schedule</strong>.</li>
+  <li>In the composer, choose your accounts and check <strong>Next queue slot</strong>. Sync Socials looks for the earliest time at least 10 minutes away when every selected account is free.</li>
+  <li>Review the post and choose <strong>Add to queue</strong>. Check the saved time on the Calendar. The weekly times repeat, but each post goes out once.</li>
+</ol>
+<p>Suppose you post on Mondays at 9 a.m. and noon. Instagram already has a post at 9. If you queue one post for both Instagram and Threads, it can take noon if both accounts are free.</p>
+<p>If the queue has no opening in the next 60 days, add more posting times or schedule the post manually. You can also <a href="/chatgpt.html#publishing">ask ChatGPT to queue an approved draft</a>.</p>
 
 </section>
 <section id="after">
@@ -211,7 +223,7 @@
   </footer>
   <script src="/script.js?v=9"></script>
   <script src="/sky.js?v=2" defer></script>
-<script src="/growth.js?v=4" data-ads="meta" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
+<script src="/growth.js?v=5" data-ads="meta" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
 <script src="/support-widget.js?v=3" defer></script>
 </body>
 </html>

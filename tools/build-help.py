@@ -15,7 +15,7 @@ APP = "https://app.sync-socials.com"
 LASTMOD = "2026-10-16"
 STYLES_VERSION = 19
 SCRIPT_VERSION = 9
-GROWTH_VERSION = 4
+GROWTH_VERSION = 5
 SKY_VERSION = 2
 WIDGET_VERSION = 3
 
@@ -28,9 +28,10 @@ CREATE = f"{APP}/login?next=%2Fapp%2Fcreate"
 POSTED = f"{APP}/login?next=%2Fapp%2Fposted"
 CALENDAR = f"{APP}/login?next=%2Fapp%2Fcalendar"
 SUPPORT = "mailto:contact@sync-socials.com"
+PAID_API_ALLOWANCE = "6,500 API requests and 1,500 post changes"
 
 
-def head(slug, title, description, kicker=None, breadcrumb=None):
+def head(slug, title, description, *, breadcrumb=None, meta_title=None, meta_description=None):
     url = f"{SITE}/help/{slug}" if slug != "index.html" else f"{SITE}/help/"
     crumbs = [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
@@ -65,14 +66,16 @@ def head(slug, title, description, kicker=None, breadcrumb=None):
             {"@type": "BreadcrumbList", "itemListElement": crumbs},
         ],
     }
-    t = html.escape(title, quote=True)
-    d = html.escape(description, quote=True)
+    # A search and social preview can differ from the article and its help card.
+    page_title = html.escape(meta_title or f"{title} | Sync Socials Help", quote=True)
+    t = html.escape(meta_title or title, quote=True)
+    d = html.escape(meta_description or description, quote=True)
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{t} | Sync Socials Help</title>
+  <title>{page_title}</title>
   <meta name="description" content="{d}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta property="og:type" content="article" />
@@ -205,8 +208,11 @@ def guide(slug, kicker, title, lead, sections, related=()):
 PAGES = {}
 
 
-def page(slug, *, kicker, title, description, lead, sections, related=(), group):
-    PAGES[slug] = dict(kicker=kicker, title=title, description=description, lead=lead, sections=sections, related=related, group=group)
+def page(slug, *, kicker, title, description, lead, sections, related=(), group, meta_title=None, meta_description=None):
+    PAGES[slug] = dict(
+        kicker=kicker, title=title, description=description, lead=lead, sections=sections,
+        related=related, group=group, meta_title=meta_title, meta_description=meta_description,
+    )
 
 
 page(
@@ -254,6 +260,8 @@ page(
     kicker="Facebook and Instagram",
     title="Connect a Facebook Page and Instagram account",
     description="Connect Facebook Pages and linked Instagram professional accounts through Facebook Login, and fix the common “no Pages available” problem.",
+    meta_title="How to Connect Facebook Page to Instagram | Sync Socials",
+    meta_description="Connect a Facebook Page to Instagram: link a professional account, then connect both in Sync Socials with one Facebook Login. Includes the no-Pages fix.",
     lead="Facebook and Instagram connect through one Facebook Login. Personal profiles aren't supported by Meta's publishing API, so you need a Page, and Instagram needs to be a professional account linked to that Page.",
     sections=[
         ("requirements", "What you need", """
@@ -288,7 +296,7 @@ page(
   <li><strong>Instagram:</strong> photo posts with up to 10 images and videos, which publish as Reels. Text-only posts aren't possible on Instagram.</li>
   <li>Images must be between 4:5 and 1.91:1 for Instagram. The composer shows which images need a crop and lets you choose the focus point.</li>
 </ul>
-<p>Views, reach, and interactions for both platforms appear under <strong>Analytics</strong> after the first sync.</p>
+<p>Once the professional account appears in Connections, you can <a href="/instagram-scheduler.html">schedule Instagram photos and Reels</a>. Views, reach, and interactions for both platforms appear under <strong>Analytics</strong> after the first sync.</p>
 """),
         ("reconnect", "Reconnecting", f"""
 <p>Meta tokens expire and are refreshed automatically. If an account shows <strong>Needs reconnect</strong>, the token could not be refreshed, usually because the password changed, the Page role changed, or the permission was removed in Facebook settings. Choose <strong>Reconnect</strong> on the account in <a href="{CONNECTIONS}">Connections</a>; scheduled posts to that account resume once it's back.</p>
@@ -347,7 +355,7 @@ page(
   <li>Open <a href="{CONNECTIONS}">Connections</a> and choose <strong>Connect TikTok</strong>.</li>
   <li>Sign in to TikTok and keep <strong>both</strong> requested permissions enabled. If you remove one, the connection fails with a permission error; reconnect and approve both.</li>
 </ol>
-<p>The connected account shows its display name and avatar. Several TikTok accounts can be connected to one workspace.</p>
+<p>Check the display name and avatar before you <a href="/tiktok-scheduler.html">schedule a TikTok video or photo post</a>, especially if you manage several TikTok accounts.</p>
 """),
         ("settings", "Settings on every TikTok post", """
 <p>TikTok requires a few choices on each post. They appear in the composer when a TikTok account is selected:</p>
@@ -383,7 +391,7 @@ page(
   <li>Sign in with the Instagram account that owns the Threads profile and allow the requested permissions.</li>
 </ol>
 <ul>
-  <li>Text posts up to 500 characters, photo posts with up to 10 images, and videos.</li>
+  <li>You can <a href="/threads-scheduler.html">schedule Threads posts</a> with up to 500 characters, up to 10 images, or one video.</li>
   <li>Hashtags count toward the 500 characters.</li>
   <li>The connection lasts about 60 days and renews itself while you keep using it; if it shows <strong>Needs reconnect</strong>, connect again.</li>
 </ul>
@@ -394,7 +402,7 @@ page(
   <li>In <a href="{CONNECTIONS}">Connections</a>, open the Bluesky card, paste the app password, and enter your handle, like <code>you.bsky.social</code>.</li>
 </ol>
 <ul>
-  <li>Text posts up to 300 characters and photo posts with up to 4 images. Links and hashtags are sent as proper Bluesky links and tags.</li>
+  <li>You can <a href="/bluesky-scheduler.html">schedule Bluesky posts</a> with up to 300 characters and up to 4 images. Links and hashtags are sent as proper Bluesky links and tags.</li>
   <li>Images are compressed for Bluesky's 1 MB limit automatically; a very large image may still need to be resized before upload.</li>
   <li>Video isn't supported yet.</li>
   <li>Never use your main Bluesky password. To disconnect, remove the account in Connections or revoke the app password in Bluesky.</li>
@@ -508,7 +516,7 @@ page(
     group="Publishing",
     kicker="Composer",
     title="Create, schedule, and publish a post",
-    description="How the composer works: quick post versus all options, per-channel captions, scheduling in your timezone, and what happens after you publish.",
+    description="Customize captions for each account, schedule a post for a specific time or add it to your weekly posting queue, and check delivery.",
     lead="Write once, choose destinations, pick a time. Sync Socials adapts the post to each platform's format and tells you exactly what was delivered.",
     sections=[
         ("types", "Text, image, or video", """
@@ -527,8 +535,17 @@ page(
 <p>Select the connected accounts the post should go to. <strong>Remember</strong> saves the current selection as your default for next time. Platform limits for the selected accounts, such as image counts and caption lengths, appear under the destination list.</p>
 """),
         ("time", "Scheduling", f"""
-<p>Enter a date and time, or use the suggested slots. Times are read in the workspace timezone shown beside the field; change it in <a href="{SETTINGS}">Settings</a> if it's wrong. <strong>Schedule</strong> queues the post; <strong>Publish now</strong> sends it immediately; <strong>Save draft</strong> keeps it without a time.</p>
+<p>To publish at a specific time, enter the date and time in the workspace timezone and choose <strong>Schedule</strong>. Check the timezone beside the field and change it in <a href="{SETTINGS}">Settings</a> if needed. <strong>Publish now</strong> starts delivery immediately. <strong>Save draft</strong> keeps the post without a time.</p>
 <p>Scheduled posts show on the <a href="{CALENDAR}">Calendar</a>. Drag one to a new day or time to reschedule it without rebuilding the post. Edit a scheduled post from Home or Drafts until it starts publishing.</p>
+"""),
+        ("queue", "How to set up a weekly posting queue", f"""
+<ol>
+  <li>As the workspace owner, open <a href="{SETTINGS}%23posting-schedule">Settings → Posting schedule</a>. Choose up to 50 times a week in your workspace timezone and select <strong>Save schedule</strong>.</li>
+  <li>In the composer, choose your accounts and check <strong>Next queue slot</strong>. Sync Socials looks for the earliest time at least 10 minutes away when every selected account is free.</li>
+  <li>Review the post and choose <strong>Add to queue</strong>. Check the saved time on the Calendar. The weekly times repeat, but each post goes out once.</li>
+</ol>
+<p>Suppose you post on Mondays at 9 a.m. and noon. Instagram already has a post at 9. If you queue one post for both Instagram and Threads, it can take noon if both accounts are free.</p>
+<p>If the queue has no opening in the next 60 days, add more posting times or schedule the post manually. You can also <a href="/chatgpt.html#publishing">ask ChatGPT to queue an approved draft</a>.</p>
 """),
         ("after", "After publishing", f"""
 <p>A background worker publishes each destination separately and retries temporary platform errors. <a href="{POSTED}">Posted</a> lists every post with the result per destination: delivered, failed, or still processing on the platform's side. If one destination fails while others succeed, the post is marked as a partial failure and you can retry just the failed ones.</p>
@@ -643,9 +660,18 @@ page(
     group="AI and agents",
     kicker="Content Studio",
     title="Content Studio and your own AI key",
-    description="Generate campaign concepts, hooks, captions, and short vertical videos with your own OpenAI or Claude key. Sync Socials adds no markup.",
-    lead="AI generation is optional. Everything else in Sync Socials works without a key; add one when you want the Studio to draft ideas and videos for you.",
+    description="Make a vertical video from a script without filming, or turn your website and clips into a campaign. Learn which features need an AI key.",
+    lead="You can make a video from a script without footage or a separate AI key. To generate campaign ideas from your website, connect an AI provider in Settings.",
     sections=[
+        ("templates", "Make a vertical video without filming", f"""
+<p>You can preview and customize templates for free. Rendering a video requires a trial or paid plan and uses your workspace's production allowance.</p>
+<ol>
+  <li>Open <a href="{APP}/login?next=%2Fapp%2Ftemplates">Video templates</a>. Choose <strong>Night Cam</strong> for a security camera scene, <strong>Blueprint</strong> to explain a process, or <strong>Big Number</strong> to reveal a statistic.</li>
+  <li>Enter your business name, brand color, and topic. Choose <strong>Copy prompt</strong> and paste it into a connected assistant such as ChatGPT or Claude.</li>
+  <li>Check the script, including any numbers, before you approve it. Sync Socials draws the animation and saves a vertical 9:16 video in Drafts.</li>
+</ol>
+<p>Watch the draft and check the caption before choosing a destination. See <a href="/chatgpt.html#reel">how to make and schedule an Instagram Reel with ChatGPT</a>.</p>
+"""),
         ("what", "What the Studio does", """
 <ul>
   <li>Turns a short business brief or website into campaign concepts, each with a hook, a caption, and hashtags.</li>
@@ -661,7 +687,7 @@ page(
 <p>Concept generation uses a small amount of text model usage per run. Image generation and provider-rendered video cost whatever your provider charges; check your provider dashboard for exact pricing. Reaction-clip renders don't use your key.</p>
 """),
         ("agents", "Studio through your agent", """
-<p>Connected agents can call the same concept and video tools. A workspace AI key is still required for generation; it isn't needed to save a caption, browse media, or schedule.</p>
+<p>Connected agents need a workspace AI key to generate campaign concepts through the Studio. They can use templates, save captions, browse media, and schedule posts without a separate AI provider key. The Claude connector can assemble existing footage and render templates. It cannot generate new footage, images, speech, or music with AI models.</p>
 """),
     ],
     related=("ai-agents-and-mcp.html", "schedule-and-publish.html"),
@@ -683,13 +709,23 @@ page(
 </ul>
 """),
         ("keys", "Workspace API keys", f"""
-<p>Create a key in <a href="{APP}/login?next=%2Fapp%2Fsettings%23api">Settings → API</a>. The Growth plan includes one active key; revoking it stops every client using it immediately. Keep keys in the agent's environment, never in a prompt or a public repository.</p>
+<p>On a trial or paid plan, the workspace owner can create a key in <a href="{SETTINGS}%23api">Settings → API</a>. Growth includes one active key and Agency includes three. Revoking a key immediately stops every client using it. Store keys in the agent's secure settings and keep them out of prompts and public repositories.</p>
+"""),
+        ("limits", "API and assistant usage limits", f"""
+<p>Each workspace shares its allowances across all keys and linked assistants. They reset on the first day of each calendar month at midnight UTC.</p>
+<ul>
+  <li><strong>Growth and Agency</strong> each include {PAID_API_ALLOWANCE} per month.</li>
+  <li><strong>Free exploration</strong> through a linked assistant includes 5,000 requests and 750 post changes per month. You can save drafts for free. Scheduling and publishing require a trial or paid plan.</li>
+</ul>
+<p>REST requests and MCP tool calls count toward the request total. Creating a scheduled post through the API also uses one post change. Editing it later uses another. Reaching the limit leaves existing scheduled posts in place.</p>
+<p>Each workspace also allows 30 ordinary requests per minute and 25 GB of API uploads per month. Connection checks and tool discovery have a separate rate limit and use no monthly requests.</p>
+<p>Check usage in <a href="{SETTINGS}%23api">Settings → API</a> on a paid plan, or ask your assistant to show the remaining allowance with <code>syncsocials_get_workspace</code>. <a href="/help/connect-x.html">X publishing limits</a> apply separately.</p>
 """),
         ("safety", "What an agent can and can't do", """
 <ul>
   <li>It works only inside the workspace you approved and only with accounts already connected in Connections. Agent access does not connect social accounts for you.</li>
   <li>Scheduling and publishing happen only when you ask. Drafts can be saved without a destination.</li>
-  <li>It can make template videos (Night Cam, Blueprint, and Big Number) from a script you approve, and add a post to your posting queue so it takes the next free slot.</li>
+  <li>It can <a href="/help/content-studio-and-ai-keys.html#templates">make template videos</a> from a script you approve and add a post to your <a href="/help/schedule-and-publish.html#queue">weekly posting queue</a>.</li>
   <li>Disconnect an agent any time from Settings → Connected agents. Scheduled posts stay in the queue.</li>
 </ul>
 """),
@@ -707,29 +743,31 @@ page(
     sections=[
         ("free", "Exploring free", """
 <p>Every new account starts free with no card: connect one account per platform (X excluded), upload media, and keep unlimited drafts.</p>
-<p>Scheduling or publishing a post saves it as a draft and offers the 7-day trial. API access and the Content Studio need a paid plan or the trial.</p>
+<p>You can link ChatGPT or Claude and preview video templates for free. If you try to schedule or publish, Sync Socials saves the post as a draft and offers the 7-day trial. Creating workspace API keys, generating campaign concepts, and rendering videos also require a trial or paid plan.</p>
 """),
         ("trial", "The 7-day trial", f"""
 <p>When you're ready to schedule and publish, start the trial from the banner or from <a href="{BILLING}">Billing</a>. Stripe takes a card, charges $0 today, and the subscription renews when the trial ends unless you cancel first: <strong>$19.95 per month</strong> or <strong>$199.50 per year</strong> on Growth, <strong>$39.99 per month</strong> or <strong>$399 per year</strong> on Agency. X publishing isn't included during the trial.</p>
 <p>The trial is for your first paid plan only; Stripe confirms eligibility and the first payment date on the checkout page.</p>
 """),
-        ("plan", "Growth and Agency", """
-<p><strong>Growth</strong> includes:</p>
+        ("plan", "Growth and Agency", f"""
+<p>Both plans include unlimited dashboard scheduling and drafts with no per-post fees.</p>
+<h3>Growth</h3>
 <ul>
-  <li>Unlimited scheduling and drafts, with no per-post fees.</li>
   <li>Up to 20 connected accounts per platform.</li>
-  <li>Every live platform, plus the X allowance after the trial.</li>
+  <li>Every live platform. <a href="/help/connect-x.html">X publishing</a> is exclusive to paid Growth after the trial.</li>
   <li>Media library, calendar, analytics for Facebook, Instagram, and YouTube, and delivery tracking for everything.</li>
   <li>MCP and API access with one active API key.</li>
 </ul>
-<p><strong>Agency</strong> adds everything a team needs:</p>
+<h3>Agency</h3>
 <ul>
   <li>Invite up to 4 team members (5 seats) to work in the same workspace.</li>
   <li>Up to 50 connected accounts per platform.</li>
   <li>Three active API keys, so each tool or agent gets its own.</li>
   <li>Priority support from the founder.</li>
 </ul>
-<p>If Agency isn't offered on your Billing page yet, it's still rolling out; email support and we'll set it up for you.</p>
+<p>If Agency isn't offered on your Billing page, email support for help.</p>
+<h3>API limits for both plans</h3>
+<p>Growth and Agency each include {PAID_API_ALLOWANCE} per workspace per UTC calendar month. All keys and linked assistants share these <a href="/help/ai-agents-and-mcp.html#limits">API and assistant allowances</a>.</p>
 """),
         ("manage", "Change plan, update card, or cancel", f"""
 <p>The workspace owner opens <a href="{BILLING}">Billing</a> and chooses <strong>Open billing portal</strong>. The Stripe portal handles payment methods, invoices, switching between monthly and yearly, and cancellation. Cancelling takes effect at the end of the paid period; you keep access until then.</p>
@@ -818,7 +856,10 @@ def main():
     os.makedirs(out, exist_ok=True)
     written = []
     for slug, meta in PAGES.items():
-        doc = head(slug, meta["title"], meta["description"], breadcrumb=meta["title"]) + guide(
+        doc = head(
+            slug, meta["title"], meta["description"], breadcrumb=meta["title"],
+            meta_title=meta["meta_title"], meta_description=meta["meta_description"],
+        ) + guide(
             slug, meta["kicker"], meta["title"], meta["lead"], meta["sections"], meta["related"]
         ) + FOOTER
         with open(os.path.join(out, slug), "w") as fh:

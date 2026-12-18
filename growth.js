@@ -1,4 +1,4 @@
-/* Optional first-party measurement and the site's single optional-cookie prompt; identical copy in the static marketing site. */
+/* Marketing-site collector. Shares the app's consent and attribution cookies. */
 (() => {
   'use strict';
   if (window.syncSocialsGrowth) return;
@@ -13,10 +13,57 @@
   function write(name, value, seconds) { document.cookie = name + '=' + encodeURIComponent(value) + '; Max-Age=' + seconds + suffix; }
   function clear() { [acquisitionKey, visitKey].forEach(k => { write(k, '', 0); document.cookie = k + '=; Max-Age=0; Path=/; SameSite=Lax'; }); }
   function label(v) { return typeof v === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_. -]{0,79}$/.test(v.trim()) ? v.trim() : null; }
+  // Use fixed public content labels for untagged entrances. Never copy a URL
+  // into a cookie or report. Omit deletion, account and unknown routes.
+  const entryLabels = new Map([
+    ['/', 'entry.home'],
+    ['/index.html', 'entry.home'],
+    ['/referral.html', 'entry.partners'],
+    ['/buffer-alternative.html', 'entry.buffer'],
+    ['/hootsuite-alternative.html', 'entry.hootsuite'],
+    ['/ai-social-media-agent.html', 'entry.agents'],
+    ['/chatgpt.html', 'entry.chatgpt'],
+    ['/claude.html', 'entry.claude'],
+    ['/social-media-mcp-server.html', 'entry.mcp'],
+    ['/tiktok-scheduler.html', 'entry.tiktok'],
+    ['/instagram-scheduler.html', 'entry.instagram'],
+    ['/threads-scheduler.html', 'entry.threads'],
+    ['/bluesky-scheduler.html', 'entry.bluesky'],
+    ['/help/', 'entry.help'],
+    ['/help/index.html', 'entry.help'],
+    ['/help/ai-agents-and-mcp.html', 'entry.help.agents'],
+    ['/help/billing-trial-and-cancellation.html', 'entry.help.billing'],
+    ['/help/connect-facebook-instagram.html', 'entry.help.facebook-instagram'],
+    ['/help/connect-linkedin.html', 'entry.help.linkedin'],
+    ['/help/connect-telegram-discord-slack.html', 'entry.help.communities'],
+    ['/help/connect-threads-bluesky.html', 'entry.help.threads-bluesky'],
+    ['/help/connect-tiktok.html', 'entry.help.tiktok'],
+    ['/help/connect-x.html', 'entry.help.x'],
+    ['/help/connect-youtube.html', 'entry.help.youtube'],
+    ['/help/content-studio-and-ai-keys.html', 'entry.help.studio'],
+    ['/help/getting-started.html', 'entry.help.start'],
+    ['/help/media-requirements.html', 'entry.help.media'],
+    ['/help/schedule-and-publish.html', 'entry.help.scheduling'],
+    ['/help/team-and-security.html', 'entry.help.team'],
+    ['/help/timezones.html', 'entry.help.timezones'],
+    ['/help/why-did-my-post-fail.html', 'entry.help.delivery'],
+  ]);
+  const assistantSources = new Set([
+    'chatgpt', 'chatgpt.com', 'chat.openai.com', 'claude', 'claude.ai',
+    'gemini', 'gemini.google.com', 'grok', 'grok.com', 'perplexity', 'perplexity.ai',
+  ]);
+  function entryContent(params) {
+    if (!['sync-socials.com', 'www.sync-socials.com'].includes(location.hostname)) return null;
+    // Preserve campaign grouping for all tagged links except a lone AI source.
+    const keys = [...params.keys()];
+    if (keys.length && !(keys.length === 1 && keys[0] === 'utm_source' &&
+        assistantSources.has(params.get('utm_source').toLowerCase()))) return null;
+    return entryLabels.get(location.pathname) || null;
+  }
   function entrance() {
     const p = new URLSearchParams(location.search); let source = label(p.get('utm_source'));
     if (!source) { try { const host = new URL(document.referrer).hostname; source = host === 'sync-socials.com' || host.endsWith('.sync-socials.com') ? null : label(host); } catch { /* no referrer */ } }
-    return { source: source || 'direct', medium: label(p.get('utm_medium')), campaign: label(p.get('utm_campaign')), content: label(p.get('utm_content')), referral: label(p.get('ref') || p.get('via') || p.get('ref_code')), capturedAt: new Date().toISOString() };
+    return { source: source || 'direct', medium: label(p.get('utm_medium')), campaign: label(p.get('utm_campaign')), content: label(p.get('utm_content')) || entryContent(p), referral: label(p.get('ref') || p.get('via') || p.get('ref_code')), capturedAt: new Date().toISOString() };
   }
   const protectedPath = () => /^\/(app|api|oauth|auth)(\/|$)/.test(location.pathname);
   const privacySignal = () => Boolean(navigator.globalPrivacyControl || navigator.doNotTrack === '1');
@@ -36,7 +83,7 @@
   // share one compact panel so visitors never face two stacked pop-ups.
   const choices = {
     analytics: {
-      text: 'Analytics: count visits and remember campaign tags for 30 days. No fingerprinting.',
+      text: 'Allow analytics to count visits and remember the entry page or campaign labels in a cookie for 30 days. No fingerprinting.',
       noun: 'analytics',
       current: () => read(consentKey),
       decide(value) { write(consentKey, value, 180 * 86400); if (value === 'denied') clear(); else void record(); },

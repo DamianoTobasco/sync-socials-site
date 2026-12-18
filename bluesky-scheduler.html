@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluesky Scheduler | Schedule Bluesky Posts</title>
-  <meta name="description" content="Schedule Bluesky posts with an app password. Text up to 300 characters and up to 4 images. Video is not supported yet." />
+  <title>Bluesky Scheduler for Text and Photo Posts | Sync Socials</title>
+  <meta name="description" content="Schedule Bluesky posts with up to four photos. Connect with an app password, pick a date or use a weekly queue, and check delivery from your calendar." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sync Socials" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Bluesky Scheduler | Schedule Bluesky Posts" />
-  <meta property="og:description" content="Schedule Bluesky posts with an app password. Text up to 300 characters and up to 4 images. Video is not supported yet." />
+  <meta property="og:title" content="Bluesky Scheduler for Text and Photo Posts | Sync Socials" />
+  <meta property="og:description" content="Schedule Bluesky posts with up to four photos. Connect with an app password, pick a date or use a weekly queue, and check delivery from your calendar." />
   <meta property="og:url" content="https://sync-socials.com/bluesky-scheduler.html" />
   <meta property="og:image" content="https://sync-socials.com/assets/og-home-v3.png" />
   <meta property="og:image:secure_url" content="https://sync-socials.com/assets/og-home-v3.png" />
@@ -20,8 +20,8 @@
   <meta property="og:image:alt" content="Sync Socials: schedule once, publish everywhere." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@syncyoursocials" />
-  <meta name="twitter:title" content="Bluesky Scheduler | Schedule Bluesky Posts" />
-  <meta name="twitter:description" content="Schedule Bluesky posts with an app password. Text up to 300 characters and up to 4 images. Video is not supported yet." />
+  <meta name="twitter:title" content="Bluesky Scheduler for Text and Photo Posts | Sync Socials" />
+  <meta name="twitter:description" content="Schedule Bluesky posts with up to four photos. Connect with an app password, pick a date or use a weekly queue, and check delivery from your calendar." />
   <meta name="twitter:image" content="https://sync-socials.com/assets/og-home-v3.png" />
   <meta name="twitter:image:alt" content="Sync Socials: schedule once, publish everywhere." />
   <link rel="canonical" href="https://sync-socials.com/bluesky-scheduler.html" />
@@ -41,8 +41,8 @@
         "@type": "WebPage",
         "@id": "https://sync-socials.com/bluesky-scheduler.html",
         "url": "https://sync-socials.com/bluesky-scheduler.html",
-        "name": "Bluesky Scheduler | Schedule Bluesky Posts",
-        "description": "Schedule Bluesky posts with an app password. Text up to 300 characters and up to 4 images. Video is not supported yet.",
+        "name": "Bluesky Scheduler for Text and Photo Posts | Sync Socials",
+        "description": "Schedule Bluesky posts with up to four photos. Connect with an app password, pick a date or use a weekly queue, and check delivery from your calendar.",
         "inLanguage": "en-US",
         "isPartOf": { "@id": "https://sync-socials.com/#website" },
         "about": { "@id": "https://sync-socials.com/#software" },
@@ -91,7 +91,7 @@
             "name": "Can I schedule a Bluesky thread?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The help center documents a single text or photo post. It does not document scheduling a chain of replies. This page does not claim thread scheduling."
+              "text": "Sync Socials schedules individual Bluesky posts. You can queue several posts at separate times, but each will appear as a separate post."
             }
           },
           {
@@ -181,8 +181,8 @@
 
       <article class="cmp-prose guide-prose">
         <section id="schedule">
-          <h2>How to schedule Bluesky posts</h2>
-          <p>Bluesky takes an app password. The steps below are from <a href="help/connect-threads-bluesky.html">Connect Threads and Bluesky</a> and the <a href="help/schedule-and-publish.html">scheduling guide</a>. Sync Socials holds the post until the time you set, then a background worker publishes it.</p>
+          <h2>How to schedule posts on Bluesky</h2>
+          <p>Connect your Bluesky handle once, then write posts in Sync Socials. Choose an exact time for a launch or <a href="help/schedule-and-publish.html#queue">set weekly posting times</a> for regular updates.</p>
           <ol>
             <li>In the Bluesky app, open <strong>Settings → Privacy and security → App passwords</strong> and add one named Sync Socials. Copy the password it shows. It looks like <code>xxxx-xxxx-xxxx-xxxx</code>.</li>
             <li>In <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fconnections">Connections</a>, open the Bluesky card, paste the app password, and enter your handle, like <code>you.bsky.social</code>.</li>
@@ -205,8 +205,8 @@
             <li><strong>Uploads.</strong> The media library accepts JPEG, PNG, WebP, and GIF up to 25 MB per image, and up to 10 files per upload. Bluesky still applies its own 4-image and 1 MB limits when the post is sent.</li>
           </ul>
           <!-- VERIFY: help does not document scheduling a Bluesky reply chain or alt text. Video is explicitly unsupported. This page does not claim reply threads or alt text. -->
-          <p>The help center documents a single text or photo post. It does not document scheduling a chain of replies, and it does not document alt text. This page does not claim either one. Tags in the composer are appended as hashtags where the platform supports them. On Bluesky, links and hashtags are sent as proper links and tags.</p>
-          <p>The billing guide lists analytics for Facebook, Instagram, and YouTube. It does not list Bluesky analytics. Posted still records whether the destination was delivered, failed, or still processing. See <a href="help/media-requirements.html">media requirements</a> and <a href="help/why-did-my-post-fail.html">why a post fails</a>.</p>
+          <p><strong>Posting to Threads too?</strong> Select both accounts and open <strong>Show all options</strong> to shorten the Bluesky caption. For example, a 400-character <a href="threads-scheduler.html">Threads post</a> needs a shorter version for Bluesky. Keep the shared media to four photos or fewer.</p>
+          <p>Open <strong>Posted</strong> to see whether delivery succeeded, failed or is still processing. Bluesky engagement analytics are unavailable. See <a href="help/media-requirements.html">media requirements</a> and <a href="help/why-did-my-post-fail.html">why a post fails</a>.</p>
         </section>
 
         <section id="ai">
@@ -215,7 +215,7 @@
           <p>API-key agents such as Codex, Claude Code and OpenClaw can post to Bluesky through the <a href="social-media-mcp-server.html">MCP server</a>. ChatGPT and Claude Chat or Cowork use account authorization and do not need an API key. See the <a href="ai-social-media-agent.html">agent overview</a>.</p>
           <p>A free workspace can save drafts. Scheduling and publishing start the 7-day trial. Keep captions within 300 characters. Claude uses existing images and does not generate them. Do not ask an assistant to attach a video for Bluesky. Video is not supported yet.</p>
           <blockquote>Save this caption as an untargeted Sync Socials draft: “A small update that makes the everyday easier.” Name it “Bluesky draft.” Do not schedule or publish it.</blockquote>
-          <blockquote>Schedule my approved “Bluesky draft” to the Bluesky account I selected on October 15, 2026, at 2:30 p.m. America/New_York. Keep the caption within 300 characters and the images unchanged. Do not add video. Show me the saved schedule.</blockquote>
+          <blockquote>Schedule my approved “Bluesky draft” to the Bluesky account I selected for tomorrow at 2:30 p.m. America/New_York. Keep the caption within 300 characters and the images unchanged. Do not add video. Show me the saved schedule.</blockquote>
           <p>Text concepts need a workspace AI provider and use that provider's allowance. Content Studio can save hooks, captions, and hashtags as drafts. Nothing is scheduled until you approve it. See <a href="help/content-studio-and-ai-keys.html">Content Studio and your own AI key</a>.</p>
         </section>
 
@@ -228,7 +228,7 @@
           <p>Scheduling and publishing. The trial needs a card and costs $0 today, then $19.95/month or $199.50/year unless you cancel first. Unlimited scheduling, no per-post fees, up to 20 accounts per platform. Includes the calendar and delivery tracking.</p>
           <h3>Agency</h3>
           <p>$39.99/month or $399/year. Adds team invitations, 50 accounts per platform, and three API keys.</p>
-          <p>If Agency is not offered on your Billing page yet, the billing guide says it is still rolling out. Email <a href="mailto:contact@sync-socials.com">contact@sync-socials.com</a> and support can set it up. Cancel before the trial ends to avoid a charge.</p>
+          <p>If you need help setting up Agency, email <a href="mailto:contact@sync-socials.com">contact@sync-socials.com</a>. Cancel before the trial ends to avoid a charge.</p>
         </section>
 
         <section id="faq">
@@ -244,7 +244,7 @@
             </details>
             <details class="faq-item">
               <summary>Can I schedule a Bluesky thread?<span class="chev"></span></summary>
-              <div class="faq-a"><p>The help center documents a single text or photo post. It does not document scheduling a chain of replies. This page does not claim thread scheduling.</p></div>
+              <div class="faq-a"><p>Sync Socials schedules individual Bluesky posts. You can queue several posts at separate times, but each will appear as a separate post.</p></div>
             </details>
             <details class="faq-item">
               <summary>Can ChatGPT or Claude schedule Bluesky posts?<span class="chev"></span></summary>
@@ -308,7 +308,7 @@
   </footer>
   <script src="script.js?v=9"></script>
   <script src="sky.js?v=2" defer></script>
-<script src="growth.js?v=4" data-ads="meta" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
+<script src="growth.js?v=5" data-ads="meta" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
 <script src="support-widget.js?v=3" defer></script>
 </body>
 </html>

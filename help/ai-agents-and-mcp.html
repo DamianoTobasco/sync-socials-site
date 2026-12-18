@@ -137,7 +137,7 @@
 
     <div class="container narrow guide-content">
       <nav class="guide-toc" aria-label="On this page">
-        <a href="#options">Three ways to connect</a><a href="#keys">Workspace API keys</a><a href="#safety">What an agent can and can&#x27;t do</a>
+        <a href="#options">Three ways to connect</a><a href="#keys">Workspace API keys</a><a href="#limits">API and assistant usage limits</a><a href="#safety">What an agent can and can&#x27;t do</a>
       </nav>
 
       <article class="cmp-prose guide-prose">
@@ -154,7 +154,20 @@
 <section id="keys">
 <h2>Workspace API keys</h2>
 
-<p>Create a key in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23api">Settings → API</a>. The Growth plan includes one active key; revoking it stops every client using it immediately. Keep keys in the agent's environment, never in a prompt or a public repository.</p>
+<p>On a trial or paid plan, the workspace owner can create a key in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23api">Settings → API</a>. Growth includes one active key and Agency includes three. Revoking a key immediately stops every client using it. Store keys in the agent's secure settings and keep them out of prompts and public repositories.</p>
+
+</section>
+<section id="limits">
+<h2>API and assistant usage limits</h2>
+
+<p>Each workspace shares its allowances across all keys and linked assistants. They reset on the first day of each calendar month at midnight UTC.</p>
+<ul>
+  <li><strong>Growth and Agency</strong> each include 6,500 API requests and 1,500 post changes per month.</li>
+  <li><strong>Free exploration</strong> through a linked assistant includes 5,000 requests and 750 post changes per month. You can save drafts for free. Scheduling and publishing require a trial or paid plan.</li>
+</ul>
+<p>REST requests and MCP tool calls count toward the request total. Creating a scheduled post through the API also uses one post change. Editing it later uses another. Reaching the limit leaves existing scheduled posts in place.</p>
+<p>Each workspace also allows 30 ordinary requests per minute and 25 GB of API uploads per month. Connection checks and tool discovery have a separate rate limit and use no monthly requests.</p>
+<p>Check usage in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23api">Settings → API</a> on a paid plan, or ask your assistant to show the remaining allowance with <code>syncsocials_get_workspace</code>. <a href="/help/connect-x.html">X publishing limits</a> apply separately.</p>
 
 </section>
 <section id="safety">
@@ -163,7 +176,7 @@
 <ul>
   <li>It works only inside the workspace you approved and only with accounts already connected in Connections. Agent access does not connect social accounts for you.</li>
   <li>Scheduling and publishing happen only when you ask. Drafts can be saved without a destination.</li>
-  <li>It can make template videos (Night Cam, Blueprint, and Big Number) from a script you approve, and add a post to your posting queue so it takes the next free slot.</li>
+  <li>It can <a href="/help/content-studio-and-ai-keys.html#templates">make template videos</a> from a script you approve and add a post to your <a href="/help/schedule-and-publish.html#queue">weekly posting queue</a>.</li>
   <li>Disconnect an agent any time from Settings → Connected agents. Scheduled posts stay in the queue.</li>
 </ul>
 
@@ -195,7 +208,7 @@
   </footer>
   <script src="/script.js?v=9"></script>
   <script src="/sky.js?v=2" defer></script>
-<script src="/growth.js?v=4" data-ads="meta" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
+<script src="/growth.js?v=5" data-ads="meta" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
 <script src="/support-widget.js?v=3" defer></script>
 </body>
 </html>
