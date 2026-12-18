@@ -996,7 +996,7 @@ h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; letter-spacing: 
 }
 .ss-mcp *, .ss-mcp *::before, .ss-mcp *::after { box-sizing: border-box; }
 .ss-mcp :where(h2, h3, h4, p, span, div, a, li) { max-width: 100%; overflow-wrap: break-word; }
-.ss-mcp .ss-term__cmd, .ss-mcp .ss-term__cmd * { overflow-wrap: normal; word-break: normal; max-width: none; }
+.ss-mcp .ss-term__cmd, .ss-mcp .ss-term__cmd * { overflow-wrap: anywhere; word-break: normal; }
 
 .ss-mcp::before {
   content: "";
@@ -1206,7 +1206,7 @@ h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; letter-spacing: 
 }
 .ss-term__line { display: flex; align-items: baseline; gap: 10px; flex-wrap: nowrap; }
 .ss-term__prompt { color: var(--ss-accent); user-select: none; font-weight: 600; flex-shrink: 0; }
-.ss-term__cmd { color: var(--ss-ink); white-space: nowrap; flex-shrink: 0; }
+.ss-term__cmd { color: var(--ss-ink); min-width: 0; white-space: normal; }
 .ss-term__cmd .ss-term__flag { color: var(--ss-accent); }
 @media (max-width: 720px) { .ss-term__body { font-size: 12px; padding: 20px 18px; overflow-x: hidden; } }
 @media (max-width: 520px) { .ss-term__body { font-size: 10.5px; padding: 18px 14px; } .ss-term__label { font-size: 10px; letter-spacing: 0.06em; } }

@@ -60,7 +60,7 @@ Source packages for Cursor, Grok Bot and Grok Build have [separate setup and dis
 
 ## Install for API-key agents
 
-npx skills add DamianoTobasco/sync-socials-agent -g
+npx skills add DamianoTobasco/sync-socials-agent --skill sync-socials-agent -g
 
 Requires an active trial or a paid plan and a workspace API key generated in Settings. Store the key in the agent environment, never in public content.
 
