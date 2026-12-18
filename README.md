@@ -126,12 +126,14 @@ Everything is in plain `index.html`. Common edits:
 - **Platforms** — the `.platform-grid` block in `index.html`.
 - **Brand colors** — the `:root` (light) and `[data-theme="dark"]` blocks at the
   top of `styles.css`. They mirror the app's tokens (`--accent: #2f9d63`).
-- **Social previews** — edit the matching `assets/og-*.svg` source and export a
-  1200×630 PNG. Each page has its own `og:image` and `twitter:image`, dimensions,
-  MIME type and alt text. Keep PNGs below 1 MB; the current cards are 31–34 KB.
-  The homepage uses `og-home-v3`; the other five pages use their `v2` cards.
-  When replacing a published card, use a new versioned filename to help avoid
-  stale social caches, and update both image tags and the JSON-LD ImageObject.
+- **Social previews** — the homepage, scheduler pages and Help Center share
+  `assets/og-home-v4.png`. To export the editable SVG, open it directly in
+  Chromium at 1200×630 and 1× scale. Wait for Sora 800 and the adjacent
+  `logo-256.png` to load, then capture the viewport as a PNG under 1 MB.
+  Keep the headline inside the center square and clear of the bottom title overlay.
+  Use a new filename for each release and update the Open Graph, X and JSON-LD
+  metadata together. Edit `tools/build-help.py` and run `python3 tools/build-help.py .`
+  to regenerate the Help Center.
 - **Sky** — `sky.js` draws the animated sky and `sky.css` colours it; both are
   linked from every page. A page opts into the big sky hero with
   `<body class="has-sky-hero">` and `<section class="hero hero--sky">`, and a dark

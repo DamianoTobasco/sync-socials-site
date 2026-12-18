@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Sync Socials. Your socials. On autopilot.</title>
+  <desc id="description">A paper plane climbs through a sunlit blue sky above soft white clouds.</desc>
+  <defs>
+    <style>
+      @font-face {
+        font-family: Sora;
+        font-weight: 800;
+        src: url("https://fonts.gstatic.com/s/sora/v17/xMQOuFFYT72X5wkB_18qmnndmSfSmU-NKQJDA8i1P4w.woff2") format("woff2");
+      }
+    </style>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#78baee"/>
+      <stop offset=".55" stop-color="#badef8"/>
+      <stop offset="1" stop-color="#f9f0db"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#f5fbff" stop-opacity=".89"/>
+      <stop offset=".53" stop-color="#ecf8ff" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#deeffb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="daylight">
+      <stop stop-color="#fff4ce"/>
+      <stop offset=".26" stop-color="#fff5d5" stop-opacity=".72"/>
+      <stop offset=".58" stop-color="#fff8dd" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#fff9e2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="green" x2="1" y2=".25">
+      <stop stop-color="#168a55"/>
+      <stop offset=".52" stop-color="#199459"/>
+      <stop offset="1" stop-color="#158457"/>
+    </linearGradient>
+    <radialGradient id="cotton" cx=".63" cy=".14" r=".8">
+      <stop stop-color="#fff"/>
+      <stop offset=".24" stop-color="#fffffd"/>
+      <stop offset=".60" stop-color="#eef7ff"/>
+      <stop offset="1" stop-color="#b4d0f0"/>
+    </radialGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#f6fcff" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#e6f1ff" stop-opacity=".96"/>
+    </linearGradient>
+    <filter id="vapor" x="-15%" y="-28%" width="130%" height="158%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".021 .026" numOctaves="4" seed="22" result="wind"/>
+      <feDisplacementMap in="SourceGraphic" in2="wind" scale="25" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2.65"/>
+    </filter>
+    <filter id="drift" x="-20%" y="-30%" width="140%" height="170%">
+      <feGaussianBlur stdDeviation="3.4"/>
+    </filter>
+    <g id="puff">
+      <g fill="url(#cotton)">
+        <ellipse cx="10" cy="115" rx="94" ry="48"/>
+        <circle cx="101" cy="91" r="78"/>
+        <circle cx="139" cy="51" r="56"/>
+        <circle cx="185" cy="78" r="71"/>
+        <circle cx="236" cy="101" r="49"/>
+        <circle cx="90" cy="75" r="44"/>
+        <circle cx="168" cy="88" r="45"/>
+        <ellipse cx="275" cy="130" rx="84" ry="29"/>
+        <ellipse cx="159" cy="136" rx="130" ry="36"/>
+        <ellipse cx="62" cy="130" rx="79" ry="39"/>
+      </g>
+      <ellipse cx="130" cy="140" rx="212" ry="26" fill="url(#mist)"/>
+    </g>
+    <g id="bird" stroke="#40566b" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M-12 -4Q-5 -5 0 1Q4 -5 12 -4"/>
+    </g>
+    <linearGradient id="fold" x2="1" y2="1">
+      <stop stop-color="#30ba79"/><stop offset="1" stop-color="#0d6e49"/>
+    </linearGradient>
+    <linearGradient id="wing" x2=".6" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e4f0ff"/>
+    </linearGradient>
+    <clipPath id="logo"><rect width="60" height="60" rx="15"/></clipPath>
+  </defs>
+
+  <!-- The same morning blue, white haze and warm upper-right sun as the hero. -->
+  <path fill="url(#sky)" d="M0 0h1200v630H0z"/>
+  <ellipse cx="590" cy="320" rx="565" ry="380" fill="url(#haze)"/>
+  <ellipse cx="1059" cy="108" rx="356" ry="302" fill="url(#daylight)"/>
+  <circle cx="1059" cy="108" r="37" fill="#fffdf1"/>
+
+  <g filter="url(#vapor)" opacity=".85">
+    <use xlink:href="#puff" transform="translate(-101 76) scale(.99 .91)"/>
+    <use xlink:href="#puff" transform="translate(124 128) scale(.48 .42)"/>
+    <use xlink:href="#puff" transform="translate(1148 177) scale(.76 .67)"/>
+  </g>
+  <g opacity=".77">
+    <use xlink:href="#bird" transform="translate(214 257) rotate(-8) scale(.88)"/>
+    <use xlink:href="#bird" transform="translate(172 284) rotate(8) scale(.6)"/>
+    <use xlink:href="#bird" transform="translate(250 240) rotate(5) scale(.55)"/>
+    <use xlink:href="#bird" transform="translate(224 295) rotate(-12) scale(.48)"/>
+  </g>
+
+  <!-- The plane's route stays clear of the headline. -->
+  <path d="M1128 490C961 456 1016 322 1052 360C1089 401 967 445 955 353Q951 313 968 274"
+    fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 12"/>
+  <g transform="translate(989 226) rotate(-8)">
+    <path d="M-63 -7L68 -48L-20 15Z" fill="#fff"/>
+    <path d="M-20 15L68 -48L-6 23L-18 49Z" fill="url(#fold)"/>
+    <path d="M-18 49L-6 23L13 25Z" fill="#146446"/>
+    <path d="M-7 20L68 -48L28 53Z" fill="url(#wing)"/>
+    <path d="M-7 20L68 -48L31 45L28 53Z" fill="#fff" opacity=".36"/>
+  </g>
+
+  <!-- Layered banks keep the bottom 100 px free of text for social app overlays. -->
+  <g filter="url(#drift)" opacity=".72">
+    <use xlink:href="#puff" transform="translate(228 439) scale(.62 .57)"/>
+    <use xlink:href="#puff" transform="translate(740 452) scale(.57 .53)"/>
+    <use xlink:href="#puff" transform="translate(496 478) scale(.63 .51)"/>
+  </g>
+  <g filter="url(#vapor)">
+    <use xlink:href="#puff" transform="translate(-204 331) scale(1.52 1.55)"/>
+    <use xlink:href="#puff" transform="translate(1264 432) scale(-1.2 1.26)"/>
+    <use xlink:href="#puff" transform="translate(360 507) scale(1.62 1.38)"/>
+    <use xlink:href="#puff" transform="translate(760 491) scale(1.58 1.76)"/>
+    <use xlink:href="#puff" transform="translate(24 424) scale(1.42 1.62)"/>
+    <use xlink:href="#puff" transform="translate(1378 397) scale(-1.09 1.78)"/>
+    <use xlink:href="#puff" transform="translate(445 546) scale(-1.28 1.35)"/>
+  </g>
+
+  <g font-family="Sora, sans-serif" font-weight="800" fill="#17241f">
+    <g transform="translate(444 115)">
+      <image xlink:href="logo-256.png" width="60" height="60" clip-path="url(#logo)"/>
+      <text x="76" y="44" font-size="38" letter-spacing="-0.95">Sync Socials</text>
+    </g>
+    <g text-anchor="middle" font-size="90" letter-spacing="-2.8">
+      <text x="599" y="292">Your socials.</text>
+      <text x="599" y="395" fill="url(#green)">On autopilot.</text>
+    </g>
+  </g>
+</svg>

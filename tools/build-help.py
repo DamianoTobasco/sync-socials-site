@@ -18,6 +18,8 @@ SCRIPT_VERSION = 9
 GROWTH_VERSION = 5
 SKY_VERSION = 2
 WIDGET_VERSION = 3
+PREVIEW_IMAGE = f"{SITE}/assets/og-home-v4.png"
+PREVIEW_ALT = "Sync Socials. Your socials. On autopilot. A paper plane flies above sunlit clouds."
 
 LOGIN = f"{APP}/login"
 SIGNUP = f"{APP}/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly"
@@ -57,11 +59,11 @@ def head(slug, title, description, *, breadcrumb=None, meta_title=None, meta_des
             {
                 "@type": "ImageObject",
                 "@id": f"{url}#primaryimage",
-                "url": f"{SITE}/assets/og-home-v3.png",
-                "contentUrl": f"{SITE}/assets/og-home-v3.png",
+                "url": PREVIEW_IMAGE,
+                "contentUrl": PREVIEW_IMAGE,
                 "width": 1200,
                 "height": 630,
-                "caption": "Sync Socials: schedule once, publish everywhere.",
+                "caption": PREVIEW_ALT,
             },
             {"@type": "BreadcrumbList", "itemListElement": crumbs},
         ],
@@ -84,18 +86,18 @@ def head(slug, title, description, *, breadcrumb=None, meta_title=None, meta_des
   <meta property="og:title" content="{t}" />
   <meta property="og:description" content="{d}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:image" content="{SITE}/assets/og-home-v3.png" />
-  <meta property="og:image:secure_url" content="{SITE}/assets/og-home-v3.png" />
+  <meta property="og:image" content="{PREVIEW_IMAGE}" />
+  <meta property="og:image:secure_url" content="{PREVIEW_IMAGE}" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Sync Socials: schedule once, publish everywhere." />
+  <meta property="og:image:alt" content="{html.escape(PREVIEW_ALT, quote=True)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@syncyoursocials" />
   <meta name="twitter:title" content="{t}" />
   <meta name="twitter:description" content="{d}" />
-  <meta name="twitter:image" content="{SITE}/assets/og-home-v3.png" />
-  <meta name="twitter:image:alt" content="Sync Socials: schedule once, publish everywhere." />
+  <meta name="twitter:image" content="{PREVIEW_IMAGE}" />
+  <meta name="twitter:image:alt" content="{html.escape(PREVIEW_ALT, quote=True)}" />
   <link rel="canonical" href="{url}" />
   <meta name="theme-color" content="#0c1410" />
   <link rel="icon" type="image/png" href="/assets/logo-256.png" />

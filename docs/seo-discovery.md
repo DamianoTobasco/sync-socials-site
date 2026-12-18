@@ -4,7 +4,14 @@ The marketing site publishes from the `main` branch through GitHub Pages.
 After each deployment, verify production and refresh the OpenGraph report as
 described below; the public report reads the deployed site.
 
-## What changed
+## Shared link preview — December 18, 2026
+
+The homepage, four scheduler pages and Help Center now share `og-home-v4.png`.
+The logo and headline fit a square crop. Clouds fill the lower edge so the
+link title can sit there without obscuring any copy. Earlier image URLs remain
+available for existing shares. Pages with their own illustrations keep them.
+
+## September release
 
 - All six public HTML pages have unique titles/descriptions, canonical URLs,
   complete Open Graph and X card metadata, and page-specific 1200×630 PNGs.
