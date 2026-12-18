@@ -169,7 +169,7 @@
           </div>
         </div>
         <aside class="availability-notice" aria-label="Claude availability">
-          <strong>Installing the plugin is the first step.</strong> Follow the <a href="#connection">custom connector instructions</a> to link your workspace, then <a href="#drafts">copy a first draft prompt</a>. The separate connector is not listed yet.
+          <strong>Already see Added and Connected?</strong> <a href="#drafts">Copy a free draft prompt</a> and try it in a new Claude chat. If you only see Added, <a href="#connection">connect your workspace</a> first.
         </aside>
       </div>
     </section>
@@ -210,7 +210,7 @@
         <section id="requirements">
           <h2>What you need</h2>
           <ul>
-            <li>A <a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude">Claude plan with plugin access</a> and permission to add a connector. Your organization may manage access.</li>
+            <li>A <a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude">Claude account, including Free</a>, with permission to add a connector. Your organization may manage access.</li>
             <li>A Sync Socials account. A free account can connect Claude. No trial, card or API key needed to connect.</li>
             <li>The <strong>Owner</strong> role in that workspace, to approve the connection.</li>
             <li>Connected social accounts before you schedule or publish. Untargeted drafts can be saved without them.</li>
@@ -220,9 +220,15 @@
 
         <section id="connection">
           <h2>Install the plugin and connect your workspace</h2>
-          <p>The plugin gives Claude the publishing instructions. The connection gives it access to your workspace. If your workspace already appears in Claude, skip to <a href="#drafts">your first draft</a>. Otherwise, add a custom connector.</p>
+          <p>Look for two separate statuses. <strong>Added</strong> means you have the plugin. <strong>Connected</strong> means Claude can reach Sync Socials. Keep an existing connection.</p>
           <ol>
             <li><strong>Add the plugin.</strong> <a href="https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory">Open the Sync Socials plugin in Claude</a> and add it to your account.</li>
+            <li><strong>Check Connectors.</strong> If Sync Socials shows <strong>Connect</strong>, select it. Sign in as the workspace owner. Check the workspace, email, requested permissions and return to <strong>claude.ai</strong> before choosing <strong>Allow access</strong>.</li>
+            <li><strong>Verify your workspace.</strong> In a new chat, ask “Which Sync Socials workspace is connected?” If the name is right, <a href="#drafts">try a free draft</a>.</li>
+          </ol>
+          <h3 id="manual-connection">If Sync Socials is missing from Connectors</h3>
+          <p>The standalone connector is still under review. Use these manual steps only if you need to add it.</p>
+          <ol>
             <li><strong>Add a custom connector.</strong> In Claude, open <strong>Customize → Connectors → Add custom connector</strong>. On Team or Enterprise, an Owner first adds it under <strong>Organization settings → Connectors → Add → Custom</strong>. Choose <strong>Web</strong> if asked.</li>
             <li><strong>Name it and add the URL.</strong> Name it <strong>Sync Socials</strong>. Server URL: <code>https://app.sync-socials.com/api/mcp</code></li>
             <li><strong>Enter the OAuth client ID.</strong> Under <strong>Advanced settings</strong>, enter OAuth client ID <code>e884049a-bc22-4239-9c82-8bdb7bf3a7b7</code> and leave the client secret blank. If Claude shows authentication choices instead, select <strong>Sign in now</strong> and <strong>Use your own OAuth client</strong>, then enter the same ID.</li>
@@ -235,11 +241,12 @@
 
         <section id="drafts">
           <h2>Start with a draft</h2>
-          <p>Try this example without linking any social accounts. Approve the draft creation if Claude asks. Check the saved caption and confirm the post is still a draft.</p>
-          <blockquote id="first-draft">Save a text draft in Sync Socials named “Product update draft” with the caption “We’re open Saturday from 9 to 5.” Show me the saved caption and status. Do not schedule or publish.</blockquote>
+          <p>Paste this in Claude. If asked to approve <strong>Create Untargeted Content Draft</strong>, check the title and caption, then choose <strong>Allow once</strong>. No social account, card or trial is required.</p>
+          <blockquote id="first-draft">Save one text draft in Sync Socials titled “Weekend hours” with the exact caption “Our café is open Saturday from 8 to 2.” No hashtags, media or social accounts. Leave it unscheduled. Show me the saved draft link and status.</blockquote>
           <div hidden><button type="button" class="btn btn-outline" data-copy-first-draft aria-live="polite">Copy draft prompt</button></div>
+          <p>Look for a link and the status <strong>draft</strong>. If Claude replies with only a caption, ask it to check your saved drafts before trying again.</p>
           <h3>Campaign ideas from your brief</h3>
-          <p>With an AI provider configured in your workspace (Viral Studio → Configure), Claude can write text ideas for review. See <a href="help/content-studio-and-ai-keys.html">Content Studio and your own AI key</a>.</p>
+          <p>For optional campaign concepts, Sync Socials sends your brief and brand context to the provider you set in Viral Studio → Configure. An AI model run by OpenAI or Anthropic (Claude) writes the hooks, captions and ideas. <a href="help/content-studio-and-ai-keys.html">Learn how your AI key works</a>.</p>
           <blockquote>Use my business brief to generate three campaign concepts in Sync Socials. Show me the hooks and captions for review. Do not produce media, schedule, or publish anything.</blockquote>
           <p>Concept generation can analyze and save a brand profile. It returns text ideas for review. Ask Claude to save the ones you like as drafts. Files attached in a Claude conversation are not added to your media library. Upload through the dashboard or give a downloadable HTTPS URL you are allowed to use. The hosted connector cannot read a file path on your computer.</p>
           <h3>Template videos</h3>
@@ -336,7 +343,7 @@
           <h2>Your access and control</h2>
           <ul>
             <li>Account linking does not share your social-network passwords or Sync Socials API keys with Claude.</li>
-            <li>Content the connector returns is available to Claude to handle your request. Concept generation sends relevant brand context to the AI provider configured in your workspace.</li>
+            <li>Claude receives the results of the actions you request. For campaign concepts, OpenAI or Anthropic can receive your brief, brand profile, website text, target platforms and feedback on earlier ideas.</li>
             <li>To disconnect, open <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23agents">Settings → Connected agents</a>, select <strong>Disconnect Claude</strong>, then remove Sync Socials from Claude's connector list.</li>
             <li>Existing drafts and scheduled posts stay. Cancel unwanted schedules separately. Your <a href="chatgpt.html">ChatGPT connection</a> is not affected.</li>
           </ul>
@@ -353,7 +360,9 @@
         <section id="help">
           <h2>Troubleshooting</h2>
           <h3>The plugin is installed but the connector is unavailable</h3>
-          <p>Installing the plugin does not connect your workspace by itself. Follow the <a href="#connection">custom connector steps</a> above.</p>
+          <p>Check for Sync Socials under Connectors. If it’s missing, follow the <a href="#manual-connection">custom connector steps</a> above.</p>
+          <h3>My draft link won’t open</h3>
+          <p>Ask Claude which workspace it used. Sign in to that same Sync Socials workspace in your browser and reopen the link. Check Drafts before asking Claude to save another copy.</p>
           <h3>Only the owner can connect, or the subscription has ended</h3>
           <p>Sign in with the workspace-owner account. If the consent screen says the subscription has ended, renew it in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fbilling">Billing</a> and connect again.</p>
           <h3>The connection is invalid, expired or needs reconnecting</h3>
