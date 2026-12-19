@@ -706,7 +706,7 @@ page(
         ("options", "Choose how to connect", """
 <ul>
   <li><strong>ChatGPT:</strong> the published Sync Socials app. Sign in as the workspace owner and approve access; no API key needed. <a href="/chatgpt.html">ChatGPT setup guide</a>.</li>
-  <li><strong>Claude apps, Cowork and Claude Code</strong> use the published plugin with a custom connector. <a href="/claude.html">Claude setup guide</a>.</li>
+  <li><strong>Claude apps, Cowork and Claude Code</strong> use the connector included in the <a href="/claude.html#connection">Sync Socials plugin</a>. If you see <strong>Connected</strong>, <a href="/claude.html#drafts">try a free draft</a>. Use a <a href="/claude.html#manual-connection">custom connector</a> only if Sync Socials is missing from Connectors.</li>
   <li><strong>Gemini CLI</strong> uses the <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md">Sync Socials extension</a> with a workspace API key.</li>
   <li><strong>API-key clients</strong> such as Codex, Claude Code, and OpenClaw: install the agent skill and configure a workspace API key against the hosted MCP server. <a href="/ai-social-media-agent.html">Agent guide</a>.</li>
 </ul>

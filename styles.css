@@ -2347,9 +2347,29 @@ h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; letter-spacing: 
 .draft-demo figcaption { margin-top: 12px; font-size: 13px; line-height: 1.4; }
 .draft-demo-text summary { cursor: pointer; color: var(--accent-ink); font-weight: 600; }
 .draft-demo-text p { margin-top: 8px; }
+.claude-start { padding: clamp(26px, 4vw, 52px) 0 36px; }
+.claude-start .section-head { margin-bottom: 28px; max-width: none; }
+.claude-start .section-head .lead { margin-top: 12px; }
+.claude-start .guide-prose { gap: 16px; font-size: 16px; line-height: 1.55; color: var(--text); }
+.claude-start .draft-demo-prompt, .claude-start #drafts { gap: 12px; scroll-margin-top: 82px; }
+.claude-start .draft-demo-prompt h2 { font-size: clamp(21px, 3vw, 26px); }
+.claude-start .draft-demo-text, .claude-guide #draft-help { scroll-margin-top: 90px; }
+.claude-start .draft-demo-text ol { margin-top: 12px; }
+.claude-prompt-actions { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; font-size: 15px; font-weight: 600; }
+.claude-prompt-actions .btn { background: #16633d; font-family: inherit; min-height: 44px; }
+.claude-prompt-actions a { padding: 8px 0; }
 @media (max-width: 680px) {
   .draft-demo { grid-template-columns: minmax(0, 1fr); }
   .draft-demo figure { width: min(100%, 276px); justify-self: center; }
+  .claude-start .section-head { margin-bottom: 18px; }
+  .claude-start .kicker { display: none; }
+  .claude-start .section-head .lead { font-size: 16px; }
+  .claude-start .guide-prose blockquote { padding: 12px 14px; }
+}
+@media (max-width: 375px) {
+  .claude-start .guide-prose { font-size: 15px; line-height: 1.5; }
+  .claude-prompt-actions { column-gap: 10px; font-size: 14px; }
+  .claude-prompt-actions .btn { font-size: inherit; padding-inline: 12px; }
 }
 .reel-example {
   margin: 0;

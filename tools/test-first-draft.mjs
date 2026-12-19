@@ -20,6 +20,33 @@ for (const name of ['chatgpt', 'claude']) {
   });
   assert.match(page, /<div hidden><button [^>]*data-copy-first-draft/);
 
+  if (name === 'claude') {
+    const facts = readFileSync(new URL('../llms.txt', import.meta.url), 'utf8').split('## Claude plugin and hosted connector')[1];
+    test('Claude leads with the included connector and draft before any custom setup', () => {
+      const start = page.slice(page.indexOf('id="connection"'), page.indexOf('id="manual-connection"'));
+      assert.match(start, /https:\/\/claude\.ai\/customize\/plugins\/id\//);
+      assert.match(start, /Added.*Connectors.*Allow access/s);
+      assert.match(start, /id="drafts".*Connected.*Try in chat.*data-copy-first-draft/s);
+      assert.match(start, /href="https:\/\/claude\.ai\/new"/);
+      assert.doesNotMatch(start, /OAuth client ID|custom connector/);
+      const manual = page.match(/<details [^>]*id="manual-connection"[^>]*>.*?<\/details>/s)?.[0];
+      assert.ok(manual);
+      assert.doesNotMatch(manual, /<details [^>]*\bopen\b/);
+      assert.match(manual, /<summary>[^<]*missing[^<]*<\/summary>.*OAuth client ID/s);
+      assert.match(facts, /Only if Sync Socials is missing from Connectors/);
+    });
+
+    test('Claude shows the same save request, permission and recovery path to visitors and assistants', () => {
+      assert.ok(facts.includes('> ' + prompt));
+      for (const source of [page, facts]) {
+        assert.match(source, /Save Text Draft.*Allow once/);
+        assert.match(source, /same Sync Socials account.*workspace/);
+        assert.match(source, /connected X account on active paid Growth after the trial/);
+        assert.doesNotMatch(source, /X instructions are awaiting|Use the dashboard for X/i);
+      }
+    });
+  }
+
   function setup(clipboard) {
     const button = { parentElement: { hidden: true }, addEventListener(event, fn) { this[event] = fn; } };
     const document = {
