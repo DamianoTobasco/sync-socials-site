@@ -7,6 +7,46 @@ const script = readFileSync(new URL('../script.js', import.meta.url), 'utf8');
 const start = script.indexOf("document.querySelectorAll('[data-copy-first-draft]')");
 assert.ok(start > 0);
 
+const readGuide = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
+const agents = readGuide('ai-social-media-agent.html');
+const mcp = readGuide('social-media-mcp-server.html');
+const facts = readGuide('llms.txt');
+const help = readGuide('help/ai-agents-and-mcp.html');
+
+test('free agent setup offers a workspace without sending new users through checkout', () => {
+  for (const page of [agents, mcp]) {
+    const signup = [...page.matchAll(/href="([^"]+\?mode=signup[^"]*)"/g)];
+    assert.ok(signup.length);
+    for (const [, href] of signup) {
+      assert.equal(new URL(href.replaceAll('&amp;', '&')).searchParams.get('next'), '/app');
+    }
+  }
+  assert.match(readGuide('index.html'), /Claude Chat.*included connector/s);
+});
+
+test('Gemini CLI sign-in and the optional key setup are distinct', () => {
+  for (const source of [mcp, facts]) {
+    assert.match(source, /1\.1\.0.*\/mcp auth sync-socials.*http:\/\/localhost:33423\/oauth\/callback/s);
+    assert.match(source, /1\.0\.3.*gemini-setup\.md#optional-workspace-key/s);
+    assert.match(source, /preview waitlist for the consumer Gemini app and Google Search/);
+    assert.doesNotMatch(source, /Gemini CLI use a workspace API key|extension requires a workspace API key/);
+  }
+  for (const page of [agents, help]) {
+    assert.match(page, /social-media-mcp-server\.html#gemini-cli/);
+    assert.match(page, /gemini-setup\.md#optional-workspace-key/);
+  }
+});
+
+test('the local client guides distinguish GitHub installs and verify the workspace before a save', () => {
+  for (const source of [agents, mcp]) {
+    assert.match(source, /cli-setup\.md#cursor-cli/);
+    assert.match(source, /cli-setup\.md#grok-build-cli/);
+    assert.match(source, /Grok Bot.*separate setup/);
+  }
+  assert.match(mcp, /id="cursor-grok".*0\.1\.4.*localhost:8787.*127\.0\.0\.1:33422/s);
+  assert.match(mcp, /id="prompts".*Do not make any changes.*Save one text draft.*Do not schedule or publish/s);
+});
+
 for (const name of ['chatgpt', 'claude']) {
   const page = readFileSync(new URL('../' + name + '.html', import.meta.url), 'utf8');
   const prompt = page.match(/<blockquote id="first-draft">([^<>]+)<\/blockquote>/)[1];

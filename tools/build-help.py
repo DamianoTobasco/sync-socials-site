@@ -700,17 +700,18 @@ page(
     group="AI and agents",
     kicker="Agents",
     title="Use Sync Socials from ChatGPT, Claude, or any MCP agent",
-    description="Connect the published ChatGPT app or Claude plugin, or use the hosted MCP server with an API key from Codex, Claude Code, OpenClaw, and other clients.",
+    description="Save a free text draft in ChatGPT, Claude, Gemini CLI, Cursor CLI or Grok Build CLI. Find browser sign-in steps and manual MCP key instructions.",
     lead="Your agent can upload media, draft, make template videos, schedule, publish, and check delivery, limited to the workspace you approve.",
     sections=[
         ("options", "Choose how to connect", """
 <ul>
   <li><a href="/chatgpt.html#connection"><strong>Connect Sync Socials in ChatGPT</strong></a>. Create a free account or sign in as the workspace owner and choose <strong>Allow access</strong>. No API key needed. Already connected? <a href="/chatgpt.html#drafts">Try the cinnamon roll example</a> and open the saved draft link.</li>
   <li><strong>Claude apps, Cowork and Claude Code</strong> use the connector included in the <a href="/claude.html#connection">Sync Socials plugin</a>. If you see <strong>Connected</strong>, <a href="/claude.html#drafts">try a free draft</a>. Use a <a href="/claude.html#manual-connection">custom connector</a> only if Sync Socials is missing from Connectors.</li>
-  <li><strong>Gemini CLI</strong> uses the <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md">Sync Socials extension</a> with a workspace API key.</li>
-  <li><strong>API-key clients</strong> such as Codex, Claude Code, and OpenClaw: install the agent skill and configure a workspace API key against the hosted MCP server. <a href="/ai-social-media-agent.html">Agent guide</a>.</li>
+  <li><a href="/social-media-mcp-server.html#gemini-cli"><strong>Gemini CLI</strong></a> supports browser sign-in with extension 1.1.0 or later. If you use 1.0.3, update the extension or keep the <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md#optional-workspace-key">optional API-key setup</a>.</li>
+  <li><a href="/social-media-mcp-server.html#cursor-grok"><strong>Cursor CLI and Grok Build CLI</strong></a> support browser sign-in with plugin 0.1.4 or later from GitHub. Only approve requests you started on the same computer.</li>
+  <li><a href="/social-media-mcp-server.html#setup"><strong>Manual API-key clients</strong></a> such as Codex and OpenClaw can use a workspace key with the hosted MCP server. An agent skill is optional.</li>
 </ul>
-<p>After you connect, try “Save a text draft in Sync Socials with the caption ‘Orders close Friday.’ Show me the saved draft. Do not schedule or publish.” You can save a draft in ChatGPT or Claude on a free Sync Socials account without linking a social account. API-key clients require a trial or paid plan.</p>
+<p>Check the workspace name before saving. With browser sign-in, you can <a href="/social-media-mcp-server.html#prompts">save a free text draft</a> without linking a social account. API-key clients require a trial or paid plan.</p>
 """),
         ("keys", "Workspace API keys", f"""
 <p>On a trial or paid plan, the workspace owner can create a key in <a href="{SETTINGS}%23api">Settings → API</a>. Growth includes one active key and Agency includes three. Revoking a key immediately stops every client using it. Store keys in the agent's secure settings and keep them out of prompts and public repositories.</p>

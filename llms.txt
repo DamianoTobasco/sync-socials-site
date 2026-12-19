@@ -4,7 +4,7 @@
 
 Sync Socials is operated by Evolve AI LLC, United States.
 
-Integration availability updated December 18, 2026. Every destination listed below is live, and Threads is open to every workspace. X posting is live on active paid Growth after the trial. Meta availability was confirmed October 5, 2026 following approval of the requested permissions.
+Integration availability updated December 19, 2026. Every destination listed below is live, and Threads is open to every workspace. X posting is live on active paid Growth after the trial. Meta availability was confirmed October 5, 2026 following approval of the requested permissions.
 
 - Live destinations: Facebook Pages, linked Instagram professional accounts, Threads, TikTok, YouTube, LinkedIn personal profiles, Bluesky, Telegram, Discord, Slack, and X/Twitter. Threads connects through Meta sign-in (text up to 500 characters, up to 10 images, or video). Bluesky connects with an app password (text up to 300 characters, up to 4 images; no video yet).
 - Facebook Pages and linked Instagram professional accounts are available for new and existing customers. Connect through Facebook Login using an account that can manage the Page. Personal Facebook profiles and personal Instagram accounts are not supported.
@@ -54,9 +54,13 @@ Key facts:
 
 ## Gemini CLI and other agent packages
 
-The [Gemini CLI extension](https://geminicli.com/extensions/) is listed as sync-socials-agent by DamianoTobasco. Follow the [setup guide](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md). The extension requires a workspace API key. A listing in the consumer Gemini app has not been verified.
+The [Gemini CLI extension](https://geminicli.com/extensions/) is listed as sync-socials-agent by DamianoTobasco. Follow the [setup guide](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md). Extension 1.1.0 and later supports browser sign-in as the workspace owner. Check /extensions list after installing or updating. Use /mcp auth sync-socials if prompted. Keep the terminal open and only approve a request you just started on the same computer. Check the workspace, permissions and local return address http://localhost:33423/oauth/callback. The address alone cannot identify the local program. Version 1.0.3 used a workspace key. To keep using a key, disable the main extension and follow the [optional sync-socials-key setup](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md#optional-workspace-key). Manual keys need a trial or paid plan. Updating the extension does not revoke old keys.
 
-Source packages for Cursor, Grok Bot and Grok Build have [separate setup and distribution instructions](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/distribution.md). Muse is under review. Do not assume a marketplace listing from the availability of source code.
+Sync Socials is on the separate preview waitlist for the consumer Gemini app and Google Search. These instructions only cover Gemini CLI.
+
+The [Cursor CLI and Grok Build CLI plugins](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md) support browser sign-in from version 0.1.4. Install from GitHub. Start the request on your own computer and check the permissions and local return address. Cursor CLI uses /mcp and localhost:8787. Grok Build CLI uses /mcps and 127.0.0.1:33422. A 401 after Cursor sign-in can mean the older 0.1.3 source is pinned. Follow the [Cursor upgrade steps](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#upgrading-cursor-from-013). Grok Bot is separate. Muse is under review. [Distribution details](https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/distribution.md) distinguish a GitHub installation from a marketplace listing.
+
+After browser sign-in, check the workspace name before asking to [save a free text draft](https://sync-socials.com/social-media-mcp-server.html#prompts). No card, trial, workspace key or social account is required for that draft. Open the saved link in the same workspace. Check Drafts before retrying an uncertain save. Scheduling and publishing require an eligible trial or paid plan and explicit approval.
 
 ## Install for API-key agents
 
@@ -88,7 +92,7 @@ The app is published; availability can still depend on the user's ChatGPT accoun
 
 ## Claude plugin and hosted connector
 
-The Sync Socials plugin is published for Claude apps, Cowork and Claude Code. See https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory. It includes the connector and social-publishing workflow. Added means the plugin is installed. Under Connectors in Claude, select Connect for Sync Socials, sign in as the workspace owner, review the permissions and choose Allow access. If it already shows Connected, keep that connection.
+Sync Socials plugin 0.2.9 is published for Claude apps, Cowork and Claude Code. The separate standalone connector listing is in review. See https://claude.ai/customize/plugins/id/f091ce5c-7b5a-4d77-9f15-30495acd504a%40anthropic-plugin-directory. It includes the connector and social-publishing workflow. Added means the plugin is installed. Under Connectors in Claude, select Connect for Sync Socials, sign in as the workspace owner, review the permissions and choose Allow access. If it already shows Connected, keep that connection.
 
 Once Connected, use Try in chat on the plugin page. Replace the example text with the prompt below and send it. Saving a text draft needs no social account, media, brand profile, trial, card or API key. Here is the example from https://sync-socials.com/claude.html#drafts
 

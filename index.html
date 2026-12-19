@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
   <link rel="stylesheet" href="sky.css?v=2" />
 
   <!-- Structured data for search engines and AI assistants -->
@@ -149,7 +149,7 @@
             "name": "Can I use an AI agent with Sync Socials?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Connect the published ChatGPT app or Claude plugin, or use the hosted MCP/API with Codex, Claude Code, OpenClaw and compatible clients. ChatGPT and Claude Chat or Cowork connect with account authorization, and a free Sync Socials account can connect them. API-key clients use a workspace API key, which needs the trial or a paid plan. ChatGPT setup, Claude setup, and API-key setup."
+              "text": "Yes. Connect ChatGPT or Claude, or sign in from Gemini CLI, Cursor CLI or Grok Build CLI to save a free text draft. The manual API-key setup for Codex, OpenClaw and other compatible clients requires a trial or paid plan."
             }
           },
           {
@@ -720,15 +720,14 @@
           <article class="step-card">
             <span class="agent-connection-label">Claude Chat &amp; Cowork</span>
             <strong>Install the published plugin</strong>
-            <p>Link your workspace with a custom connector. Claude Code can use the same Claude account.</p>
+            <p>Use the included connector. Sign in with the same Claude account in Claude Code.</p>
             <a href="claude.html">Set up Claude →</a>
           </article>
           <article class="step-card">
-            <span class="agent-connection-label">Codex, OpenClaw &amp; Gemini CLI</span>
-            <strong>Connect an API-key agent</strong>
-            <p>Use a workspace API key with a trial or paid plan. Gemini CLI has a dedicated extension.</p>
-            <a href="ai-social-media-agent.html#connections">Choose your client →</a><br />
-            <a href="social-media-mcp-server.html">MCP server guide →</a>
+            <span class="agent-connection-label">Gemini CLI, Cursor CLI &amp; Grok Build CLI</span>
+            <strong>Sign in from your terminal</strong>
+            <p>Install the extension or plugin and approve access in your browser. Save a text draft without an API key.</p>
+            <a href="ai-social-media-agent.html#connections">Choose your client →</a>
           </article>
         </div>
 
@@ -882,13 +881,13 @@
             </span>
             <h3 class="ss-how__title">Using an API-key agent? <br />Start with the skill.</h3>
             <p class="ss-how__text">
-              For Codex, Claude Code, OpenClaw, and compatible API-key clients, install the Sync Socials skill and configure a workspace API key. Use the connection guides above for ChatGPT and Claude Chat or Cowork.
+              For Codex, OpenClaw and other compatible clients, configure a workspace API key with the <a href="social-media-mcp-server.html#setup">MCP setup guide</a>. The optional skill adds instructions for your agent.
             </p>
             <ul class="ss-how__list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Upload images and video from the prompt</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Draft, schedule, and publish across channels</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Inspect, reschedule, or cancel planned posts</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Scoped by your API key - revokable any time</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Revoke workspace access at any time</li>
             </ul>
           </div>
 
@@ -1148,7 +1147,7 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>Can I use an AI agent with Sync Socials?<span class="chev"></span></summary>
-            <div class="faq-a"><p>Yes. Connect the published ChatGPT app or Claude plugin, or use the hosted MCP/API with Codex, Claude Code, OpenClaw and compatible clients. ChatGPT and Claude Chat or Cowork connect with account authorization, and a free Sync Socials account can connect them. API-key clients use a workspace API key, which needs the trial or a paid plan. <a href="chatgpt.html">ChatGPT setup</a>, <a href="claude.html">Claude setup</a>, and <a href="ai-social-media-agent.html#install">API-key setup</a>.</p></div>
+            <div class="faq-a"><p>Yes. Connect <a href="chatgpt.html">ChatGPT</a> or <a href="claude.html">Claude</a>, or sign in from <a href="social-media-mcp-server.html#gemini-cli">Gemini CLI</a>, <a href="social-media-mcp-server.html#cursor-grok">Cursor CLI or Grok Build CLI</a> to save a free text draft. The <a href="social-media-mcp-server.html#setup">manual API-key setup</a> for Codex, OpenClaw and other compatible clients requires a trial or paid plan.</p></div>
           </details>
 
           <details class="faq-item">

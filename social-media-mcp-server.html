@@ -92,7 +92,7 @@
             "name": "Do I need an API key?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can link the ChatGPT app or Claude plugin through OAuth on a free Sync Socials account. Codex, OpenClaw and Gemini CLI use a workspace API key, which requires an active trial or a Growth or Agency plan."
+              "text": "No workspace API key is needed for ChatGPT, Claude, Gemini CLI extension 1.1.0 or later, or the Cursor CLI and Grok Build CLI plugins from version 0.1.4. Manual API-key connections require a trial or paid plan."
             }
           },
           {
@@ -100,7 +100,7 @@
             "name": "Which AI agents work with it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Setup guides cover ChatGPT, Claude Code, Cowork and Claude apps, Codex and OpenClaw, and Gemini CLI. Other MCP clients need remote Streamable HTTP and bearer token support. Available tools vary by client."
+              "text": "Setup guides cover ChatGPT, Claude apps, Claude Code and Cowork, Gemini CLI, Cursor CLI and Grok Build CLI, and Codex and OpenClaw. Available tools vary by client."
             }
           },
           {
@@ -116,7 +116,7 @@
             "name": "Does MCP access cost extra?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can link ChatGPT or Claude and save text drafts for free. Growth and Agency include API access. Scheduling, publishing and video rendering require an active trial or paid plan. Your AI provider may charge separately for generation."
+              "text": "Browser sign-in and text drafts are free on a new Sync Socials workspace. Workspace API keys, scheduling, publishing and video rendering require an active trial or paid plan. Your AI provider may charge separately for generation."
             }
           }
         ]
@@ -141,7 +141,7 @@
       <div class="nav-actions">
         <button class="theme-toggle nav-theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">🌙</button>
         <a class="btn btn-ghost" href="https://app.sync-socials.com/login">Log in</a>
-        <a class="btn btn-primary" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Start free</a>
+        <a class="btn btn-primary" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fapp">Start free</a>
       </div>
       <button class="theme-toggle compact-theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">🌙</button>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -152,7 +152,7 @@
       <a href="ai-social-media-agent.html">For AI agents</a>
       <a href="/#pricing">Pricing</a>
       <a class="btn btn-ghost" href="https://app.sync-socials.com/login">Log in</a>
-      <a class="btn btn-primary" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Start free</a>
+      <a class="btn btn-primary" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fapp">Start free</a>
     </div>
   </header>
 
@@ -162,9 +162,9 @@
         <div class="section-head">
           <p class="kicker">Hosted MCP server</p>
           <h1>Social media MCP server for AI agents</h1>
-          <p class="lead">Use 18 hosted tools to upload media, save drafts, queue posts and check delivery. Link <a href="chatgpt.html">ChatGPT</a> or <a href="claude.html">Claude</a> with your account, or use a workspace API key for Codex, OpenClaw or Gemini CLI.</p>
+          <p class="lead">Use 18 hosted tools to upload media, save drafts, queue posts and check delivery. Sign in with <a href="chatgpt.html">ChatGPT</a>, <a href="claude.html">Claude</a>, <a href="#gemini-cli">Gemini CLI</a>, <a href="#cursor-grok">Cursor CLI or Grok Build CLI</a>. For manual connections, use a workspace API key.</p>
           <div class="guide-actions">
-            <a class="btn btn-primary" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Start free</a>
+            <a class="btn btn-primary" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fapp">Start free</a>
             <a class="btn btn-outline" href="https://github.com/DamianoTobasco/sync-socials-agent" target="_blank" rel="noopener">View on GitHub</a>
           </div>
         </div>
@@ -178,6 +178,8 @@
       <nav class="guide-toc" aria-label="On this page">
         <a href="#connection">Connection details</a>
         <a href="#clients">Pick your connection</a>
+        <a href="#gemini-cli">Gemini CLI</a>
+        <a href="#cursor-grok">Cursor CLI and Grok Build</a>
         <a href="#setup">API-key clients</a>
         <a href="#tools">Tools</a>
         <a href="#platforms">Destinations</a>
@@ -208,7 +210,7 @@
                   <td><code>Authorization: Bearer &lt;SYNC_SOCIALS_API_KEY&gt;</code></td>
                 </tr>
                 <tr>
-                  <th scope="row">Auth (ChatGPT app and Claude plugin)</th>
+                  <th scope="row">Auth (browser sign-in)</th>
                   <td>Approve access through OAuth. No workspace API key is required.</td>
                 </tr>
                 <tr>
@@ -227,13 +229,35 @@
 
         <section id="clients">
           <h2>Pick your connection</h2>
-          <p>You can link ChatGPT or Claude and save text drafts on a free Sync Socials account. API keys require an active trial or a Growth or Agency plan.</p>
+          <p>Sign in as the workspace owner to save a free text draft. You can leave your social accounts disconnected. Workspace API keys require a trial or paid plan.</p>
           <ul>
             <li>For <strong>ChatGPT</strong>, follow the <a href="chatgpt.html">app setup guide</a> and approve access as the workspace owner.</li>
-            <li>For <strong>Claude Code, Cowork and Claude apps</strong>, install the <a href="claude.html">published Claude plugin</a> and connect through your Claude account. The separate connector is unlisted.</li>
-            <li>For <strong>Codex and OpenClaw</strong>, use your workspace API key with the <a href="#setup">client setup instructions</a>.</li>
-            <li>For <strong>Gemini CLI</strong>, follow the <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md">extension setup guide</a> and enter your workspace API key at the secure prompt.</li>
+            <li>For <strong>Claude apps and Cowork</strong>, install the <a href="claude.html#connection">Claude plugin</a> and use its included connector. Start a new Claude Code session with the same Claude account.</li>
+            <li>For <a href="#gemini-cli">Gemini CLI</a>, <a href="#cursor-grok">Cursor CLI or Grok Build CLI</a>, start from a local terminal and sign in through your browser.</li>
+            <li>For manual <strong>Codex and OpenClaw</strong> connections, use the <a href="#setup">API-key instructions</a>.</li>
           </ul>
+        </section>
+
+        <section id="gemini-cli">
+          <h2>Connect Gemini CLI without an API key</h2>
+          <p>Use Sync Socials extension <strong>1.1.0 or later</strong> in a local terminal. Sync Socials is on the separate preview waitlist for the consumer Gemini app and Google Search.</p>
+          <ol>
+            <li>Sign in to Gemini CLI on the computer where you’ll open the browser. <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md#install-or-update">Install the extension</a> or update your existing installation with <code>gemini extensions update sync-socials-agent</code>.</li>
+            <li>Restart Gemini CLI. Check <code>/extensions list</code> for the installed version, then open <code>/mcp</code>. If prompted, run <code>/mcp auth sync-socials</code> and leave the terminal open.</li>
+            <li>Only continue if you started the connection on this computer. Sign in as the Sync Socials workspace owner or create a free account. Verify the local return address <code>http://localhost:33423/oauth/callback</code>. The address alone can’t identify the program listening there. Review your workspace and permissions before choosing <strong>Allow access</strong>.</li>
+            <li>Check <code>/mcp</code> again, then <a href="#prompts">verify your workspace and save a first draft</a>.</li>
+          </ol>
+          <p><strong>Asked for a key?</strong> Version 1.0.3 used a workspace API key. Updating leaves existing keys valid. Restart the client and check for duplicate servers. To keep using a key, disable the main extension and follow the <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md#optional-workspace-key">separate sync-socials-key instructions</a>. Enter a key only in the secure setting. A trial or paid plan is required for this option.</p>
+        </section>
+
+        <section id="cursor-grok">
+          <h2>Connect Cursor CLI or Grok Build CLI</h2>
+          <p>Install Sync Socials <strong>0.1.4 or later</strong> from GitHub. Sign in as the workspace owner on the same computer. Only approve a connection you just started. Check the workspace, permissions and local address first.</p>
+          <ul>
+            <li><a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#cursor-cli">Cursor CLI</a> uses <code>/mcp</code>. Choose <strong>Login</strong> under <strong>Manage Server</strong> and check for <code>localhost:8787</code>. A 401 after sign-in can mean an <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#upgrading-cursor-from-013">older 0.1.3 installation is still pinned</a>.</li>
+            <li><a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/cli-setup.md#grok-build-cli">Grok Build CLI</a> uses <code>/mcps</code>. Expand the plugin, select its server and press <code>i</code> to sign in. Check for <code>127.0.0.1:33422</code>. Grok Bot uses a separate setup.</li>
+          </ul>
+          <p>After approval, return to your terminal to <a href="#prompts">check the workspace and save a free draft</a>.</p>
         </section>
 
         <section id="setup">
@@ -241,7 +265,7 @@
           <ol>
             <li><strong>Check your plan.</strong> If you need a trial, the <a href="help/billing-trial-and-cancellation.html">7-day Growth trial</a> requires a card and costs $0 today, then $19.95/month unless you cancel.</li>
             <li><strong>Get a workspace API key.</strong> The workspace owner can create one in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23api">Settings → API</a>. For Codex and OpenClaw, store it securely in your client’s environment as <code>SYNC_SOCIALS_API_KEY</code>. Keep it out of prompts, shell history and public repositories.</li>
-            <li><strong>Connect the server.</strong> Choose the example for your client below. For Gemini CLI, use the extension’s own setup prompt.</li>
+            <li><strong>Connect the server.</strong> Use the example for your client below.</li>
             <li><strong>Test with a draft.</strong> Use the <a href="#prompts">first draft prompt</a> to check your workspace and save a caption without scheduling it.</li>
           </ol>
 
@@ -414,8 +438,11 @@
 
         <section id="prompts">
           <h2>Test the MCP connection with a draft</h2>
-          <p>After connecting, try this prompt. A plain text draft needs no website, connected social account or AI provider key.</p>
-          <blockquote>Read my Sync Socials workspace. Save a text draft titled “Weekend orders” with the caption “Orders close Friday.” Leave it unscheduled. Show me the draft ID and confirm the saved caption.</blockquote>
+          <p>First, check which workspace is connected.</p>
+          <blockquote>Show my Sync Socials workspace name, timezone and connected accounts. Do not make any changes.</blockquote>
+          <p>If the workspace is correct, try a text draft. No website, social account or AI provider key is needed.</p>
+          <blockquote>Save one text draft in Sync Socials titled “Weekend orders” with the caption “Orders close Friday.” Leave hashtags, media and accounts empty. Read it back and show the draft link and status. Do not schedule or publish.</blockquote>
+          <p>Open the returned link or check <a href="https://app.sync-socials.com/login?mode=signin&amp;next=%2Fapp%2Fdrafts">Drafts</a> in the same workspace before trying a save again.</p>
           <p>Check the results of these three tools.</p>
           <ol>
             <li><code>syncsocials_get_workspace</code> returns the workspace timezone, limits and publishing capabilities.</li>
@@ -437,7 +464,7 @@
         <section id="safety">
           <h2>Safety and limits</h2>
           <p>Growth and Agency each include 6,500 API requests and 1,500 post changes per workspace per UTC calendar month. Connected assistants and API keys share these allowances. Scheduling one post through the API uses one change. Editing it later uses another.</p>
-          <p>Free exploration through ChatGPT or Claude includes 5,000 requests and 750 post changes per month. Scheduling and publishing require a trial or paid plan. Ask the agent to check <code>syncsocials_get_workspace</code> for current usage before a batch. X publishing and video production have separate limits.</p>
+          <p>Free exploration through a linked assistant includes 5,000 requests and 750 post changes per month. Scheduling and publishing require a trial or paid plan. Ask the agent to check <code>syncsocials_get_workspace</code> for current usage before a batch. X publishing and video production have separate limits.</p>
           <ul>
             <li>Ask for a draft first. Confirm the content, destination and timing before asking your agent to schedule or publish.</li>
             <li>A workspace API key grants read and write access, including publishing to connected accounts. Revoke it in <a href="https://app.sync-socials.com/login?next=%2Fapp%2Fsettings%23api">Settings → API</a> to disconnect clients using that key.</li>
@@ -461,11 +488,11 @@
             </details>
             <details class="faq-item">
               <summary>Do I need an API key?<span class="chev"></span></summary>
-              <div class="faq-a"><p>You can link the <a href="chatgpt.html">ChatGPT app</a> or <a href="claude.html">Claude plugin</a> through OAuth on a free Sync Socials account. Codex, OpenClaw and Gemini CLI use a workspace API key, which requires an active trial or a Growth or Agency plan.</p></div>
+              <div class="faq-a"><p>No workspace API key is needed for <a href="chatgpt.html">ChatGPT</a>, <a href="claude.html">Claude</a>, <a href="#gemini-cli">Gemini CLI extension 1.1.0 or later</a>, or the <a href="#cursor-grok">Cursor CLI and Grok Build CLI plugins from version 0.1.4</a>. Manual API-key connections require a trial or paid plan.</p></div>
             </details>
             <details class="faq-item">
               <summary>Which AI agents work with it?<span class="chev"></span></summary>
-              <div class="faq-a"><p>Setup guides cover <a href="chatgpt.html">ChatGPT</a>, <a href="claude.html">Claude Code, Cowork and Claude apps</a>, <a href="#setup">Codex and OpenClaw</a>, and <a href="https://github.com/DamianoTobasco/sync-socials-agent/blob/main/docs/gemini-setup.md">Gemini CLI</a>. Other MCP clients need remote Streamable HTTP and bearer token support. Available tools vary by client.</p></div>
+              <div class="faq-a"><p>Setup guides cover <a href="chatgpt.html">ChatGPT</a>, <a href="claude.html">Claude apps, Claude Code and Cowork</a>, <a href="#gemini-cli">Gemini CLI</a>, <a href="#cursor-grok">Cursor CLI and Grok Build CLI</a>, and <a href="#setup">Codex and OpenClaw</a>. Available tools vary by client.</p></div>
             </details>
             <details class="faq-item">
               <summary>Can an MCP agent post to Instagram, TikTok and LinkedIn?<span class="chev"></span></summary>
@@ -473,7 +500,7 @@
             </details>
             <details class="faq-item">
               <summary>Does MCP access cost extra?<span class="chev"></span></summary>
-              <div class="faq-a"><p>You can link ChatGPT or Claude and save text drafts for free. Growth and Agency include API access. Scheduling, publishing and video rendering require an active trial or paid plan. Your AI provider may charge separately for generation.</p></div>
+              <div class="faq-a"><p>Browser sign-in and text drafts are free on a new Sync Socials workspace. Workspace API keys, scheduling, publishing and video rendering require an active trial or paid plan. Your AI provider may charge separately for generation.</p></div>
             </details>
           </div>
         </section>
@@ -497,7 +524,7 @@
         <h2>Start free, then connect an agent</h2>
         <p>Explore the workspace and save drafts. The 7-day Growth trial starts when you are ready to schedule, publish or create an API key.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Start free</a>
+          <a class="btn btn-primary btn-lg" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fapp">Start free</a>
           <a class="btn btn-outline btn-lg" href="https://github.com/DamianoTobasco/sync-socials-agent" target="_blank" rel="noopener">View on GitHub</a>
         </div>
         <p class="trial-disclosure">No card needed to explore. The 7-day Growth trial costs $0 today, then $19.95/month. Cancel before it ends to avoid a charge.</p>
