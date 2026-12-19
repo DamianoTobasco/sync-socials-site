@@ -74,7 +74,13 @@ Supported workflow: read workspace and brand context, choose or generate content
 
 ## ChatGPT account linking
 
-The public ChatGPT plugin 1.0.5 includes a read-only setup skill and a publishing skill. Users can ask to save a sample café caption with no card or connected social account. The app exposes 18 tools through OAuth, including template videos and the posting queue. Open https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f or follow https://sync-socials.com/chatgpt.html to connect. A workspace owner signs in to Sync Socials with an existing or new account and explicitly approves access to that workspace. Email sign-in authenticates the owner; the separate consent step authorizes ChatGPT. Access can be disconnected in Settings.
+The public ChatGPT plugin 1.0.5 includes a read-only setup skill, a publishing skill and 18 tools through OAuth. Open https://chatgpt.com/plugins/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f and choose Install plugin if shown, then Connect. Create a free account or sign in as the Sync Socials workspace owner. Review the workspace and permissions on Connect ChatGPT and choose Allow access. Installation and sign-in alone do not save a draft. Access can be disconnected in Settings.
+
+The [first draft guide](https://sync-socials.com/chatgpt.html#drafts) uses the plugin’s cinnamon roll starter. No card, trial, social account or API key is required for a text draft. If the user wants a sample, they can choose the starter or type @ in ChatGPT, select Sync Socials and send this request once.
+
+> Save and show a text draft for a fictional cafe's Friday cinnamon rolls. Select no accounts. Don't schedule or publish.
+
+Confirm the title, caption and draft status from the save result. Use the returned link if available. If the link is missing or won’t open, check Drafts in the same Sync Socials account and workspace before asking to save another copy. See [draft help](https://sync-socials.com/chatgpt.html#draft-help).
 
 A Sync Socials account is required, and a free account can connect. On a free workspace the app can read the workspace, connections and media and save drafts; scheduling, publishing, campaign concepts, template videos and video production require a trial or paid plan. A text draft or script preview can be prepared first. Some generation features need a workspace-configured AI provider and consume that provider's allowance. Scheduling and publishing require selected destinations and applicable platform privacy/disclosure choices.
 

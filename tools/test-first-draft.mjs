@@ -11,14 +11,35 @@ for (const name of ['chatgpt', 'claude']) {
   const page = readFileSync(new URL('../' + name + '.html', import.meta.url), 'utf8');
   const prompt = page.match(/<blockquote id="first-draft">([^<>]+)<\/blockquote>/)[1];
   test(name + ' asks for a draft without selecting accounts or scheduling', () => {
-    assert.match(prompt, /^Save (?:a|one) text draft in Sync Socials /);
     if (name === 'claude') {
+      assert.match(prompt, /^Save (?:a|one) text draft in Sync Socials /);
       assert.match(prompt, /No hashtags, media or social accounts\. Leave it unscheduled\./);
     } else {
-      assert.match(prompt, /Select no accounts\. Do not schedule or publish\./);
+      // Exact first starter from the published 1.0.5 interface.defaultPrompt.
+      assert.equal(prompt, "Save and show a text draft for a fictional cafe's Friday cinnamon rolls. Select no accounts. Don't schedule or publish.");
     }
   });
   assert.match(page, /<div hidden><button [^>]*data-copy-first-draft/);
+
+  if (name === 'chatgpt') {
+    const facts = readFileSync(new URL('../llms.txt', import.meta.url), 'utf8').split('## ChatGPT account linking')[1].split('## Claude plugin')[0];
+    test('ChatGPT guides visitors through authorization and selecting the plugin before the free draft', () => {
+      const intro = page.slice(page.indexOf('id="connection"'), page.indexOf('class="guide-toc"'));
+      assert.match(intro, /https:\/\/chatgpt\.com\/plugins\/plugin_asdk_app_6aa34384b94c8191b55a7ec5877ee11f/);
+      assert.match(intro, /Install plugin.*Connect.*workspace owner.*Allow access.*id="drafts"/s);
+      assert.match(intro, /@.*select.*Sync Socials.*id="first-draft".*data-copy-first-draft/s);
+      assert.match(intro, /href="https:\/\/chatgpt\.com\/" target="_blank" rel="noreferrer"/);
+      assert.doesNotMatch(intro, /mode=signup/);
+      assert.match(intro, /No card, trial, social account or API key/);
+      assert.ok(facts.includes('> ' + prompt));
+    });
+    test('ChatGPT shows how to recover an existing draft before trying another save', () => {
+      assert.match(page, /Draft · Not scheduled.*href="#draft-help"/s);
+      assert.match(page, /id="draft-help".*same Sync Socials account and workspace.*next=%2Fapp%2Fdrafts.*href="#drafts"/s);
+      assert.match(facts, /same Sync Socials account and workspace before/);
+      assert.match(page, /id="preview".*Connect a social account.*leaves the post unscheduled/s);
+    });
+  }
 
   if (name === 'claude') {
     const facts = readFileSync(new URL('../llms.txt', import.meta.url), 'utf8').split('## Claude plugin and hosted connector')[1];
