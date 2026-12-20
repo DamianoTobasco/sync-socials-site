@@ -27,7 +27,9 @@ if (film.canPlayType('video/mp4')) {
 if (navigator.clipboard?.writeText) {
   share.hidden = false
   const label = share.querySelector('span')
-  const url = document.querySelector('link[rel="canonical"]').href
+  const originalLabel = label.textContent
+  // The press page shares the standalone demo, regardless of its own URL.
+  const url = share.dataset.url || document.querySelector('link[rel="canonical"]').href
   let reset
   share.addEventListener('click', async () => {
     try {
@@ -36,7 +38,7 @@ if (navigator.clipboard?.writeText) {
       label.classList.add('feedback')
       clearTimeout(reset)
       reset = setTimeout(() => {
-        label.textContent = 'Copy link'
+        label.textContent = originalLabel
         label.classList.remove('feedback')
       }, 2000)
     } catch {
