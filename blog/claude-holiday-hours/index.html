@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" href="/assets/logo-256.png">
   <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=24">
-  <link rel="stylesheet" href="/blog/blog.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=3">
   <script>
     try {
       const theme = localStorage.getItem('ss-theme')
@@ -68,6 +68,7 @@
   </script>
   <script src="/press/press.js?v=1" defer></script>
   <script src="/blog/prompts.js?v=2" defer></script>
+  <script src="/growth.js?v=blog-1" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
 </head>
 <body class="reader cafe">
   <a class="skip-blog" href="#content">Skip to content</a>
@@ -83,6 +84,7 @@
         <div class="menu">
           <a href="/blog/claude-holiday-hours/"><img src="/blog/cafe.webp" width="64" height="50" alt=""><span><b>Claude</b>How to draft holiday hours in Claude</span></a>
           <a href="/blog/chatgpt-linkedin-week/"><img src="/blog/studio.webp" width="64" height="50" alt=""><span><b>ChatGPT</b>Turn one video into five LinkedIn posts with ChatGPT</span></a>
+          <a class="menu-help" href="/blog/#more">All guides →</a>
           <a class="menu-help" href="/help/">Help Center <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
       </details>
@@ -167,6 +169,7 @@
     <a href="/blog/">Blog</a>
     <a href="/help/">Help Center</a>
     <a href="/demo/">Watch demo</a>
+    <button type="button" data-analytics-privacy-link hidden>Analytics privacy</button>
   </footer>
 </body>
 </html>

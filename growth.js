@@ -29,6 +29,14 @@
     ['/instagram-scheduler.html', 'entry.instagram'],
     ['/threads-scheduler.html', 'entry.threads'],
     ['/bluesky-scheduler.html', 'entry.bluesky'],
+    // BEGIN BLOG ENTRIES
+    ['/blog/', 'entry.blog'],
+    ['/blog/index.html', 'entry.blog'],
+    ['/blog/chatgpt-linkedin-week/', 'entry.blog.chatgpt-linkedin-week'],
+    ['/blog/chatgpt-linkedin-week/index.html', 'entry.blog.chatgpt-linkedin-week'],
+    ['/blog/claude-holiday-hours/', 'entry.blog.claude-holiday-hours'],
+    ['/blog/claude-holiday-hours/index.html', 'entry.blog.claude-holiday-hours'],
+    // END BLOG ENTRIES
     ['/help/', 'entry.help'],
     ['/help/index.html', 'entry.help'],
     ['/help/ai-agents-and-mcp.html', 'entry.help.agents'],

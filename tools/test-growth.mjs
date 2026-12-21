@@ -53,6 +53,41 @@ test('only a lone AI source can accompany an entry label', async () => {
   }
 });
 
+test('fixed blog labels match the published sitemap and the 80-character reporting limit', async () => {
+  const sitemap = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
+  const pages = [...sitemap.matchAll(/<loc>https:\/\/sync-socials\.com(\/blog\/(?:([a-z0-9-]+)\/)?)<\/loc>/g)];
+  assert.ok(pages.length >= 3);
+  const paths = [];
+  for (const [, path, slug] of pages) {
+    const expected = slug ? 'entry.blog.' + slug : 'entry.blog';
+    assert.ok(expected.length <= 80, expected);
+    for (const url of [path, path + 'index.html']) {
+      paths.push(url);
+      const { first, visits } = await visit(url + '?utm_source=chatgpt.com#private');
+      assert.equal(first.content, expected, url);
+      assert.equal(first.source, 'chatgpt.com');
+      assert.equal(visits[0].content, expected);
+      assert.doesNotMatch(JSON.stringify({ first, visits }), /private|\/blog\/|index\.html/);
+    }
+  }
+  const entries = [...script.matchAll(/\['(\/blog\/[^']*)',/g)].map(m => m[1]);
+  assert.deepEqual(entries.sort(), paths.sort());
+});
+
+test('blog attribution never infers unknown paths or displaces a campaign or first touch', async () => {
+  for (const path of ['/blog/unpublished-preview/', '/blog/private/123/', '/blog/?token=private', '/blog/?ref=partner']) {
+    const { first, visits } = await visit(path);
+    assert.equal(first.content, null);
+    assert.doesNotMatch(JSON.stringify({ first, visits }), /unpublished-preview|private/);
+  }
+  const paid = await visit('/blog/?utm_content=campaign-4&ref=partner');
+  assert.equal(paid.first.content, 'campaign-4');
+  assert.equal(paid.first.referral, 'partner');
+  const next = await visit('/blog/claude-holiday-hours/', { cookies: paid.cookies });
+  assert.deepEqual(next.first, paid.first);
+  assert.equal(next.visits[0].content, 'entry.blog.claude-holiday-hours');
+});
+
 test('campaigns and consented first touches survive subsequent visits', async () => {
   const paid = await visit('/?utm_source=meta&utm_campaign=summer&utm_medium=cpc&utm_content=ad-2&ref=partner');
   assert.equal(paid.first.content, 'ad-2');
@@ -67,10 +102,13 @@ test('campaigns and consented first touches survive subsequent visits', async ()
 
 test('no entry attribution without consent, after withdrawal, or under GPC or DNT', async () => {
   assert.deepEqual((await visit('/', { consent: null })).visits, []);
+  assert.deepEqual((await visit('/blog/', { consent: null })).visits, []);
   for (const options of [{ consent: 'denied' }, { privacy: { globalPrivacyControl: true } }, { privacy: { doNotTrack: '1' } }]) {
     const { cookies } = await visit('/');
-    const result = await visit('/chatgpt.html', { cookies, ...options });
-    assert.equal(result.first, null);
-    assert.deepEqual(result.visits, []);
+    for (const path of ['/chatgpt.html', '/blog/chatgpt-linkedin-week/']) {
+      const result = await visit(path, { cookies: new Map(cookies), ...options });
+      assert.equal(result.first, null);
+      assert.deepEqual(result.visits, []);
+    }
   }
 });
