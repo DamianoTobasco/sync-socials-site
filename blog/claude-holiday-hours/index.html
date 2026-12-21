@@ -11,20 +11,19 @@
   <meta property="og:title" content="How to draft holiday hours in Claude">
   <meta property="og:url" content="https://sync-socials.com/blog/claude-holiday-hours/">
   <meta property="og:description" content="Practice with a café in Robert Breen’s interactive Stepthrough lesson, then save a free text draft in Sync Socials and check the dates before you publish.">
-  <meta property="og:image" content="https://sync-socials.com/blog/holiday-hours.png">
-  <meta property="og:image:alt" content="A holiday hours sign hanging in a café window beside a steaming cup of coffee">
+  <meta property="og:image" content="https://sync-socials.com/blog/share-cafe.jpg">
+  <meta property="og:image:alt" content="How to draft holiday hours in Claude · A mountainside café above the clouds">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to draft holiday hours in Claude">
   <meta name="twitter:description" content="Practice with a café in Robert Breen’s interactive Stepthrough lesson, then save a free text draft in Sync Socials and check the dates before you publish.">
-  <meta name="twitter:image" content="https://sync-socials.com/blog/holiday-hours.png">
-  <meta name="twitter:image:alt" content="A holiday hours sign hanging in a café window beside a steaming cup of coffee">
+  <meta name="twitter:image" content="https://sync-socials.com/blog/share-cafe.jpg">
+  <meta name="twitter:image:alt" content="How to draft holiday hours in Claude · A mountainside café above the clouds">
   <link rel="icon" type="image/png" href="/assets/logo-256.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=24">
-  <link rel="stylesheet" href="/sky.css?v=2">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
   <script>
     try {
       const theme = localStorage.getItem('ss-theme')
@@ -62,16 +61,15 @@
     "@id": "https://sync-socials.com/#organization",
     "logo": "https://sync-socials.com/assets/logo-256.png"
   },
-  "image": "https://sync-socials.com/blog/holiday-hours.png",
+  "image": "https://sync-socials.com/blog/share-cafe.jpg",
   "articleSection": "Claude",
   "inLanguage": "en"
 }
   </script>
-  <script src="/sky.js?v=2" defer></script>
   <script src="/press/press.js?v=1" defer></script>
-  <script src="/blog/prompts.js?v=1" defer></script>
+  <script src="/blog/prompts.js?v=2" defer></script>
 </head>
-<body class="has-sky-hero">
+<body class="reader cafe">
   <a class="skip-blog" href="#content">Skip to content</a>
   <header class="site-header">
     <nav class="container nav" aria-label="Main navigation">
@@ -79,58 +77,89 @@
         <img class="brand-badge" src="/assets/logo-256.png" alt="" width="32" height="32">
         <span class="brand-name">Sync Socials</span>
       </a>
-      <a href="/blog/" class="journal">Blog</a>
-      <a href="/help/">Help<span> Center</span></a>
+      <a class="journal" href="/blog/">Blog</a>
+      <details class="guides">
+        <summary>Guides <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="menu">
+          <a href="/blog/claude-holiday-hours/"><img src="/blog/cafe.webp" width="64" height="50" alt=""><span><b>Claude</b>How to draft holiday hours in Claude</span></a>
+          <a href="/blog/chatgpt-linkedin-week/"><img src="/blog/studio.webp" width="64" height="50" alt=""><span><b>ChatGPT</b>Turn one video into five LinkedIn posts with ChatGPT</span></a>
+          <a class="menu-help" href="/help/">Help Center <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </details>
+      <a class="top-help" href="/help/">Help Center</a>
       <button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
           <path class="moon" d="M20.6 14.1A9 9 0 0 1 9.9 3.4a9 9 0 1 0 10.7 10.7Z"/>
           <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
         </svg>
       </button>
+      <a class="watch" href="/demo/"><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>Watch demo</a>
     </nav>
+    <div class="progress" aria-hidden="true"></div>
   </header>
   <main id="content">
     <article>
-      <header class="hero hero--sky">
-        <div class="container hero-inner">
-          <a href="/blog/" class="back">← All posts</a>
-          <h1>How to draft holiday hours in Claude</h1>
-          <div class="byline"><strong>Claude</strong><time datetime="2026-12-21">Dec 21, 2026</time><span>3 min read</span></div>
-          <p class="credit">By Sync Socials</p>
+      <header class="panorama">
+        <div class="scenery" aria-hidden="true">
+          <img src="/blog/cafe.webp" alt="" fetchpriority="high" width="1774" height="887">
+        </div>
+        <div class="container intro">
+          <div class="post-info"><a class="back" href="/blog/"><svg class="icon back" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All posts</a><span>Claude</span><span><svg class="icon clock" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg>3 min read</span></div>
+          <h1>How to draft <em>holiday hours</em> in Claude</h1>
+          <div class="author"><img src="/assets/logo-256.png" alt="" width="30" height="30"><span>By Sync Socials</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
         </div>
       </header>
-      <div class="story">
-        <img class="art" width="1200" height="675" src="/blog/holiday-hours.svg" alt="A holiday hours sign hanging in a café window beside a steaming cup of coffee">
-        <p class="lead">It’s Christmas Eve. Someone sees “We close early today” in their feed and walks over for lunch. The café is open, but the kitchen closed half an hour ago. What should the post have said?</p>
-        <p>Here’s how to turn a shift note into an announcement that still makes sense when someone sees it a day late. You can practice in a browser first, then use Claude to save your own version in Sync Socials.</p>
-
-        <h2>Practice with a café</h2>
-        <p>Robert Breen built <a href="https://ynteractive.com/content/sync-socials-cafe-claude-draft-holiday-hours">an interactive Stepthrough lesson on drafting holiday hours in Claude</a>. Walk through the simulated conversation, find <strong>Save Text Draft</strong> and see what you’re agreeing to when you choose <strong>Allow once</strong>.</p>
-        <p>It’s a simulation. You can try the steps without changing your workspace or posting anything to a live account.</p>
-
-        <h2>Work out what a customer needs to know</h2>
-        <p>Imagine the manager hands you this note for the River Street café in December 2026.</p>
-        <blockquote class="excerpt">Dec 24 open 8–2, kitchen until 1. Closed 25th. Back Sat at 8. Other locations normal.</blockquote>
-        <p>“Back Sat at 8” tells us when the doors open. It says nothing about Saturday’s closing time. Leave that out until the manager confirms it. Put the location first so customers at other branches can move on.</p>
-        <p>Here’s the caption we’d save.</p>
-        <blockquote class="excerpt">River Street café holiday hours<br><br>Thursday, Dec 24 — Open 8 am to 2 pm. The kitchen closes at 1 pm.<br>Friday, Dec 25 — Closed all day.<br>Saturday, Dec 26 — Doors open at 8 am.<br><br>Our other cafés will keep their regular hours.</blockquote>
-
-        <h2>Save a real draft for free</h2>
-        <p><a href="/claude.html#connection">Connect Sync Socials in Claude</a> and confirm the workspace name. Saving a text draft is free. You can do it without a card or a connected social account. Replace our example details with your own before you run the prompt.</p>
-        <div class="prompt">
-          <div><strong>Try this prompt</strong></div>
-          <blockquote>Save one text draft in Sync Socials titled “River Street holiday hours, December 2026”. Use this exact caption and keep each date on a separate line. Leave it unscheduled with no social accounts, media or hashtags. Show me the draft link and status after saving.<br><br>River Street café holiday hours<br><br>Thursday, Dec 24 — Open 8 am to 2 pm. The kitchen closes at 1 pm.<br>Friday, Dec 25 — Closed all day.<br>Saturday, Dec 26 — Doors open at 8 am.<br><br>Our other cafés will keep their regular hours.</blockquote>
+      <div class="container reading">
+        <div class="rail">
+          <nav aria-label="Article contents">
+            <h2>On this page</h2>
+            <a href="#practice">Interactive lesson</a>
+            <a href="#hours">Check the hours</a>
+            <a href="#prompt">Save your draft</a>
+            <a href="#review">Review the post</a>
+          </nav>
+          <button type="button" class="copy-link" hidden><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .1l3-3A5 5 0 0 0 13 3l-1.6 1.6M14 11a5 5 0 0 0-7-.1l-3 3A5 5 0 0 0 11 21l1.6-1.6"/></svg><span aria-live="polite">Copy link</span></button>
         </div>
-        <p>When Claude asks for permission, check that the action says <strong>Save Text Draft</strong>. Read the title and caption, then select <strong>Allow once</strong>. Open the link and look for <strong>Draft</strong>. If the link fails, <a href="/claude.html#draft-help">check the workspace</a> before asking Claude to save another copy.</p>
+        <div class="story">
+          <p class="lead">It’s Christmas Eve. Someone sees “We close early today” in their feed and walks over for lunch. The café is open, but the kitchen closed half an hour ago. What should the post have said?</p>
+          <p>Here’s how to turn a shift note into an announcement that still makes sense when someone sees it a day late. You can practice in a browser first, then use Claude to save your own version in Sync Socials.</p>
 
-        <h2>Read it like a regular</h2>
-        <p>Could someone get lunch at 1:30 pm on Thursday? Can they pick up coffee at 9 am on Friday? If a colleague can answer both questions from the caption alone, you’ve covered the two biggest misunderstandings in this example.</p>
-        <p>Check each weekday against this year’s calendar and compare each time with the sign on the door. If you plan to <a href="/help/schedule-and-publish.html">schedule the post</a>, allow time for customers to change their plans. Saving the draft alone won’t publish it.</p>
-        <aside aria-label="Related article">
-          <span>Read next</span>
-          <a href="/blog/chatgpt-linkedin-week/">Turn one video into five LinkedIn posts with ChatGPT →</a>
-        </aside>
+          <section class="practice">
+            <img src="/blog/lesson.webp" width="800" height="450" alt="Coffee and a calendar on a sunlit café table">
+            <div>
+              <span class="eyebrow">Stepthrough · Interactive lesson</span>
+              <h2 id="practice">Practice with a café</h2>
+              <p>Follow Robert Breen’s simulated Claude conversation. Find <strong>Save Text Draft</strong> and see what <strong>Allow once</strong> approves without changing your workspace or publishing a post.</p>
+              <a class="go" href="https://ynteractive.com/content/sync-socials-cafe-claude-draft-holiday-hours">Start the lesson <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </section>
+
+          <h2 id="hours">Work out what a customer needs to know</h2>
+          <p>Imagine the manager hands you this note for the River Street café in December 2026.</p>
+          <blockquote class="excerpt">Dec 24 open 8–2, kitchen until 1. Closed 25th. Back Sat at 8. Other locations normal.</blockquote>
+          <p>“Back Sat at 8” tells us when the doors open. It says nothing about Saturday’s closing time. Leave that out until the manager confirms it. Put the location first so customers at other branches can move on.</p>
+          <p>Here’s the caption we’d save.</p>
+          <blockquote class="example"><strong>River Street café holiday hours</strong>Thursday, Dec 24 — Open 8 am to 2 pm. The kitchen closes at 1 pm.<br>Friday, Dec 25 — Closed all day.<br>Saturday, Dec 26 — Doors open at 8 am.<br><br>Our other cafés will keep their regular hours.</blockquote>
+
+          <h2 id="prompt">Save a real draft for free</h2>
+          <p><a href="/claude.html#connection">Connect Sync Socials in Claude</a> and confirm the workspace name. Saving a text draft is free. You can do it without a card or a connected social account. Replace our example details with your own before you run the prompt.</p>
+          <div class="prompt">
+            <div><strong>Try this prompt</strong></div>
+            <blockquote>Save one text draft in Sync Socials titled “River Street holiday hours, December 2026”. Use this exact caption and keep each date on a separate line. Leave it unscheduled with no social accounts, media or hashtags. Show me the draft link and status after saving.<br><br>River Street café holiday hours<br><br>Thursday, Dec 24 — Open 8 am to 2 pm. The kitchen closes at 1 pm.<br>Friday, Dec 25 — Closed all day.<br>Saturday, Dec 26 — Doors open at 8 am.<br><br>Our other cafés will keep their regular hours.</blockquote>
+          </div>
+          <p>When Claude asks for permission, check that the action says <strong>Save Text Draft</strong>. Read the title and caption, then select <strong>Allow once</strong>. Open the link and look for <strong>Draft</strong>. If the link fails, <a href="/claude.html#draft-help">check the workspace</a> before asking Claude to save another copy.</p>
+
+          <h2 id="review">Read it like a regular</h2>
+          <p>Could someone get lunch at 1:30 pm on Thursday? Can they pick up coffee at 9 am on Friday? If a colleague can answer both questions from the caption alone, you’ve covered the two biggest misunderstandings in this example.</p>
+          <p>Check each weekday against this year’s calendar and compare each time with the sign on the door. If you plan to <a href="/help/schedule-and-publish.html">schedule the post</a>, allow time for customers to change their plans. Saving the draft alone won’t publish it.</p>
+        </div>
       </div>
+      <aside class="container onward" aria-label="Related article">
+        <a href="/blog/chatgpt-linkedin-week/">
+          <img src="/blog/studio.webp" alt="" width="1774" height="887" loading="lazy">
+          <span><small>Read next</small>Turn one video into five LinkedIn posts with ChatGPT</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </aside>
     </article>
   </main>
   <footer class="container journal-footer">
