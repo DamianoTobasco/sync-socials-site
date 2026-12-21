@@ -34,6 +34,9 @@ Key facts:
 ## Pages
 
 - [Home](https://sync-socials.com/): features, Content Studio, integrations, MCP for agents, pricing and FAQ
+- [Sync Socials blog](https://sync-socials.com/blog/) has practical guides for drafting and scheduling social posts.
+- [Draft holiday hours in Claude](https://sync-socials.com/blog/claude-holiday-hours/) covers checking dates and saving a text draft without publishing. The [Help Center](https://sync-socials.com/help/#stepthrough) links to Robert Breen’s interactive Stepthrough simulation.
+- [Schedule a week of LinkedIn posts in ChatGPT](https://sync-socials.com/blog/chatgpt-linkedin-week/) shows how to turn a transcript into five posts, review them and schedule them for a personal profile.
 - [Press and media kit](https://sync-socials.com/press/) includes third-party guides, directory profiles, a technical check, press contact and official downloads
 - [A week of posts in ChatGPT](https://sync-socials.com/demo/) is a 34-second illustrated demo with prompts and captions showing five LinkedIn posts scheduled from a transcript
 - [AI Social Media Agent](https://sync-socials.com/ai-social-media-agent.html): setup for compatible clients such as Codex, Claude Code and OpenClaw; MCP capabilities, authentication choices and live destinations

@@ -1,18 +1,144 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redirecting to the help center | Sync Socials</title>
-  <meta name="robots" content="noindex" />
-  <link rel="canonical" href="https://sync-socials.com/help/" />
-  <meta http-equiv="refresh" content="0; url=/help/" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sync Socials Blog | Social media guides for ChatGPT and Claude</title>
+  <meta name="description" content="Practical examples for writing and scheduling social posts with ChatGPT and Claude. Try a café holiday announcement or plan a week on LinkedIn.">
+  <link rel="canonical" href="https://sync-socials.com/blog/">
+  <meta property="og:site_name" content="Sync Socials">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sync Socials Blog">
+  <meta property="og:url" content="https://sync-socials.com/blog/">
+  <meta property="og:description" content="Practical examples for writing and scheduling social posts with ChatGPT and Claude. Try a café holiday announcement or plan a week on LinkedIn.">
+  <meta property="og:image" content="https://sync-socials.com/assets/og-home-v4.png">
+  <meta property="og:image:alt" content="A paper plane flying above sunlit clouds">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sync Socials Blog">
+  <meta name="twitter:description" content="Practical examples for writing and scheduling social posts with ChatGPT and Claude. Try a café holiday announcement or plan a week on LinkedIn.">
+  <meta name="twitter:image" content="https://sync-socials.com/assets/og-home-v4.png">
+  <meta name="twitter:image:alt" content="A paper plane flying above sunlit clouds">
+  <link rel="icon" type="image/png" href="/assets/logo-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=24">
+  <link rel="stylesheet" href="/sky.css?v=2">
+  <link rel="stylesheet" href="/blog/blog.css?v=1">
   <script>
-    location.replace("/help/");
+    try {
+      const theme = localStorage.getItem('ss-theme')
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    } catch {}
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://sync-socials.com/blog/#blog",
+  "url": "https://sync-socials.com/blog/",
+  "name": "Sync Socials Blog",
+  "isPartOf": {
+    "@id": "https://sync-socials.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sync Socials",
+    "url": "https://sync-socials.com/",
+    "@id": "https://sync-socials.com/#organization",
+    "logo": "https://sync-socials.com/assets/logo-256.png"
+  },
+  "description": "Practical examples for writing and scheduling social posts with ChatGPT and Claude. Try a café holiday announcement or plan a week on LinkedIn.",
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to draft holiday hours in Claude",
+      "url": "https://sync-socials.com/blog/claude-holiday-hours/",
+      "description": "Practice with a café in Robert Breen’s interactive Stepthrough lesson, then save a free text draft in Sync Socials and check the dates before you publish.",
+      "datePublished": "2026-12-21",
+      "author": {
+        "@type": "Organization",
+        "name": "Sync Socials",
+        "url": "https://sync-socials.com/",
+        "@id": "https://sync-socials.com/#organization",
+        "logo": "https://sync-socials.com/assets/logo-256.png"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Turn one video into five LinkedIn posts with ChatGPT",
+      "url": "https://sync-socials.com/blog/chatgpt-linkedin-week/",
+      "description": "Use a short transcript to write five different LinkedIn posts, sharpen the last one and review a week of scheduled times in Sync Socials.",
+      "datePublished": "2026-12-21",
+      "author": {
+        "@type": "Organization",
+        "name": "Sync Socials",
+        "url": "https://sync-socials.com/",
+        "@id": "https://sync-socials.com/#organization",
+        "logo": "https://sync-socials.com/assets/logo-256.png"
+      }
+    }
+  ],
+  "inLanguage": "en"
+}
+  </script>
+  <script src="/sky.js?v=2" defer></script>
+  <script src="/press/press.js?v=1" defer></script>
+  <script src="/blog/prompts.js?v=1" defer></script>
 </head>
-<body>
-  <p>Redirecting to the help center.</p>
-  <p><a href="/help/">Continue to the help center</a></p>
+<body class="has-sky-hero">
+  <a class="skip-blog" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Sync Socials home">
+        <img class="brand-badge" src="/assets/logo-256.png" alt="" width="32" height="32">
+        <span class="brand-name">Sync Socials</span>
+      </a>
+      <a href="/blog/" class="journal" aria-current="page">Blog</a>
+      <a href="/help/">Help<span> Center</span></a>
+      <button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path class="moon" d="M20.6 14.1A9 9 0 0 1 9.9 3.4a9 9 0 1 0 10.7 10.7Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main id="content">
+    <header class="hero hero--sky">
+      <div class="container hero-inner">
+        <h1>Sync Socials <span>Blog</span></h1>
+        <p class="dek">Prompts, edits and examples to try the next time you sit down to write a post.</p>
+      </div>
+    </header>
+    <section class="container entries" aria-label="Latest posts">
+      <article class="entry">
+        <a href="/blog/claude-holiday-hours/" class="cover" aria-label="Read the Claude guide"><img class="art" width="1200" height="675" src="/blog/holiday-hours.svg" alt="A holiday hours sign hanging in a café window beside a steaming cup of coffee"></a>
+        <div class="entry-body">
+          <div class="byline"><strong>Claude</strong><time datetime="2026-12-21">Dec 21, 2026</time><span>3 min read</span></div>
+          <h2><a href="/blog/claude-holiday-hours/">How to draft holiday hours in Claude</a></h2>
+          <p>Write a café announcement, check when the kitchen closes and save a free draft in Sync Socials. Practice first with <a href="https://ynteractive.com/content/sync-socials-cafe-claude-draft-holiday-hours">Robert Breen’s Stepthrough lesson</a>.</p>
+          <a class="read" href="/blog/claude-holiday-hours/">Read the Claude guide <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="entry">
+        <a href="/blog/chatgpt-linkedin-week/" class="cover" aria-label="Read the LinkedIn guide"><img class="art" width="1200" height="675" src="/assets/demos/week-in-chatgpt.jpg" alt="Sync Socials. A week of posts in ChatGPT."></a>
+        <div class="entry-body">
+          <div class="byline"><strong>ChatGPT</strong><time datetime="2026-12-21">Dec 21, 2026</time><span>4 min read</span></div>
+          <h2><a href="/blog/chatgpt-linkedin-week/">Turn one video into five LinkedIn posts with ChatGPT</a></h2>
+          <p>Turn a short tutorial on filming with a phone into a week of LinkedIn posts. See how one small edit changes Friday’s advice.</p>
+          <a class="read" href="/blog/chatgpt-linkedin-week/">Read the LinkedIn guide <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="container journal-footer">
+    <a href="/">Sync Socials</a>
+    <a href="/blog/">Blog</a>
+    <a href="/help/">Help Center</a>
+    <a href="/demo/">Watch demo</a>
+  </footer>
 </body>
 </html>

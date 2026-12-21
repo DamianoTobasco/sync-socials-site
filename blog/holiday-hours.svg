@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title">
+  <title id="title">A holiday hours sign hanging in a café window beside a steaming cup of coffee</title>
+  <defs>
+    <linearGradient id="glass" x2="0.9" y2="1">
+      <stop stop-color="#9ccde5"/><stop offset=".58" stop-color="#dfefeb"/><stop offset="1" stop-color="#ffdbab"/>
+    </linearGradient>
+    <linearGradient id="stripe" x2="0" y2="1">
+      <stop stop-color="#148354"/><stop offset="1" stop-color="#36ae71"/>
+    </linearGradient>
+    <linearGradient id="cup">
+      <stop stop-color="#f5bd6a"/><stop offset=".35" stop-color="#d97738"/><stop offset="1" stop-color="#ac4b26"/>
+    </linearGradient>
+    <pattern id="awning" width="240" height="152" patternUnits="userSpaceOnUse">
+      <path d="M0 0h120v92a60 60 0 0 1-120 0Z" fill="#12573d"/>
+      <path d="M120 0h120v92a60 60 0 0 1-120 0Z" fill="#efdec1"/>
+      <path d="M0 0h120v92H0Z" fill="url(#stripe)"/>
+      <path d="M120 0h120v92H120Z" fill="#fff8e8"/>
+    </pattern>
+    <path id="spark" d="M0-28Q2-3 22 0 2 3 0 28-2 3-22 0-2-3 0-28Z"/>
+    <path id="tree" d="M0 0-50 98h22l-48 84h36l-65 112h210L40 182h36l-48-84h22Z"/>
+  </defs>
+  <path fill="url(#glass)" d="M0 0h1200v675H0z"/>
+  <circle cx="974" cy="217" r="94" fill="#fff7ce"/>
+  <g fill="#fff" opacity=".4">
+    <path d="M250 0H360L50 590H0V480ZM390 0H420L110 590H80ZM1090 0H1190L880 590H780Z"/>
+  </g>
+  <path fill="#fff" d="M0 477Q150 396 413 480T870 487Q1060 390 1200 380V675H0Z"/>
+  <g fill="#549793"><use href="#tree" x="71" y="256"/><use href="#tree" x="1062" y="328"/></g>
+  <g fill="#23625a"><use href="#tree" x="-5" y="359"/><use href="#tree" x="1170" y="225"/></g>
+  <path fill="#d5e2da" d="M0 505Q150 487 402 545T862 530Q1100 480 1200 504V620H0Z"/>
+  <path fill="#103e34" d="M98 0h30v600H98ZM1072 0h30v600h-30Z"/>
+  <path fill="#8f512d" d="M0 580h1200v95H0Z"/>
+  <path fill="#e4af70" d="M0 580h1200v55H0Z"/>
+  <path fill="#c48149" d="M0 635h1200v10H0Z"/>
+  <g transform="rotate(-4 475 355)">
+    <path fill="none" stroke="#6f4429" stroke-width="9" d="M290 257 480 69 683 257"/>
+    <rect x="167" y="229" width="640" height="308" rx="25" fill="#102632" opacity=".12"/>
+    <rect x="158" y="211" width="640" height="308" rx="25" fill="#fff8e8"/>
+    <rect x="175" y="228" width="606" height="274" rx="14" fill="none" stroke="#a98146" stroke-width="3"/>
+    <g fill="#9c6839"><circle cx="290" cy="257" r="8"/><circle cx="683" cy="257" r="8"/></g>
+    <g fill="#113f30" font-family="Georgia, serif" text-anchor="middle" font-size="108" font-weight="bold">
+      <text x="480" y="354">Holiday</text>
+      <text x="480" y="456" font-style="italic" fill="#158455">hours</text>
+    </g>
+    <g fill="#e7a044"><use href="#spark" x="253" y="409"/><use href="#spark" x="698" y="409"/></g>
+  </g>
+  <ellipse cx="947" cy="607" rx="153" ry="14" fill="#975130" opacity=".38"/>
+  <ellipse cx="918" cy="597" rx="148" ry="17" fill="#fff6dd"/>
+  <path fill="none" stroke="#ac4b26" stroke-width="24" d="M1008 486C1101 458 1096 567 985 562"/>
+  <path fill="url(#cup)" d="M813 453H1024Q1024 595 942 595H893Q813 595 813 453Z"/>
+  <ellipse fill="#fff3de" cx="918.5" cy="453" rx="106" ry="21"/>
+  <ellipse fill="#5d2e1b" cx="918.5" cy="456" rx="94" ry="14"/>
+  <path fill="#fff4dd" d="M919 564C824 483 917 484 919 517C929 480 1012 492 919 564Z"/>
+  <path stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none" d="M896 407c27-45-33-40-3-91m49 82c23-28-14-32 8-58"/>
+  <g fill="#fff"><use href="#spark" x="196" y="191"/><use href="#spark" x="1024" y="324"/><use href="#spark" x="838" y="265"/></g>
+  <path fill="url(#awning)" d="M0 0h1200v152H0Z"/>
+</svg>

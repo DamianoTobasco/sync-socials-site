@@ -30,6 +30,7 @@ CREATE = f"{APP}/login?next=%2Fapp%2Fcreate"
 POSTED = f"{APP}/login?next=%2Fapp%2Fposted"
 CALENDAR = f"{APP}/login?next=%2Fapp%2Fcalendar"
 SUPPORT = "mailto:contact@sync-socials.com"
+STEPTHROUGH = "https://ynteractive.com/content/sync-socials-cafe-claude-draft-holiday-hours"
 PAID_API_ALLOWANCE = "6,500 API requests and 1,500 post changes"
 
 
@@ -713,6 +714,10 @@ page(
 </ul>
 <p>Check the workspace name before saving. With browser sign-in, you can <a href="/social-media-mcp-server.html#prompts">save a free text draft</a> without linking a social account. API-key clients require a trial or paid plan.</p>
 """),
+        ("stepthrough", "Practice saving a draft in Claude", f"""
+<p>Try <a href="{STEPTHROUGH}">Robert Breen’s interactive lesson on Stepthrough</a>. You’ll check a café’s holiday hours, review the caption and approve <strong>Save Text Draft</strong> in a simulation. Nothing changes in your workspace.</p>
+<p>Ready to use your own hours? Follow the <a href="/blog/claude-holiday-hours/">holiday hours guide for Claude</a> to save a draft and check it in Sync Socials.</p>
+"""),
         ("keys", "Workspace API keys", f"""
 <p>On a trial or paid plan, the workspace owner can create a key in <a href="{SETTINGS}%23api">Settings → API</a>. Growth includes one active key and Agency includes three. Revoking a key immediately stops every client using it. Store keys in the agent's secure settings and keep them out of prompts and public repositories.</p>
 """),
@@ -840,6 +845,15 @@ def index_page():
           <p class="lead">Setup guides, platform rules, and fixes for the problems people actually hit. If a guide doesn't answer it, <a href="{SUPPORT}">email the founder</a>.</p>
         </div>
         {cards}
+        <section class="help-group" id="stepthrough" style="scroll-margin-top: 100px">
+          <h2>Practice with Claude and ChatGPT</h2>
+          <p class="help-group__blurb">Try an interactive lesson or follow a guide from the <a href="/blog/" style="text-decoration: underline">Sync Socials blog</a>.</p>
+          <div class="help-grid">
+            <a class="help-card" href="{STEPTHROUGH}"><strong>Try Stepthrough’s Claude simulation</strong><span>Follow Robert Breen’s interactive lesson to save a café’s holiday hours as a draft without changing your workspace.</span></a>
+            <a class="help-card" href="/blog/claude-holiday-hours/"><strong>Draft your holiday hours in Claude</strong><span>Use your own dates and hours, check the caption and save it without publishing.</span></a>
+            <a class="help-card" href="/blog/chatgpt-linkedin-week/"><strong>Schedule a week of LinkedIn posts in ChatGPT</strong><span>Turn one transcript into five posts and review each one before you schedule it.</span></a>
+          </div>
+        </section>
         <section class="help-group">
           <h2>More</h2>
           <div class="help-grid">
