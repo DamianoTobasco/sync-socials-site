@@ -13,7 +13,7 @@ import sys
 SITE = "https://sync-socials.com"
 APP = "https://app.sync-socials.com"
 LASTMOD = "2026-10-16"
-STYLES_VERSION = 19
+STYLES_VERSION = 25
 SCRIPT_VERSION = 9
 GROWTH_VERSION = 5
 SKY_VERSION = 2

@@ -28,13 +28,15 @@
 
   <meta name="theme-color" content="#0c1410" />
 
+  <script>try { var t = localStorage.getItem('ss-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
   <link rel="icon" type="image/png" href="assets/logo-256.png" />
   <link rel="apple-touch-icon" href="assets/logo-256.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
   <link rel="stylesheet" href="sky.css?v=2" />
+  <link rel="stylesheet" href="home.css?v=1" />
 
   <!-- Structured data for search engines and AI assistants -->
   <script type="application/ld+json">
@@ -255,6 +257,20 @@
   </script>
 </head>
 <body class="has-sky-hero">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h2.7l.4-3H13V9.2c0-.9.3-1.5 1.5-1.5H16V5.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.2V11H7v3h2.3v8H13Z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></symbol>
+    <symbol id="i-dc" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 0 0-4.8851-1.5152.0741.0741 0 0 0-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 0 0-.0785-.037 19.7363 19.7363 0 0 0-4.8852 1.515.0699.0699 0 0 0-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 0 0 .0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 0 0-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 0 1-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 0 1 .0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 0 1 .0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 0 1-.0066.1276 12.2986 12.2986 0 0 1-1.873.8914.0766.0766 0 0 0-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 0 0 .0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 0 0 .0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 0 0-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+    <symbol id="i-sl" viewBox="0 0 24 24"><path fill="#E01E5A" d="M6.527 15.164a2.528 2.528 0 0 1-2.522 2.522A2.527 2.527 0 0 1 1.483 15.164a2.527 2.527 0 0 1 2.522-2.522h2.522v2.522zm1.27 0a2.527 2.527 0 0 1 2.521-2.522 2.527 2.527 0 0 1 2.522 2.522v6.313A2.527 2.527 0 0 1 10.318 24a2.527 2.527 0 0 1-2.521-2.523v-6.313z"/><path fill="#36C5F0" d="M10.318 6.522a2.527 2.527 0 0 1-2.521-2.522A2.527 2.527 0 0 1 10.318 1.478a2.527 2.527 0 0 1 2.522 2.522v2.522h-2.522zm0 1.27a2.527 2.527 0 0 1 2.522 2.523 2.527 2.527 0 0 1-2.522 2.522H4.005a2.527 2.527 0 0 1-2.522-2.522 2.527 2.527 0 0 1 2.522-2.523h6.313z"/><path fill="#2EB67D" d="M17.478 10.315a2.527 2.527 0 0 1 2.522-2.523A2.527 2.527 0 0 1 22.522 10.315a2.527 2.527 0 0 1-2.522 2.522h-2.522v-2.522zm-1.27 0a2.527 2.527 0 0 1-2.522 2.522 2.527 2.527 0 0 1-2.521-2.522V4.002A2.527 2.527 0 0 1 13.686 1.48a2.527 2.527 0 0 1 2.522 2.522v6.313z"/><path fill="#ECB22E" d="M13.686 17.475a2.527 2.527 0 0 1 2.522 2.522A2.527 2.527 0 0 1 13.686 22.52a2.527 2.527 0 0 1-2.521-2.523v-2.522h2.521zm0-1.27a2.527 2.527 0 0 1-2.521-2.522 2.527 2.527 0 0 1 2.521-2.522h6.313A2.527 2.527 0 0 1 22.522 13.683a2.527 2.527 0 0 1-2.523 2.522h-6.313z"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231ZM17.083 19.77h1.833L7.084 4.126H5.117Z"/></symbol>
+    <symbol id="i-li" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.5H3V21h3.5V8.5ZM4.75 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM21 13.8c0-3.7-2-5.6-4.6-5.6-2.1 0-3 1.2-3.5 2V8.5H9.5V21H13v-7c0-1.8.8-2.8 2.3-2.8 1.4 0 2.2 1 2.2 2.8v7H21v-7.2Z"/></symbol>
+    <symbol id="i-th" viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></symbol>
+    <symbol id="i-bs" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></symbol>
+  </svg>
+
   <!-- ===== Header ===== -->
   <header class="site-header" id="top">
     <div class="container nav">
@@ -308,23 +324,28 @@
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Get started free</a>
+          <a class="btn btn-outline btn-lg" href="ai-social-media-agent.html#connections">Connect your AI agent</a>
         </div>
         <p class="hero-note trial-disclosure">No card to start. Explore and draft for free; the 7-day Growth trial begins when you&rsquo;re ready to schedule or publish: $0 today, then $19.95/month. Cancel before it ends to avoid a charge.</p>
 
         <div class="hero-shot">
           <div class="window">
-            <div class="window-bar">
-              <span class="wb-dot"></span><span class="wb-dot"></span><span class="wb-dot"></span>
-              <span class="wb-url">app.sync-socials.com</span>
-            </div>
             <picture>
-              <source type="image/webp" srcset="assets/dashboard-light.webp" />
-              <img class="window-shot window-shot--light" src="assets/sync socials dashboard (light mode).png" alt="Sync Socials dashboard - compose a post and publish it to Instagram, Facebook, and YouTube at once" width="1920" height="1080" fetchpriority="high" decoding="async" />
+              <source media="(max-width: 640px)" type="image/webp" srcset="assets/calendar-week-light-phone.webp" width="1200" height="1376" />
+              <img class="window-shot window-shot--light" src="assets/calendar-week-light.webp" alt="Sync Socials weekly calendar for a sample café workspace, with posts scheduled to Instagram, TikTok, Facebook, YouTube and more" width="2448" height="1494" fetchpriority="high" decoding="async" />
             </picture>
             <picture>
-              <source type="image/webp" srcset="assets/dashboard-dark.webp" />
-              <img class="window-shot window-shot--dark" src="assets/sync socials dashboard (dark mode).png" alt="Sync Socials dashboard - compose a post and publish it to Instagram, Facebook, and YouTube at once" width="1920" height="1080" loading="lazy" decoding="async" />
+              <source media="(max-width: 640px)" type="image/webp" srcset="assets/calendar-week-dark-phone.webp" width="1200" height="1376" />
+              <img class="window-shot window-shot--dark" src="assets/calendar-week-dark.webp" alt="Sync Socials weekly calendar for a sample café workspace, with posts scheduled to Instagram, TikTok, Facebook, YouTube and more" width="2448" height="1494" loading="lazy" decoding="async" />
             </picture>
+          </div>
+          <div class="float float--ask" aria-hidden="true">
+            <small><svg class="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.9 5.6 3.900 8.600 9.500 9.500-5.600.9-8.600 3.900-9.500 9.500-.9-5.600-3.900-8.600-9.500-9.500 5.600-.9 8.600-3.900 9.500-9.500Z"/></svg>You, to your agent</small>
+            <p>Schedule the latte reel for Tuesday at 9.</p>
+          </div>
+          <div class="float float--set" aria-hidden="true">
+            <small><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Scheduled</small>
+            <div class="float__row"><p>Tue, 9:00 AM</p><span class="icons"><svg class="i i--ig" aria-hidden="true"><use href="#i-ig"/></svg><svg class="i i--tt" aria-hidden="true"><use href="#i-tt"/></svg><svg class="i i--yt" aria-hidden="true"><use href="#i-yt"/></svg></span></div>
           </div>
         </div>
       </div>
@@ -334,22 +355,55 @@
     <section class="marquee-wrap" aria-label="Supported platforms">
       <div class="marquee">
         <div class="marquee-track">
-          <span>Instagram</span><span class="sep">•</span>
-          <span>Facebook</span><span class="sep">•</span>
-          <span>YouTube</span><span class="sep">•</span>
-          <span>Discord</span><span class="sep">•</span>
-          <span>Slack</span><span class="sep">•</span>
-          <span>Telegram</span><span class="sep">•</span>
-          <span>TikTok</span><span class="sep">•</span>
-          <span>X / Twitter</span><span class="sep">•</span>
-          <span>Instagram</span><span class="sep">•</span>
-          <span>Facebook</span><span class="sep">•</span>
-          <span>YouTube</span><span class="sep">•</span>
-          <span>Discord</span><span class="sep">•</span>
-          <span>Slack</span><span class="sep">•</span>
-          <span>Telegram</span><span class="sep">•</span>
-          <span>TikTok</span><span class="sep">•</span>
-          <span>X / Twitter</span><span class="sep">•</span>
+          <span><svg class="i i--ig" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</span>
+          <span><svg class="i i--fb" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</span>
+          <span><svg class="i i--yt" aria-hidden="true"><use href="#i-yt"/></svg>YouTube</span>
+          <span><svg class="i i--dc" aria-hidden="true"><use href="#i-dc"/></svg>Discord</span>
+          <span><svg class="i i--sl" aria-hidden="true"><use href="#i-sl"/></svg>Slack</span>
+          <span><svg class="i i--tg" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</span>
+          <span><svg class="i i--tt" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</span>
+          <span><svg class="i i--x" aria-hidden="true"><use href="#i-x"/></svg>X / Twitter</span>
+          <span><svg class="i i--li" aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</span>
+          <span><svg class="i i--th" aria-hidden="true"><use href="#i-th"/></svg>Threads</span>
+          <span><svg class="i i--bs" aria-hidden="true"><use href="#i-bs"/></svg>Bluesky</span>
+          <span><svg class="i i--ig" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</span>
+          <span><svg class="i i--fb" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</span>
+          <span><svg class="i i--yt" aria-hidden="true"><use href="#i-yt"/></svg>YouTube</span>
+          <span><svg class="i i--dc" aria-hidden="true"><use href="#i-dc"/></svg>Discord</span>
+          <span><svg class="i i--sl" aria-hidden="true"><use href="#i-sl"/></svg>Slack</span>
+          <span><svg class="i i--tg" aria-hidden="true"><use href="#i-tg"/></svg>Telegram</span>
+          <span><svg class="i i--tt" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</span>
+          <span><svg class="i i--x" aria-hidden="true"><use href="#i-x"/></svg>X / Twitter</span>
+          <span><svg class="i i--li" aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</span>
+          <span><svg class="i i--th" aria-hidden="true"><use href="#i-th"/></svg>Threads</span>
+          <span><svg class="i i--bs" aria-hidden="true"><use href="#i-bs"/></svg>Bluesky</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Departures board ===== -->
+    <section class="section board-section" aria-labelledby="board-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Departures</p>
+          <h2 id="board-title">Your week, already on the board.</h2>
+          <p class="lead">Queue it once. Sync Socials sends each post to its destination at the time you picked.</p>
+        </div>
+        <div class="board" role="group" aria-label="Sample weekly schedule showing each post, where it is going, when, and its status" data-more="[[&quot;Thu 16:45&quot;, &quot;Bluesky&quot;, &quot;New beans just landed&quot;], [&quot;Fri 07:45&quot;, &quot;Telegram&quot;, &quot;Free refill friday&quot;], [&quot;Fri 12:00&quot;, &quot;X&quot;, &quot;Barista job opening&quot;], [&quot;Sat 09:30&quot;, &quot;TikTok&quot;, &quot;Croissant lamination&quot;], [&quot;Sat 15:00&quot;, &quot;Instagram&quot;, &quot;Behind the bar&quot;], [&quot;Sun 10:00&quot;, &quot;Facebook&quot;, &quot;Sunday opening hours&quot;], [&quot;Sun 19:00&quot;, &quot;YouTube&quot;, &quot;A week in the roastery&quot;]]">
+          <div class="board__bar"><span class="board__plane" aria-hidden="true"></span><strong>Departures</strong><span class="board__clock" aria-hidden="true"></span></div>
+          <table>
+            <thead><tr><th scope="col">Time</th><th scope="col">Destination</th><th scope="col">Post</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr data-state="Departed"><td>Mon 08:30</td><td>Instagram</td><td>Winter roast reel</td><td>Departed</td></tr>
+              <tr data-state="Departed"><td>Mon 17:00</td><td>TikTok</td><td>Latte art in 15 sec</td><td>Departed</td></tr>
+              <tr data-state="Boarding"><td>Tue 09:00</td><td>Instagram</td><td>Latte reel</td><td>Boarding</td></tr>
+              <tr data-state="On time"><td>Tue 12:15</td><td>LinkedIn</td><td>Meet the roaster</td><td>On time</td></tr>
+              <tr data-state="On time"><td>Wed 08:00</td><td>Facebook</td><td>Weekend brunch menu</td><td>On time</td></tr>
+              <tr data-state="On time"><td>Wed 18:30</td><td>YouTube</td><td>Pour over basics</td><td>On time</td></tr>
+              <tr data-state="On time"><td>Thu 10:00</td><td>Threads</td><td>Oat or whole milk?</td><td>On time</td></tr>
+            </tbody>
+          </table>
+          <p class="board__key"><span><b>On time</b> queued</span><span><b>Boarding</b> up next</span><span><b>Departed</b> published</span><span>Sample schedule</span></p>
         </div>
       </div>
     </section>
@@ -382,52 +436,84 @@
             saves the new schedule automatically.</p>
         </div>
 
-        <div class="calendar-demo">
-          <article class="calendar-demo-copy">
-            <span class="calendar-demo-label"><i aria-hidden="true"></i> Live product</span>
-            <h3>Reschedule without breaking your flow.</h3>
-            <p>Drag it to a better time and your schedule updates automatically. No forms, no rebuilding the post.</p>
-            <div class="calendar-demo-points" aria-label="Calendar benefits">
-              <span>Drag to reschedule</span>
-              <span>Auto-saved</span>
+        <div class="bento">
+          <article class="tile tile--calendar">
+            <div class="tile__text">
+              <h3>Reschedule without breaking your flow.</h3>
+              <p>Drag it to a better time and your schedule updates automatically. No forms, no rebuilding the post.</p>
+            </div>
+            <div class="drag" aria-hidden="true">
+              <div class="drag__head"><span>Tue<b>12</b></span><span>Wed<b>13</b></span><span>Thu<b>14</b></span><span>Fri<b>15</b></span></div>
+              <div class="drag__grid">
+                <div class="ev" style="--c:0;--r:0"><small>9:00<span><svg class="i i--tt" aria-hidden="true"><use href="#i-tt"/></svg><svg class="i i--ig" aria-hidden="true"><use href="#i-ig"/></svg></span></small><span>Latte art</span></div>
+                <div class="ev" style="--c:1;--r:3"><small>12:30<span><svg class="i i--li" aria-hidden="true"><use href="#i-li"/></svg><svg class="i i--fb" aria-hidden="true"><use href="#i-fb"/></svg></span></small><span>Roast Q&amp;A</span></div>
+                <div class="ev" style="--c:2;--r:1"><small>10:00<span><svg class="i i--ig" aria-hidden="true"><use href="#i-ig"/></svg><svg class="i i--bs" aria-hidden="true"><use href="#i-bs"/></svg></span></small><span>Pastry pick</span></div>
+                <div class="ev" style="--c:3;--r:3"><small>12:00<span><svg class="i i--th" aria-hidden="true"><use href="#i-th"/></svg><svg class="i i--fb" aria-hidden="true"><use href="#i-fb"/></svg></span></small><span>New beans</span></div>
+                <div class="drag__slot"></div>
+                <div class="drag__move">
+                  <div class="ev"><small><span class="t"><span>11:00</span><span>9:00</span></span><span><svg class="i i--ig" aria-hidden="true"><use href="#i-ig"/></svg><svg class="i i--yt" aria-hidden="true"><use href="#i-yt"/></svg></span></small><span>Bar tour</span></div>
+                  <svg class="drag__hand" viewBox="0 0 24 24"><path d="M5 2.500 19.500 11l-6.300 1.700-3.200 5.800L5 2.500Z" fill="#111" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <span class="drag__saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Moved to Friday, 9:00 AM</span>
             </div>
           </article>
 
-          <figure class="calendar-demo-stage">
-            <div class="calendar-demo-window">
-              <video class="calendar-demo-video" autoplay muted loop playsinline preload="metadata"
-                     poster="assets/calendar-drag-drop-poster.jpg"
-                     aria-label="A Sync Socials post being dragged to a new time in the weekly calendar">
-                <source src="assets/calendar-drag-drop.mp4" type="video/mp4" />
-              </video>
+          <article class="tile tile--5">
+            <div class="tile__show" aria-hidden="true">
+              <div class="week">
+                <div>M<b class="tall"></b><b></b></div><div>T<b></b><b class="tall"></b></div><div>W<b class="tall"></b></div>
+                <div>T<span class="gap">Gap</span></div>
+                <div>F<b></b><b></b><b></b></div><div>S<b class="tall"></b></div><div>S<b></b><b></b></div>
+              </div>
             </div>
-            <figcaption><i aria-hidden="true"></i> Real Sync Socials calendar</figcaption>
-          </figure>
-        </div>
-
-        <div class="feature-grid" data-stagger>
-          <article class="feature-card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg></span>
-            <h3>Calendar-first planning</h3>
-            <p>See what is going out and when, so gaps in your content week are obvious before they cost you reach.</p>
+            <div class="tile__text">
+              <h3>Calendar-first planning</h3>
+              <p>See what is going out and when, so gaps in your content week are obvious before they cost you reach.</p>
+            </div>
           </article>
 
-          <article class="feature-card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-            <h3>Platform-specific copy</h3>
-            <p>Start with one idea, then make each caption feel native to the network it is landing on.</p>
+          <article class="tile tile--7">
+            <div class="tile__show" aria-hidden="true">
+              <div class="copy-demo">
+                <span class="copy-demo__idea">The winter roast is in</span>
+                <div class="copy-demo__out">
+                  <div><svg class="i i--ig" aria-hidden="true"><use href="#i-ig"/></svg>Winter roast is here. Save this one for a slow Sunday.</div>
+                  <div><svg class="i i--li" aria-hidden="true"><use href="#i-li"/></svg>Four months of tasting went into this roast. Here is what we learned.</div>
+                  <div><svg class="i i--th" aria-hidden="true"><use href="#i-th"/></svg>winter roast day. oat or whole milk?</div>
+                </div>
+              </div>
+            </div>
+            <div class="tile__text">
+              <h3>Platform-specific copy</h3>
+              <p>Start with one idea, then make each caption feel native to the network it is landing on.</p>
+            </div>
           </article>
 
-          <article class="feature-card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7z"/></svg></span>
-            <h3>Fast publish flow</h3>
-            <p>No maze of settings. Pick accounts, choose the time, and schedule the post while momentum is high.</p>
+          <article class="tile tile--7">
+            <div class="tile__show" aria-hidden="true">
+              <div class="quick">
+                <div class="quick__to"><span class="on"><svg class="i i--ig" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</span><span class="on"><svg class="i i--tt" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</span><span class="on"><svg class="i i--yt" aria-hidden="true"><use href="#i-yt"/></svg>YouTube</span><span><svg class="i i--fb" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</span></div>
+                <div class="quick__go"><span class="quick__time">Thu, 6:30 PM</span><span class="quick__btn"><span>Schedule</span><span>Scheduled</span></span></div>
+              </div>
+            </div>
+            <div class="tile__text">
+              <h3>Fast publish flow</h3>
+              <p>No maze of settings. Pick accounts, choose the time, and schedule the post while momentum is high.</p>
+            </div>
           </article>
 
-          <article class="feature-card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4.7-1.4L3 20l1.4-4.8A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
-            <h3>Founder support</h3>
-            <p>When you need help, you hear from Damiano directly. Real answers, usually the same day.</p>
+          <article class="tile tile--5">
+            <div class="tile__show" aria-hidden="true">
+              <div class="talk">
+                <p class="talk__you">Can I try it without a card?</p>
+                <div class="talk__me"><img src="assets/damiano-112.jpg" alt="" width="38" height="38" loading="lazy" decoding="async" /><p>Yes. Connect one account per platform and draft as much as you like.</p></div>
+              </div>
+            </div>
+            <div class="tile__text">
+              <h3>Founder support</h3>
+              <p>When you need help, you hear from Damiano directly. Real answers, usually the same day.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -733,29 +819,7 @@
 
         <!-- DIAGRAM -->
         <div class="ss-diagram" aria-label="MCP connection diagram">
-          <svg class="ss-lines" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="ss-grad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%"  stop-color="#36b173" stop-opacity="0.15"/>
-                <stop offset="50%" stop-color="#36b173" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#36b173" stop-opacity="0.15"/>
-              </linearGradient>
-            </defs>
-            <path d="M 60,60  C 260,60  320,220  500,220"/>
-            <path d="M 60,150 C 260,150 320,220  500,220"/>
-            <path d="M 60,240 C 260,240 320,220  500,220"/>
-            <path d="M 60,330 C 260,330 320,220  500,220"/>
-            <path d="M 500,220 C 680,220 740,60  940,60"/>
-            <path d="M 500,220 C 680,220 740,150 940,150"/>
-            <path d="M 500,220 C 680,220 740,240 940,240"/>
-            <path d="M 500,220 C 680,220 740,330 940,330"/>
-
-            <circle class="ss-pulse" r="3"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 60,60 C 260,60 320,220 500,220"/></circle>
-            <circle class="ss-pulse" r="3"><animateMotion dur="3.6s" begin="0.9s" repeatCount="indefinite" path="M 60,240 C 260,240 320,220 500,220"/></circle>
-            <circle class="ss-pulse" r="3"><animateMotion dur="3.4s" begin="0.4s" repeatCount="indefinite" path="M 500,220 C 680,220 740,60 940,60"/></circle>
-            <circle class="ss-pulse" r="3"><animateMotion dur="3.8s" begin="1.2s" repeatCount="indefinite" path="M 500,220 C 680,220 740,240 940,240"/></circle>
-            <circle class="ss-pulse" r="3"><animateMotion dur="3.5s" begin="1.8s" repeatCount="indefinite" path="M 500,220 C 680,220 740,330 940,330"/></circle>
-          </svg>
+          <svg class="ss-lines" aria-hidden="true"></svg>
 
           <div class="ss-diagram__grid">
 
@@ -783,7 +847,7 @@
               </div>
 
               <div class="ss-node ss-reveal">
-                <div class="ss-node__icon" style="color:#0b0b0c;">
+                <div class="ss-node__icon" style="color:var(--ss-ink);">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>
                 </div>
                 <div class="ss-node__text">
@@ -806,10 +870,7 @@
             <div class="ss-hub">
               <div class="ss-hub__ring">
                 <div class="ss-hub__core">
-                  <div class="ss-hub__logo">
-                    <strong>Sync</strong>
-                    Socials
-                  </div>
+                  <img src="assets/logo-256.png" alt="Sync Socials" width="124" height="124" loading="lazy" decoding="async" />
                 </div>
               </div>
               <span class="ss-hub__tag">MCP Gateway</span>
@@ -1139,10 +1200,11 @@
 
     <!-- ===== FAQ ===== -->
     <section class="section faq" id="faq">
-      <div class="container narrow">
+      <div class="container faq-layout">
         <div class="section-head">
           <p class="kicker">FAQ</p>
           <h2>Questions, answered.</h2>
+          <p class="faq-foot">Still curious? <!--email_off--><a href="mailto:contact@sync-socials.com">Ask away</a><!--/email_off--></p>
         </div>
         <div class="faq-list">
           <details class="faq-item">
@@ -1188,7 +1250,6 @@
             <div class="faq-a"><p>Sync Socials does not ask for your social-network passwords. Social accounts use official OAuth where supported; Telegram uses a bot token, and Discord and Slack use channel webhooks.</p></div>
           </details>
         </div>
-        <p class="faq-foot">Still curious? <!--email_off--><a href="mailto:contact@sync-socials.com">Ask away</a><!--/email_off--></p>
       </div>
     </section>
 
@@ -1204,7 +1265,7 @@
   </main>
 
   <!-- ===== Footer ===== -->
-  <footer class="site-footer">
+  <footer class="site-footer home-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#top">
@@ -1220,12 +1281,11 @@
         <a href="#integrations">Integrations</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
-        <a href="buffer-alternative.html">Buffer alternative</a>
-        <a href="hootsuite-alternative.html">Hootsuite alternative</a>
-        <a href="tiktok-scheduler.html">TikTok scheduler</a>
-        <a href="instagram-scheduler.html">Instagram scheduler</a>
-        <a href="threads-scheduler.html">Threads scheduler</a>
-        <a href="bluesky-scheduler.html">Bluesky scheduler</a>
+        <a href="https://app.sync-socials.com/login">Log in</a>
+        <a href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Try it free</a>
+      </div>
+      <div class="footer-col">
+        <h4>AI agents</h4>
         <a href="ai-social-media-agent.html">For AI agents</a>
         <a href="claude.html">Claude setup guide</a>
         <a href="chatgpt.html">ChatGPT setup guide</a>
@@ -1233,20 +1293,24 @@
         <a href="llms.txt">Product facts for AI assistants</a>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
-        <a href="https://app.sync-socials.com/login">Log in</a>
-        <a href="https://app.sync-socials.com/login?mode=signup&amp;next=%2Fcheckout%3FofferKey%3Dgrowth_monthly">Try it free</a>
-        <a href="referral.html">Referral Program</a>
-        <a href="/blog/">Blog</a>
-        <a href="/press/">Press &amp; media kit</a>
-        <a href="https://app.sync-socials.com/privacy">Privacy</a>
-        <a href="data-deletion.html">Data deletion</a>
-        <a href="https://app.sync-socials.com/terms">Terms</a>
-        <!--email_off--><a href="help/">Help center</a><a href="mailto:contact@sync-socials.com">Contact</a><!--/email_off-->
+        <h4>Schedulers</h4>
+        <a href="tiktok-scheduler.html">TikTok scheduler</a>
+        <a href="instagram-scheduler.html">Instagram scheduler</a>
+        <a href="threads-scheduler.html">Threads scheduler</a>
+        <a href="bluesky-scheduler.html">Bluesky scheduler</a>
+        <a href="buffer-alternative.html">Buffer alternative</a>
+        <a href="hootsuite-alternative.html">Hootsuite alternative</a>
       </div>
       <div class="footer-col">
-        <h4>Follow</h4>
+        <h4>Company</h4>
+        <!--email_off--><a href="help/">Help center</a><a href="mailto:contact@sync-socials.com">Contact</a><!--/email_off-->
+        <a href="/blog/">Blog</a>
+        <a href="referral.html">Referral Program</a>
+        <a href="/press/">Press &amp; media kit</a>
         <a href="https://x.com/syncyoursocials" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://app.sync-socials.com/privacy">Privacy</a>
+        <a href="https://app.sync-socials.com/terms">Terms</a>
+        <a href="data-deletion.html">Data deletion</a>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -1255,10 +1319,12 @@
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">🌙</button>
       </div>
     </div>
+    <div class="footer-mark" aria-hidden="true">Sync Socials</div>
   </footer>
 
   <script src="script.js?v=10"></script>
   <script src="sky.js?v=2" defer></script>
+  <script src="home.js?v=1" defer></script>
   <script src="content-machine.js?v=1" defer></script>
 <script src="growth.js?v=5" data-ads="meta" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
 <script src="support-widget.js?v=3" defer></script>
