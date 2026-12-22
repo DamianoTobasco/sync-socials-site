@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=25">
   <link rel="stylesheet" href="/sky.css?v=2">
-  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="demo.css?v=2">
   <script>
     try {
       const theme = localStorage.getItem('ss-theme')
@@ -105,9 +105,28 @@
           <p>All five posts appear in the Sync Socials calendar. The chat is illustrated, so your replies and approval prompts may vary.</p>
         </div>
       </details>
+      <section id="shorts" aria-labelledby="shorts-title">
+        <video controls muted playsinline preload="none" width="540" height="960" poster="/assets/demos/one-clip.jpg" aria-label="One iced latte clip with different captions on Reels, TikTok and Shorts. Silent, 12 seconds." aria-describedby="shorts-summary">
+          <source src="/assets/demos/one-clip.mp4" type="video/mp4">
+          <a href="/assets/demos/one-clip.mp4">Watch the vertical demo</a>
+        </video>
+        <div>
+          <p class="demo-kicker">12-second illustrated demo</p>
+          <h2 id="shorts-title">One clip, three ways to post it.</h2>
+          <p id="shorts-summary">Watch a café pour an iced latte. The video stays the same. The opening line changes for each audience, then you see a sample calendar.</p>
+          <ul>
+            <li><b>Reels</b> · Oat or whole milk?</li>
+            <li><b>TikTok</b> · Watch the first swirl.</li>
+            <li><b>Shorts</b> · How to pour an iced latte</li>
+          </ul>
+          <a class="btn btn-primary" href="/free-tools/post-preview/">Preview your own clip</a>
+          <p class="demo-note">No sign-in or upload needed.</p>
+        </div>
+      </section>
     </main>
     <footer>
       <a href="/chatgpt.html">ChatGPT setup guide</a>
+      <button type="button" data-analytics-privacy-link>Analytics privacy</button>
       <a href="/assets/demos/week-in-chatgpt.mp4" download="Sync-Socials-Chat-1080p.mp4">
         <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
         Download 1080p
@@ -116,5 +135,6 @@
   </div>
   <script src="demo.js"></script>
   <script src="/sky.js?v=2" defer></script>
+  <script src="/growth.js?v=tools-1" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
 </body>
 </html>

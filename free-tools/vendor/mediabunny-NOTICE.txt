@@ -1,0 +1,6 @@
+Mediabunny 1.66.8 by Vanilagy and contributors
+Distributed under Mozilla Public License 2.0. See mediabunny-LICENSE.txt.
+The unmodified npm bundle dist/bundles/mediabunny.min.mjs is served as mediabunny-1.66.8.min.js.
+Source, including the src directory and the original bundle, is available at
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz
+Bundle SHA-256 e3792bdb58f6ea8de3d74a30b380057661a7621447a54df21090a0b3c8da8d8b
