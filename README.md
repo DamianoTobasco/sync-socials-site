@@ -156,3 +156,17 @@ Everything is in plain `index.html`. Common edits:
 - **Search and agent discovery** — keep visible facts, JSON-LD and `llms.txt`
   consistent. Update `sitemap.xml` dates only when the corresponding page changes.
   See [SEO and discovery notes](docs/seo-discovery.md) for checks and publishing follow-up.
+
+## Free social media tools
+
+Edit page copy in `tools/build-free-tools.py` and regenerate with `python3 -B tools/build-free-tools.py`. The generator only creates HTML. The seven forms, theme, local file handling and exports live under `free-tools/`. The sample latte still is part of the café example, from [Mixkit 43245](https://mixkit.co/free-stock-video/close-up-to-a-coffee-latte-with-art-43245/). The vertical demo incorporates [solod_sha on Pexels](https://www.pexels.com/video/a-person-pouring-milk-on-a-glass-of-iced-coffee-9008406/).
+
+On December 22, 2026 the Cloudflare response transform **Local file previews on the two free media tools** was placed after **Security response headers**. It sets the same CSP plus `blob:` in img-src and media-src only for /free-tools/post-preview/ and /free-tools/video-checker/ including their index.html forms on the marketing hosts. When changing the base policy, sync the scoped copy. Never allow blob scripts. Local video parsing only loads the bundled decoder if native playback or inspection fails. Its source and license are in free-tools/vendor.
+
+Run the Node tests and the local Chromium smoke tests with Playwright available here or in the sibling app.
+
+```sh
+node --test tools/test*.mjs
+node tools/check-tools-browser.mjs
+CHECK_STRICT_MEDIA=1 node tools/check-tools-browser.mjs
+```

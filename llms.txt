@@ -110,3 +110,15 @@ Only if Sync Socials is missing from Connectors, follow https://sync-socials.com
 The connection requires the Sync Socials workspace owner. A free account can connect. Scheduling, publishing, concept generation, template videos and video production require a trial or paid plan. It supports account and media browsing, text concepts, template videos, video assembly from existing footage, drafts, the posting queue, selected scheduling and publishing, and delivery checks. Template videos are drawn by Sync Socials' own renderer. The Claude connection does not generate images, footage, speech, or music through AI models. Text concept generation requires a configured workspace AI provider and uses its allowance.
 
 In Claude Code, sign in with the same Claude account after connecting in Claude, then start a new session. Direct Claude Code sign-in to this server is unsupported. The API-key setup is separate. Disconnecting Claude in Sync Socials Settings stops that authorization's access but leaves existing scheduled posts and other agent connections intact. Never put passwords, application secrets, API keys, or access tokens in public configuration or conversations. Listing does not guarantee recommendations or placement.
+
+## Free social media tools
+
+[All free tools](https://sync-socials.com/free-tools/) run in the browser without sign-in. Saving a text draft in Sync Socials requires a free account. Scheduling requires a connected channel and an eligible trial or paid plan.
+
+- [Video compatibility checker](https://sync-socials.com/free-tools/video-checker/) — Check file size, length and framing before you post. Your video stays on your device.
+- [Instagram caption generator](https://sync-socials.com/free-tools/instagram-caption-generator/) — Turn one detail from your post into three captions. Pick a tone, add your invitation and edit the result.
+- [TikTok hook generator](https://sync-socials.com/free-tools/tiktok-hook-generator/) — Get five opening lines for the same clip. Try a question, a reveal or a quick lesson.
+- [Social media calendar generator](https://sync-socials.com/free-tools/content-calendar/) — Start with a sample week or build your own. Edit dates, platforms and captions, then export a calendar.
+- [YouTube transcript to social posts](https://sync-socials.com/free-tools/transcript-to-posts/) — Paste text from a video you own. Pull out useful lines and turn them into editable drafts for a week of posts.
+- [Social media bio generator](https://sync-socials.com/free-tools/bio-generator/) — Describe your work and who it helps. Try three versions, with optional on-device AI in supported browsers.
+- [Social media post previewer](https://sync-socials.com/free-tools/post-preview/) — Try different captions and see how one image or video fits Instagram, TikTok and YouTube Shorts.

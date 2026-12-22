@@ -112,3 +112,14 @@ test('no entry attribution without consent, after withdrawal, or under GPC or DN
     }
   }
 });
+
+test('tool and demo entry labels respect consent and omit private inputs', async () => {
+  for(const [path, label] of [['/free-tools/','tools'],['/demo/','demo'],...['post-preview','video-checker','bio-generator','transcript-to-posts','instagram-caption-generator','content-calendar','tiktok-hook-generator'].map(slug=>['/free-tools/'+slug+'/',slug])]){
+    const { first, visits }=await visit(path+'#private');
+    assert.equal((await visit(path+'?caption=private')).first.content,null);
+    assert.equal(first.content,'entry.'+label);
+    assert.doesNotMatch(JSON.stringify({ first, visits }), /private|caption=/);
+    assert.equal((await visit(path+'index.html')).first.content,'entry.'+label);
+    assert.equal((await visit(path,{consent:'denied'})).first,null);
+  }
+});

@@ -343,3 +343,12 @@
   .quick__btn span { opacity: 0; } .quick__btn span + span { opacity: 1; }
   .drag__move .t span + span, .drag__hand { opacity: 0; }
 }
+
+/* The board is an example. Send edits to the local calendar. */
+.hero-agents {color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.hero-agents:hover{color:var(--accent-ink)}
+.board-try{text-align:center;margin:clamp(32px,5vw,60px) auto 0;max-width:610px}
+.board-try h3{font:670 clamp(23px,3vw,32px)/1.18 var(--display);letter-spacing:-.04em}
+.board-try p{margin:12px auto 18px;color:var(--muted);max-width:490px}
+.board-try .hero-cta{margin:0 0 16px}
+.board-try>.hero-agents{font-size:14px}
