@@ -7,6 +7,7 @@ step, no dependencies. Hosted free on GitHub Pages, fronted by Cloudflare.
 index.html      → the whole page
 styles.css      → all styling (light + dark, brand: ivory + green)
 script.js       → mobile menu, billing toggle, FAQ, theme toggle, scroll reveal
+referral.js     → partner credit on signup, independent of optional analytics
 sky.js, sky.css → the animated sky behind every page (clouds, airliner, birds, night)
 content-machine.js → the Content Studio section: mode switch and the live template preview
 content-machine-engine.js → generated: the app's template drawing code (see Editing content)
@@ -156,6 +157,24 @@ Everything is in plain `index.html`. Common edits:
 - **Search and agent discovery** — keep visible facts, JSON-LD and `llms.txt`
   consistent. Update `sitemap.xml` dates only when the corresponding page changes.
   See [SEO and discovery notes](docs/seo-discovery.md) for checks and publishing follow-up.
+
+## Partner links
+
+Use a partner's existing code with `?ref=CODE` on the homepage, demo, guides
+or free tools. The site also accepts `via` and `ref_code`. Codes use 1–40
+letters, digits, hyphens or underscores. The app verifies eligibility at signup.
+
+Keep `/referral.js` before `script.js` and `free-tools/free.js` so the pricing
+toggle and editor get their tagged destinations. The script makes no requests.
+It remembers the code in local storage and sets the app's existing first-party
+`ss_ref` cookie on our HTTPS marketing hosts. A ChatGPT or Claude connection can
+then return in the same browser without sending the code to the assistant.
+Changing browsers or blocking cookies can interrupt that path. The demo has a
+direct signup option and preserves the code through the post preview even when
+storage is unavailable. **Copy link** still shares the canonical public demo.
+
+Run `node tools/check-referral-browser.mjs` with Playwright installed to check
+the handoffs in Chromium. All traffic is intercepted locally.
 
 ## Free social media tools
 

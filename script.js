@@ -98,48 +98,6 @@ if (marqueeTrack) {
   window.addEventListener('resize', fillMarquee);
 }
 
-// ---- Referral capture ----
-// Reads ?ref=CODE (also accepts ?via / ?ref_code), remembers it, and threads it
-// into every CTA so the app can attribute commission whenever the visitor joins.
-const REF_KEY = 'ss_ref';
-(function captureRef() {
-  const p = new URLSearchParams(location.search);
-  const incoming = (p.get('ref') || p.get('via') || p.get('ref_code') || '').trim();
-  if (incoming) {
-    localStorage.setItem(REF_KEY, incoming);
-  }
-})();
-function getRef() {
-  const code = localStorage.getItem(REF_KEY);
-  return code || null;
-}
-function withParam(url, key, value) {
-  if (!value) return url;
-  try {
-    const parsed = new URL(url, window.location.href);
-    parsed.searchParams.set(key, value);
-    return parsed.toString();
-  } catch (err) {
-    return url + (url.indexOf('?') > -1 ? '&' : '?') + key + '=' + encodeURIComponent(value);
-  }
-}
-function withRef(url) {
-  const ref = getRef();
-  if (!ref) return url;
-  if (/app\.sync-socials\.com/.test(url)) return withParam(url, 'ref', ref);
-  return url;
-}
-function applyReferralToLinks() {
-  const ref = getRef();
-  if (!ref) return;
-  document.querySelectorAll('a[href]').forEach((a) => {
-    const href = a.getAttribute('href');
-    if (/app\.sync-socials\.com/.test(href) && href.indexOf('ref=') === -1) {
-      a.setAttribute('href', withParam(href, 'ref', ref));
-    }
-  });
-}
-
 // ---- Pricing billing toggle (also swaps the Stripe checkout link) ----
 const opts = document.querySelectorAll('.bt-opt');
 // Every amount, note and checkout link that carries both cadences follows the toggle.
@@ -148,7 +106,7 @@ function setPlan(plan) { // monthly | yearly
   planSwappers.forEach((el) => {
     const value = el.dataset[plan];
     if (!value) return;
-    if (el.tagName === 'A') el.setAttribute('href', withRef(value));
+    if (el.tagName === 'A') el.setAttribute('href', value);
     else el.textContent = value;
   });
 }
@@ -158,7 +116,6 @@ opts.forEach(opt => opt.addEventListener('click', () => {
   setPlan(opt.dataset.plan);
 }));
 setPlan('monthly');
-applyReferralToLinks();
 
 // ---- FAQ: keep one open at a time ----
 const faqItems = document.querySelectorAll('.faq-item');

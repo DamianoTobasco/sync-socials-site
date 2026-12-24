@@ -117,25 +117,7 @@
       </div>
     </div>
   </main>
-<script>
-  // Preserve partner attribution on this page, which does not load the full site UI script.
-  (() => {
-    const params = new URLSearchParams(location.search);
-    let ref = (params.get('ref') || params.get('via') || params.get('ref_code') || '').trim();
-    try {
-      if (ref) localStorage.setItem('ss_ref', ref);
-      else ref = localStorage.getItem('ss_ref') || '';
-    } catch { /* Navigation still works when browser storage is unavailable. */ }
-    if (!ref) return;
-    document.querySelectorAll('a[href]').forEach((anchor) => {
-      const url = new URL(anchor.href, location.href);
-      if (url.hostname === 'app.sync-socials.com' && !url.searchParams.has('ref')) {
-        url.searchParams.set('ref', ref);
-        anchor.href = url.toString();
-      }
-    });
-  })();
-</script>
+<script src="/referral.js?v=1"></script>
 <script src="sky.js?v=2" defer></script>
 <script src="growth.js?v=5" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
 <script src="support-widget.js?v=3" defer></script>
