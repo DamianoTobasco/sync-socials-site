@@ -1,13 +1,9 @@
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
-  const params = new URLSearchParams(location.search);
   const root = document.documentElement;
   const theme = byId('theme');
-  let ref = params.get('ref') || params.get('via') || params.get('ref_code');
   try {
-    if (ref && /^[a-zA-Z0-9_-]{1,100}$/.test(ref)) localStorage.setItem('ss_ref', ref);
-    ref = ref || localStorage.getItem('ss_ref');
     if (localStorage.getItem('ss-theme') === 'dark') root.dataset.theme = 'dark';
   } catch {}
   theme.onclick = () => {
@@ -15,8 +11,6 @@
     try { localStorage.setItem('ss-theme', root.dataset.theme); } catch {}
   };
   const editor = new URL(document.querySelector('[data-editor]').href);
-  if (ref && /^[a-zA-Z0-9_-]{1,100}$/.test(ref)) editor.searchParams.set('ref', ref);
-  document.querySelectorAll('[data-editor]').forEach(a => { a.href = editor.href; });
   if (!byId('work')) return;
   const mode = byId('work').dataset.tool;
   const form = byId('controls'), results = byId('results');

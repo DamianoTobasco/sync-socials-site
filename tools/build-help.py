@@ -14,7 +14,7 @@ SITE = "https://sync-socials.com"
 APP = "https://app.sync-socials.com"
 LASTMOD = "2026-10-16"
 STYLES_VERSION = 25
-SCRIPT_VERSION = 9
+SCRIPT_VERSION = 11
 GROWTH_VERSION = 5
 SKY_VERSION = 2
 WIDGET_VERSION = 3
@@ -158,6 +158,7 @@ FOOTER = f"""  <footer class="site-footer">
     </div>
     <div class="container footer-bottom"><span>© <span id="year">2026</span> Sync Socials, operated by Evolve AI LLC. All rights reserved.</span><div class="theme-toggle-wrap"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">🌙</button></div></div>
   </footer>
+  <script src="/referral.js?v=1"></script>
   <script src="/script.js?v={SCRIPT_VERSION}"></script>
   <script src="/sky.js?v={SKY_VERSION}" defer></script>
 <script src="/growth.js?v={GROWTH_VERSION}" data-ads="meta" data-endpoint="{APP}/api/growth" defer></script>

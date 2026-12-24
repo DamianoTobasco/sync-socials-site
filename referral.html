@@ -486,6 +486,7 @@
     </div>
   </footer>
 
+  <script src="/referral.js?v=1"></script>
   <script>
     // ---- Year ----
     var yearEl = document.getElementById('year');
@@ -533,24 +534,6 @@
         syncIcon();
       });
     });
-
-    // ---- Referral capture (mirror of homepage) ----
-    var REF_KEY = 'ss_ref';
-    (function captureRef() {
-      var p = new URLSearchParams(location.search);
-      var incoming = (p.get('ref') || p.get('via') || p.get('ref_code') || '').trim();
-      if (incoming) localStorage.setItem(REF_KEY, incoming);
-    })();
-    (function applyReferralToLinks() {
-      var ref = localStorage.getItem(REF_KEY);
-      if (!ref) return;
-      document.querySelectorAll('a[href]').forEach(function (a) {
-        var href = a.getAttribute('href');
-        if (/app\.sync-socials\.com/.test(href) && href.indexOf('ref=') === -1) {
-          a.setAttribute('href', href + (href.indexOf('?') > -1 ? '&' : '?') + 'ref=' + encodeURIComponent(ref));
-        }
-      });
-    })();
 
     // ---- Reveal on scroll ----
     var revealEls = document.querySelectorAll('.section, .rf-stats');
