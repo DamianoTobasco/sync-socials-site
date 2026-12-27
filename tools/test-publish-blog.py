@@ -81,7 +81,8 @@ class PublishTests(unittest.TestCase):
         index=output[b.BLOG/'index.html']
         for slug in ['sample',*b.STARTERS]:
             self.assertIn('href="/blog/'+slug+'/"',index)
-        self.assertIn('https://ynteractive.com/content/',index)
+        for lesson in ('cafe-claude-draft-holiday-hours', 'real-estate-open-house-post'):
+            self.assertIn(f'href="https://ynteractive.com/content/sync-socials-{lesson}"', index)
         self.assertFalse((self.folder/'index.html').exists())
 
     def test_duplicate_broken_link_and_missing_example(self):

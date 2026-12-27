@@ -233,7 +233,7 @@ def build(slug, day):
     home = once(home,index_ld[0],ld(journal))
     home = re.sub('class="landing (cafe|guide)"','class="landing guide"',home)
     home = re.sub(r'growth\.js\?v=blog-[a-z0-9-]+','growth.js?v=blog-'+slug,home)
-    # The two evergreen lesson and demo cards follow the archive.
+    # Preserve the interactive lessons and demo that follow the archive.
     first = home.index('      <header class="panorama">')
     last = home.index('        <a href="https://ynteractive.com/',home.index('<div class="selection">'))
     cards = []
