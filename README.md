@@ -6,7 +6,9 @@ step, no dependencies. Hosted free on GitHub Pages, fronted by Cloudflare.
 ```
 index.html      → the whole page
 styles.css      → all styling (light + dark, brand: ivory + green)
-script.js       → mobile menu, billing toggle, FAQ, theme toggle, scroll reveal
+script.js       → mobile menu, billing toggle, FAQ, scroll reveal
+theme.js        → site-wide theme preference and fallback buttons
+eclipse.js, eclipse.css → draggable day/night switch shared with the dashboard
 referral.js     → partner credit on signup, independent of optional analytics
 sky.js, sky.css → the animated sky behind every page (clouds, airliner, birds, night)
 content-machine.js → the Content Studio section: mode switch and the live template preview
@@ -178,7 +180,7 @@ the handoffs in Chromium. All traffic is intercepted locally.
 
 ## Free social media tools
 
-Edit page copy in `tools/build-free-tools.py` and regenerate with `python3 -B tools/build-free-tools.py`. The generator only creates HTML. The seven forms, theme, local file handling and exports live under `free-tools/`. The sample latte still is part of the café example, from [Mixkit 43245](https://mixkit.co/free-stock-video/close-up-to-a-coffee-latte-with-art-43245/). The vertical demo incorporates [solod_sha on Pexels](https://www.pexels.com/video/a-person-pouring-milk-on-a-glass-of-iced-coffee-9008406/).
+Edit page copy in `tools/build-free-tools.py` and regenerate with `python3 -B tools/build-free-tools.py`. The generator only creates HTML. The seven forms, local file handling and exports live under `free-tools/`. The sample latte still is part of the café example, from [Mixkit 43245](https://mixkit.co/free-stock-video/close-up-to-a-coffee-latte-with-art-43245/). The vertical demo incorporates [solod_sha on Pexels](https://www.pexels.com/video/a-person-pouring-milk-on-a-glass-of-iced-coffee-9008406/).
 
 On December 22, 2026 the Cloudflare response transform **Local file previews on the two free media tools** was placed after **Security response headers**. It sets the same CSP plus `blob:` in img-src and media-src only for /free-tools/post-preview/ and /free-tools/video-checker/ including their index.html forms on the marketing hosts. When changing the base policy, sync the scoped copy. Never allow blob scripts. Local video parsing only loads the bundled decoder if native playback or inspection fails. Its source and license are in free-tools/vendor.
 

@@ -37,7 +37,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="/eclipse.css?v=1">
+  <link rel="modulepreload" href="/eclipse.js?v=1">
+  <script defer src="/theme.js?v=1"></script>
   <link rel="stylesheet" href="sky.css?v=2" />
   <script type="application/ld+json">
   {
@@ -510,28 +513,6 @@
       a.addEventListener('click', function () {
         toggle.setAttribute('aria-expanded', 'false');
         menu.hidden = true;
-      });
-    });
-
-    // ---- Theme toggle (persisted, shared with homepage) ----
-    var root = document.documentElement;
-    var themeButtons = document.querySelectorAll('[data-theme-toggle]');
-    var stored = localStorage.getItem('ss-theme');
-    if (stored) root.setAttribute('data-theme', stored);
-    var syncIcon = function () {
-      var dark = root.getAttribute('data-theme') === 'dark';
-      themeButtons.forEach(function (button) {
-        button.textContent = dark ? '☀️' : '🌙';
-        button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      });
-    };
-    syncIcon();
-    themeButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        localStorage.setItem('ss-theme', next);
-        syncIcon();
       });
     });
 

@@ -1,15 +1,6 @@
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
-  const root = document.documentElement;
-  const theme = byId('theme');
-  try {
-    if (localStorage.getItem('ss-theme') === 'dark') root.dataset.theme = 'dark';
-  } catch {}
-  theme.onclick = () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('ss-theme', root.dataset.theme); } catch {}
-  };
   const editor = new URL(document.querySelector('[data-editor]').href);
   if (!byId('work')) return;
   const mode = byId('work').dataset.tool;

@@ -13,8 +13,8 @@ import sys
 SITE = "https://sync-socials.com"
 APP = "https://app.sync-socials.com"
 LASTMOD = "2026-10-16"
-STYLES_VERSION = 25
-SCRIPT_VERSION = 11
+STYLES_VERSION = 26
+SCRIPT_VERSION = 12
 GROWTH_VERSION = 5
 SKY_VERSION = 2
 WIDGET_VERSION = 3
@@ -107,6 +107,9 @@ def head(slug, title, description, *, breadcrumb=None, meta_title=None, meta_des
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v={STYLES_VERSION}" />
+  <link rel="stylesheet" href="/eclipse.css?v=1">
+  <link rel="modulepreload" href="/eclipse.js?v=1">
+  <script defer src="/theme.js?v=1"></script>
   <link rel="stylesheet" href="/sky.css?v={SKY_VERSION}" />
   <script type="application/ld+json">
   {json.dumps(graph, indent=2)}

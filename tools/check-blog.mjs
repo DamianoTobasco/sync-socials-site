@@ -44,6 +44,7 @@ function checkLinks(links) {
 }
 
 async function checkDocument(page, canonical, article) {
+  await page.locator('.nav .eclipse-toggle[role=switch]').waitFor();
   const { links, share } = await page.evaluate(async ({ canonical, article }) => {
     const check = (ok, detail) => { if (!ok) throw Error(detail); };
     const all = selector => [...document.querySelectorAll(selector)];
@@ -73,12 +74,21 @@ async function checkDocument(page, canonical, article) {
     check(cover && cover.naturalWidth >= 1200 && cover.naturalHeight >= 630, 'Missing or undersized cover');
     await document.fonts.ready;
     check(document.documentElement.scrollWidth <= innerWidth + 1, 'Page scrolls horizontally');
+    const toggle = document.querySelector('.nav .eclipse-toggle');
+    check(toggle.getAttribute('aria-checked') === String(document.documentElement.dataset.theme === 'dark'),
+      'Incorrect theme switch state');
+    // The decorative glow extends beyond the control. Measure text and control boxes
+    // separately, after checking page overflow above with the glow visible.
+    const glow = toggle.querySelector('canvas.eclipse-sky');
+    check(glow?.offsetWidth >= toggle.offsetWidth, 'Missing eclipse');
+    glow.hidden = true;
     for (const el of all('h1,h2,h3,p,blockquote,nav,button,.actions')) {
       const rect = el.getBoundingClientRect();
       if (!rect.width) continue;
       check(rect.left >= -1 && rect.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 2,
         'Overflow in ' + el.outerHTML.slice(0, 100));
     }
+    glow.hidden = false;
     return { links: all('a[href]').map(a => a.href), share: share.src };
   }, { canonical, article });
   checkLinks(links);

@@ -937,7 +937,18 @@ div.nav::before {
 .theme-toggle:hover::before { transform: rotate(-18deg); }
 :root { --toggle-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.7 14.4A8.9 8.9 0 0 1 9.6 3.3a.7.7 0 0 0-.9-.9 10 10 0 1 0 12.9 12.9.7.7 0 0 0-.9-.9Z'/%3E%3C/svg%3E"); }
 [data-theme="dark"] { --toggle-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.2' fill='%23000'/%3E%3Cpath d='M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7'/%3E%3C/svg%3E"); }
+/* Leave space for the wider switch on the busiest navigation bars. */
 .nav-theme-toggle { margin-right: 2px; }
+.theme-toggle-wrap { flex: none; }
+@media (min-width: 901px) {
+  div.nav { gap: 14px; }
+  .nav-links { margin-left: 0; }
+  .nav-links a { padding-inline: 7px; }
+  .nav-actions .btn { padding-inline: 15px; }
+}
+@media (max-width: 360px) {
+  div.nav { padding-inline: 16px; gap: 8px; }
+}
 .compact-theme-toggle { display: none; }
 
 /* ---------- Reveal on scroll ---------- */
@@ -945,12 +956,13 @@ div.nav::before {
 .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
-/* A nav with six or more links (home, comparison pages) needs about 1080px,
-   so below the 1180px container it would run off the screen. Between the
-   phone breakpoint and 1180px, fold its section links into the menu button
-   and keep the theme toggle, Log in and Try it free in the bar. Shorter navs
-   fit and keep their links. Without :has() the full row shows as before. */
-@media (min-width: 901px) and (max-width: 1159px) {
+/* Keep the switch and CTAs visible when links move into the menu. */
+@media (min-width: 901px) and (max-width: 1000px) {
+  div.nav .nav-links { display: none; }
+  div.nav .nav-toggle { display: flex; margin-left: 0; }
+  .site-header .mobile-menu .btn { display: none; }
+}
+@media (min-width: 1001px) and (max-width: 1159px) {
   .nav:has(.nav-links > :nth-child(6)) .nav-links { display: none; }
   .nav:has(.nav-links > :nth-child(6)) .nav-toggle { display: flex; margin-left: 0; }
   .site-header:has(.nav-links > :nth-child(6)) .mobile-menu .btn { display: none; }

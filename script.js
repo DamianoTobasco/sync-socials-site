@@ -123,28 +123,6 @@ faqItems.forEach(item => item.addEventListener('toggle', () => {
   if (item.open) faqItems.forEach(o => { if (o !== item) o.open = false; });
 }));
 
-// ---- Theme toggle (persisted) ----
-const root = document.documentElement;
-const themeButtons = document.querySelectorAll('[data-theme-toggle]');
-const stored = localStorage.getItem('ss-theme');
-if (stored) root.setAttribute('data-theme', stored);
-const syncIcon = () => {
-  const dark = root.getAttribute('data-theme') === 'dark';
-  themeButtons.forEach((button) => {
-    button.textContent = dark ? '☀️' : '🌙';
-    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  });
-};
-syncIcon();
-themeButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('ss-theme', next);
-    syncIcon();
-  });
-});
-
 // ---- Reveal on scroll ----
 // Only small pieces (the hero shot and price cards) fade in. Whole sections
 // stay visible so a fast scroll never lands on a blank page.

@@ -32,6 +32,8 @@
 .nav { height: 100%; gap: clamp(16px,2.1vw,34px); font-size: 14px; font-weight: 570; }
 .brand { font-size: 19px; letter-spacing: -.045em; }
 .journal { margin-right: auto; border-left: 1px solid var(--rule); padding-left: 19px; margin-left: calc(19px - clamp(16px,2.1vw,34px)); font-size: 16px; color: var(--link); }
+/* Keep the solar glow inside the page when the switch is last in the bar. */
+.nav .eclipse-toggle { overflow: clip; overflow-clip-margin: 14px; }
 .theme-toggle { background: transparent; color: inherit; border-color: var(--rule); }
 .guides { position: relative; }
 .guides summary, .menu a, .watch, .go, .external, .copy-link { display: inline-flex; align-items: center; gap: 8px; }
@@ -207,12 +209,14 @@ a.menu-help { justify-content: space-between; padding-inline: 17px; }
   .onward .arrow, .watch-story .arrow { display: none; }
   .onward { margin-top: 40px; padding-top: 36px; }
 }
+@media (max-width: 640px) {
+  .nav .watch { display: none; }
+}
 @media (max-width: 610px) {
   .nav { gap: 14px; }
   .brand { font-size: 16px; gap: 7px; }
   .brand-badge { width: 28px; height: 28px; }
   .journal { font-size: 14px; margin-left: -3px; padding-left: 11px; }
-  .nav .watch { display: none; }
   .guides { position: static; }
   .menu { right: var(--gutter); width: min(355px,100% - 2 * var(--gutter)); }
   .theme-toggle { width: 34px; height: 34px; }
@@ -240,8 +244,10 @@ a.menu-help { justify-content: space-between; padding-inline: 17px; }
   .post-info { gap: 7px; }
   .post-info .feature { font-size: 10px; }
 }
+@media (max-width: 390px) {
+  .nav .brand-name { display: none; }
+}
 @media (max-width: 353px) {
-  .brand-name { display: none; }
   .post-info { font-size: 12px; }
   .post-info > * { gap: 4px; white-space: nowrap; }
   .post-info .clock { display: none; }

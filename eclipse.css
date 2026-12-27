@@ -1,0 +1,156 @@
+/* Shared visual geometry for the lunar theme switch. */
+:where(.eclipse-toggle) {
+  display: inline-flex;
+}
+.eclipse-toggle {
+  --size: 36px;
+  --night: 0;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  vertical-align: middle;
+  width: calc(var(--size) * 19 / 9);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  flex: none;
+  border-radius: 999px;
+  background: transparent;
+  appearance: none;
+  overflow: visible;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-size: var(--size);
+  outline-offset: 4px;
+}
+[data-theme="dark"] .eclipse-toggle {
+  --night: 1;
+}
+.eclipse-toggle:focus-visible {
+  outline: 2px solid #2683cf;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .eclipse-toggle .eclipse-sky {
+    transition: filter 180ms ease;
+  }
+  .eclipse-toggle:hover .eclipse-sky {
+    filter: brightness(1.06);
+  }
+  .eclipse-toggle:active .eclipse-sky {
+    filter: brightness(1.13);
+  }
+}
+[data-theme="dark"] .eclipse-toggle:focus-visible {
+  outline-color: #87c6ff;
+}
+.eclipse-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+.eclipse-toggle > * {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.eclipse-recess {
+  opacity: clamp(0, calc((1 - var(--night)) * 5), 1);
+  background: linear-gradient(112deg, #cbced3 0%, #e7e6e4 26%, #fff7e5 67%, #fffdf8);
+  box-shadow:
+    inset 0.021em 0.043em 0.045em #18192259,
+    inset 0.014em 0.09em 0.18em #31271a35,
+    inset -0.02em -0.047em 0.036em #fffefaec,
+    0 0.015em 0.029em #ffffffe6,
+    0 0 0 0.008em #6c665131;
+}
+.eclipse-shade {
+  background: linear-gradient(135deg, #06090d 0%, #0b1018 48%, #11151c);
+  box-shadow:
+    inset 0.03em 0.045em 0.065em #000a,
+    inset 0 -0.012em 0.02em #6878983d,
+    0 0.013em 0.03em #fff1,
+    0 0 0 0.01em #313c50;
+  opacity: var(--night);
+}
+.eclipse-toggle > .eclipse-sky {
+  left: -50%;
+  top: -100%;
+  width: 200%;
+  height: 300%;
+  max-width: none;
+  border-radius: 0;
+}
+.eclipse-dust {
+  position: fixed;
+  z-index: 2147483646;
+  pointer-events: none;
+  user-select: none;
+  max-width: none;
+  contain: strict;
+}
+@media (max-width: 700px) {
+  .eclipse-toggle {
+    --size: 30px;
+  }
+}
+@media (forced-colors: active) {
+  .eclipse-toggle {
+    outline: 1px solid ButtonText;
+  }
+  .eclipse-toggle > * {
+    forced-color-adjust: none;
+  }
+}
+
+/* During the crossfade the moving moon and its trails remain live, above both skies. */
+
+html.eclipse-fade::view-transition {
+  pointer-events: none;
+}
+html.eclipse-fade::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: eclipse-out 0.52s cubic-bezier(0.3, 0, 0.34, 1) both;
+}
+html.eclipse-fade::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+  z-index: -1;
+}
+html.eclipse-fade::view-transition-group(*) {
+  animation: none;
+}
+html.eclipse-fade::view-transition-group(eclipse-sparks) {
+  z-index: 5;
+}
+html.eclipse-fade::view-transition-new(eclipse-sparks),
+html.eclipse-fade::view-transition-new(eclipse-switch) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+html.eclipse-fade::view-transition-old(eclipse-sparks),
+html.eclipse-fade::view-transition-old(eclipse-switch) {
+  animation: none;
+  opacity: 0;
+}
+@keyframes eclipse-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.eclipse-toggle.eclipse-basic {
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-size: 18px;
+}
+.eclipse-basic::after {
+  content: "☀";
+}
+.eclipse-basic[aria-checked="true"]::after {
+  content: "☾";
+}

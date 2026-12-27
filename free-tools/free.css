@@ -5,8 +5,8 @@
 .ft-head .container{height:100%;justify-content:space-between}
 .ft-head nav,.ft-foot,.ft-actions{font-size:14px;font-weight:600}
 .ft-head a:not(.btn):hover,.ft-foot a:hover,.ft-kicker:hover,.ft-end a:not(.btn):hover{text-decoration:underline}
-.ft-head button,.ft-foot button{background:none;border:0;color:inherit;cursor:pointer;font:inherit}
-.ft-head button{font-size:23px;line-height:1;width:36px;height:36px}
+.ft-head button:not(.eclipse-toggle),.ft-foot button{background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+.ft-head button:not(.eclipse-toggle){font-size:23px;line-height:1;width:36px;height:36px}
 .ft-sky.hero{padding:128px 0 110px;overflow:hidden}
 .ft-sky .hero-inner{z-index:2;text-align:center}
 .ft-kicker,.ft-more{font-size:12px;text-transform:uppercase;font-weight:720;letter-spacing:.1em}
