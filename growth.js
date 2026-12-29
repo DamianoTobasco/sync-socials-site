@@ -54,6 +54,8 @@
     ['/blog/chatgpt-linkedin-week/index.html', 'entry.blog.chatgpt-linkedin-week'],
     ['/blog/claude-holiday-hours/', 'entry.blog.claude-holiday-hours'],
     ['/blog/claude-holiday-hours/index.html', 'entry.blog.claude-holiday-hours'],
+    ['/blog/threads-bluesky-captions/', 'entry.blog.threads-bluesky-captions'],
+    ['/blog/threads-bluesky-captions/index.html', 'entry.blog.threads-bluesky-captions'],
     // END BLOG ENTRIES
     ['/help/', 'entry.help'],
     ['/help/index.html', 'entry.help'],
