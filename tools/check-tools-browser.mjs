@@ -9,7 +9,16 @@ import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url);
 const {chromium}=require(require.resolve('playwright',{paths:[process.cwd(),fileURLToPath(new URL('../../social-posting-saas/',import.meta.url))]}));
 const fallbackMode=!!process.env.CHECK_STRICT_MEDIA;
-const srv=spawn('python3',['-u','-m','http.server','0','--bind','127.0.0.1'],{cwd:new URL('../',import.meta.url),stdio:['ignore','pipe','ignore']});
+// Chromium can request more assets at once than the five pending connections
+// older Python servers accept. A dropped script makes the page look broken.
+const srv=spawn('python3',['-u','-c',`
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+class LocalServer(ThreadingHTTPServer):
+    request_queue_size = 64
+with LocalServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server:
+    print(f'port {server.server_port}')
+    server.serve_forever()
+`],{cwd:new URL('../',import.meta.url),stdio:['ignore','pipe','ignore']});
 let browser;
 try{
   const origin='http://127.0.0.1:'+String((await once(srv.stdout,'data'))[0]).match(/port (\d+)/)[1];
