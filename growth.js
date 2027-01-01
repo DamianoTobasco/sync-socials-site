@@ -11,7 +11,13 @@
   const suffix = '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '') + (shared ? '; Domain=sync-socials.com' : '');
   function read(name) { try { const raw = document.cookie.split(';').map(v => v.trim()).find(v => v.startsWith(name + '=')); return raw ? decodeURIComponent(raw.slice(name.length + 1)) : null; } catch { return null; } }
   function write(name, value, seconds) { document.cookie = name + '=' + encodeURIComponent(value) + '; Max-Age=' + seconds + suffix; }
-  function clear() { [acquisitionKey, visitKey].forEach(k => { write(k, '', 0); document.cookie = k + '=; Max-Age=0; Path=/; SameSite=Lax'; }); }
+  function clear() {
+    // A browser that blocks cleanup must still let visitors withdraw advertising consent.
+    for (const key of [acquisitionKey, visitKey]) {
+      try { write(key, '', 0); } catch { /* Shared cookies blocked. */ }
+      try { document.cookie = key + '=; Max-Age=0; Path=/; SameSite=Lax'; } catch { /* Host cookies blocked. */ }
+    }
+  }
   function label(v) { return typeof v === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_. -]{0,79}$/.test(v.trim()) ? v.trim() : null; }
   // Use fixed public content labels for untagged entrances. Never copy a URL
   // into a cookie or report. Omit deletion, account and unknown routes.

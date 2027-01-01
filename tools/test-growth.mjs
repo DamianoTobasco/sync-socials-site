@@ -128,6 +128,7 @@ const siteScript = readFileSync(new URL('../script.js', import.meta.url), 'utf8'
 const adsKey = 'ss_meta_consent';
 
 function pixelPage({ saved, persistence, privacy = {}, search = '' } = {}) {
+  const appended = [], attempts = [], requests = [];
   const shared = new Map(), host = new Map(), writes = [], scripts = [];
   if (saved) shared.set(adsKey, saved);
   const timers = new Map(), listeners = new Map(), labels = new Map();
@@ -145,7 +146,7 @@ function pixelPage({ saved, persistence, privacy = {}, search = '' } = {}) {
     };
   }
   const document = {
-    body: element(), createElement: element, querySelectorAll: () => [],
+    body: { ...element(), append(...nodes) { appended.push(...nodes); } }, createElement: element, querySelectorAll: () => [],
     getElementById: id => id === 'year' ? element() : null,
     querySelector: selector => ['.site-header', '.nav-toggle', '.mobile-menu', 'script[src*="growth.js"][data-ads="meta"]'].includes(selector) ? element() : null,
     getElementsByTagName: () => [{ parentNode: { insertBefore(node) { scripts.push(node); } } }],
@@ -154,6 +155,8 @@ function pixelPage({ saved, persistence, privacy = {}, search = '' } = {}) {
       return [...shared, ...host].map(([key, value]) => key + '=' + value).join('; ');
     },
     set cookie(raw) {
+      attempts.push(raw);
+      if (persistence === 'blocked') throw new Error('Storage blocked');
       const [key, value] = raw.split(';')[0].split('=');
       if (key === adsKey && persistence === 'ignored') return;
       if (key === adsKey && persistence === 'throws') throw new Error('Consent write blocked');
@@ -166,7 +169,7 @@ function pixelPage({ saved, persistence, privacy = {}, search = '' } = {}) {
   const context = {
     window, document, location: new URL('https://www.sync-socials.com/' + search), navigator: privacy,
     URL, URLSearchParams, CustomEvent, setTimeout: window.setTimeout, clearTimeout: window.clearTimeout,
-    async fetch() { return { ok: false }; },
+    async fetch(url) { requests.push(url); return { ok: false }; },
   };
   runInNewContext(siteScript, context);
   runInNewContext(script, context);
@@ -176,7 +179,7 @@ function pixelPage({ saved, persistence, privacy = {}, search = '' } = {}) {
     return labels;
   }
   return {
-    shared, host, writes, scripts, timers, openSettings,
+    shared, host, writes, scripts, timers, openSettings, appended, attempts, requests, labels,
     loadPixel() { scripts[0].onload?.(); },
     commands: () => Array.from(window.fbq?.queue || [], args => Array.from(args)),
     choose(caption) {
@@ -185,6 +188,24 @@ function pixelPage({ saved, persistence, privacy = {}, search = '' } = {}) {
     attributionTimer: () => [...timers.keys()].find(callback => timers.get(callback) === 1200),
   };
 }
+
+
+test('privacy signals and blocked storage still allow advertising withdrawal', () => {
+  for (const privacy of [{ globalPrivacyControl: true }, { doNotTrack: '1' }]) {
+    const page = pixelPage({ saved: 'granted', privacy, persistence: 'blocked' });
+    const button = page.appended.find(node => node.textContent === 'Cookie preferences');
+    assert.ok(button);
+    button.click();
+    page.labels.get('Decline advertising cookies').click();
+    assert.deepEqual(page.commands().at(-1), ['consent', 'revoke']);
+    for (const name of ['ss_growth_acquisition', 'ss_growth_day']) {
+      const clears = page.attempts.filter(raw => raw.startsWith(name + '=; Max-Age=0;'));
+      assert.equal(clears.length, 2);
+      assert.equal(clears.filter(raw => raw.includes('Domain=sync-socials.com')).length, 1);
+    }
+    assert.deepEqual(page.requests, []);
+  }
+});
 
 test('the support widget can find the advertising panel by its privacy label', () => {
   assert.equal(pixelPage().openSettings().get('Site analytics privacy')?.tag, 'aside');
