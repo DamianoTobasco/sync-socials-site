@@ -186,7 +186,8 @@ def build(slug, day):
     head = head.replace(escape(old['headline']),escape(title)).replace(escape(old['description']),escape(post['description']))
     head = re.sub(r'image:alt" content="[^"]*"',lambda _: 'image:alt" content="'+escape(post['alt'])+'"',head)
     head += '</head>'+once(frame, 'class="reader filming"','class="reader guide"')
-    head = head.replace('growth.js?v=blog-1','growth.js?v=blog-'+slug)
+    growth_url = 'growth.js?v=blog-2'
+    head = once(head,growth_url,growth_url+'-'+slug)
     back, arrow, clock = [icon(template, k) for k in ('back','arrow','clock')]
     meta = f'<span>{topic}</span><span>{clock}{count} min read</span>'
     related = post['related']
@@ -232,7 +233,7 @@ def build(slug, day):
     journal['blogPost'].insert(0,{k:data[k] for k in ('@type','headline','url','description','image','datePublished','author')})
     home = once(home,index_ld[0],ld(journal))
     home = re.sub('class="landing (cafe|guide)"','class="landing guide"',home)
-    home = re.sub(r'growth\.js\?v=blog-[a-z0-9-]+','growth.js?v=blog-'+slug,home)
+    home = re.sub(r'growth\.js\?v=blog-[a-z0-9-]+',growth_url+'-'+slug,home)
     # Preserve the interactive lessons and demo that follow the archive.
     first = home.index('      <header class="panorama">')
     last = home.index('        <a href="https://ynteractive.com/',home.index('<div class="selection">'))

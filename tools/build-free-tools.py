@@ -55,7 +55,7 @@ def page(slug):
 <script type="application/ld+json">{json.dumps(meta,ensure_ascii=False)}</script>
 <script src="/referral.js?v=1" defer></script>
 <script src="/free-tools/free.js?v=3" defer></script><script src="/sky.js?v=2" defer></script>
-<script src="/growth.js?v=tools-1" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
+<script src="/growth.js?v=tools-2" data-endpoint="https://app.sync-socials.com/api/growth" defer></script>
 </head><body class="has-sky-hero">
 <header class="ft-head"><div class="container"><a class="brand" href="/"><img class="brand-badge" src="/assets/logo-256.png" alt="" width="34" height="34"><span class="brand-name">Sync Socials</span></a>
 <nav aria-label="Tools"><a href="/free-tools/">All tools</a><a href="/demo/">Demo</a><button id="theme" type="button" aria-label="Toggle dark mode">◐</button><a href="{editor}" class="btn btn-primary" data-editor>Start free</a></nav></div></header>
