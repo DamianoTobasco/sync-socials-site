@@ -4,56 +4,82 @@
 const META_PIXEL_ID = '1029711589414216';
 const META_CONSENT_COOKIE = 'ss_meta_consent';
 const META_COOKIE_MAX_AGE = 180 * 24 * 60 * 60;
+const META_COOKIE_DOMAIN = location.hostname === 'sync-socials.com' || location.hostname.endsWith('.sync-socials.com')
+  ? '; domain=sync-socials.com' : '';
+let metaWithdrawn = false;
+let metaSyncTimer;
 
 function readBrowserCookie(name) {
-  const prefix = name + '=';
-  const item = document.cookie.split(';').map(part => part.trim()).find(part => part.startsWith(prefix));
-  return item ? decodeURIComponent(item.slice(prefix.length)) : null;
+  try {
+    const prefix = name + '=';
+    const item = document.cookie.split(';').map(part => part.trim()).find(part => part.startsWith(prefix));
+    return item ? decodeURIComponent(item.slice(prefix.length)) : null;
+  } catch { return null; }
 }
 
-function setSharedMetaCookie(name, value) {
-  const sharedDomain = location.hostname === 'sync-socials.com' || location.hostname.endsWith('.sync-socials.com');
-  document.cookie = name + '=' + encodeURIComponent(value) + '; path=/; max-age=' + META_COOKIE_MAX_AGE +
-    '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '') +
-    (sharedDomain ? '; domain=sync-socials.com' : '');
+function writeMetaCookie(name, value, maxAge = META_COOKIE_MAX_AGE, domain = META_COOKIE_DOMAIN) {
+  try {
+    document.cookie = name + '=' + encodeURIComponent(value) + '; path=/; max-age=' + maxAge +
+      '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '') + domain;
+  } catch { /* Storage may be blocked independently for each scope. */ }
+}
+
+function clearMetaAttributionCookies() {
+  for (const name of ['ss_fbp', 'ss_fbc']) {
+    writeMetaCookie(name, '', 0);
+    if (META_COOKIE_DOMAIN) writeMetaCookie(name, '', 0, '');
+  }
+}
+
+function hasMetaConsent() {
+  return !metaWithdrawn && readBrowserCookie(META_CONSENT_COOKIE) === 'granted';
 }
 
 function syncMetaAttributionCookies() {
+  if (!hasMetaConsent()) return;
   const fbp = readBrowserCookie('_fbp');
   const fbc = readBrowserCookie('_fbc');
-  if (fbp) setSharedMetaCookie('ss_fbp', fbp);
-  if (fbc) setSharedMetaCookie('ss_fbc', fbc);
+  if (fbp) writeMetaCookie('ss_fbp', fbp);
+  if (fbc) writeMetaCookie('ss_fbc', fbc);
 
   const fbclid = new URLSearchParams(location.search).get('fbclid');
-  if (fbclid && !fbc) setSharedMetaCookie('ss_fbc', 'fb.1.' + Date.now() + '.' + fbclid.slice(0, 300));
+  if (fbclid && !fbc) writeMetaCookie('ss_fbc', 'fb.1.' + Date.now() + '.' + fbclid.slice(0, 300));
 }
 
 function loadMetaPixel() {
-  if (window.fbq) return;
+  if (window.fbq || !hasMetaConsent()) return;
   (function(f,b,e,v,n,t,s) {
     if (f.fbq) return;
     n = f.fbq = function() { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
     if (!f._fbq) f._fbq = n;
     n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
     t = b.createElement(e); t.async = true; t.src = v;
+    // A queued PageView could run before a later revocation when the SDK loads.
+    t.onload = () => {
+      t.onload = null;
+      if (hasMetaConsent()) window.fbq('track', 'PageView');
+    };
     s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
   })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
   window.fbq('init', META_PIXEL_ID);
-  window.fbq('track', 'PageView');
   syncMetaAttributionCookies();
-  window.setTimeout(syncMetaAttributionCookies, 1200);
+  metaSyncTimer = window.setTimeout(syncMetaAttributionCookies, 1200);
 }
 
 function initMetaMeasurement() {
-  if (readBrowserCookie(META_CONSENT_COOKIE) === 'granted') {
-    loadMetaPixel();
-    return;
-  }
   // growth.js asks for this choice in its single optional-cookie panel and
   // announces the decision, so this page never shows a second pop-up.
   window.addEventListener('syncsocials:ads-consent', event => {
-    if (event.detail === 'granted') loadMetaPixel();
+    if (event.detail === 'denied') {
+      // Even if persistence fails, only a new page can reactivate measurement.
+      metaWithdrawn = true;
+      window.clearTimeout(metaSyncTimer);
+      clearMetaAttributionCookies();
+      if (window.fbq) window.fbq('consent', 'revoke');
+    } else if (event.detail === 'granted') loadMetaPixel();
   });
+  if (readBrowserCookie(META_CONSENT_COOKIE) === 'denied') clearMetaAttributionCookies();
+  else loadMetaPixel();
 }
 
 initMetaMeasurement();

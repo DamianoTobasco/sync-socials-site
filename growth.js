@@ -120,7 +120,11 @@
       text: 'Advertising: Meta cookies that measure signups from our ads.',
       noun: 'advertising cookies',
       current: () => read(adsKey),
-      decide(value) { write(adsKey, value, 180 * 86400); window.dispatchEvent(new CustomEvent('syncsocials:ads-consent', { detail: value })); },
+      decide(value) {
+        try { write(adsKey, value, 180 * 86400); }
+        catch { if (value !== 'denied') return; } // Refusal still applies to this page.
+        window.dispatchEvent(new CustomEvent('syncsocials:ads-consent', { detail: value }));
+      },
     },
   };
   let panel, restorePadding = null;
@@ -179,30 +183,43 @@
     else {
       try { const r = await fetch(endpoint + '/config', { credentials: 'omit', cache: 'no-store' }); analyticsEnabled = r.ok && (await r.json()).enabled === true; } catch { analyticsEnabled = false; }
     }
-    if (analyticsEnabled) {
+    if (analyticsEnabled || (adsDeclared && !protectedPath())) {
       // A page can offer its own link (for example in a footer) instead of the floating button.
       const pageLink = document.querySelector('[data-analytics-privacy-link]');
-      if (pageLink) { pageLink.hidden = false; pageLink.addEventListener('click', settings); }
-      else { const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Analytics privacy'; button.setAttribute('aria-label', 'Change site analytics consent'); button.style.cssText = 'position:fixed;z-index:9998;left:16px;bottom:16px;padding:7px 12px;border:1px solid #74967e;border-radius:18px;background:#14221a;color:#f4f3ed;font:12px system-ui;cursor:pointer'; button.addEventListener('click', settings); document.body.append(button); }
+      const button = pageLink || document.createElement('button');
+      if (adsDeclared) button.textContent = 'Cookie preferences';
+      button.addEventListener('click', settings);
+      if (pageLink) pageLink.hidden = false;
+      else {
+        button.type = 'button';
+        if (!adsDeclared) { button.textContent = 'Analytics privacy'; button.setAttribute('aria-label', 'Change site analytics consent'); }
+        button.style.cssText = 'position:fixed;z-index:9998;left:16px;bottom:16px;padding:7px 12px;border:1px solid #74967e;border-radius:18px;background:#14221a;color:#f4f3ed;font:12px system-ui;cursor:pointer';
+        document.body.append(button);
+      }
+    }
+    if (analyticsEnabled) {
       const analyticsChoice = read(consentKey);
       if (analyticsChoice === 'granted') void record(); else if (analyticsChoice || protectedPath()) clear();
     }
-    const pending = [];
-    if (analyticsEnabled && !read(consentKey) && !protectedPath()) pending.push('analytics');
-    if (adsDeclared && !read(adsKey)) pending.push('ads');
     // Hold the first prompt until the visitor has started reading (a real
     // scroll) or a few seconds have passed, so the first paint is never a stack
     // of overlays competing with the page's own headline and button.
-    openWhenSettled(pending);
+    openWhenSettled();
   }
-  function openWhenSettled(rows) {
-    if (rows.length === 0) return;
+  function pendingChoices() {
+    const pending = [];
+    if (analyticsEnabled && !read(consentKey) && !protectedPath()) pending.push('analytics');
+    if (adsDeclared && !read(adsKey)) pending.push('ads');
+    return pending;
+  }
+  function openWhenSettled() {
+    if (pendingChoices().length === 0) return;
     let done = false, timer = 0;
     const onScroll = () => { if ((window.scrollY || document.documentElement.scrollTop || 0) > 120) go(); };
     function go() {
       if (done) return; done = true;
       clearTimeout(timer); window.removeEventListener('scroll', onScroll);
-      open(rows);
+      open(pendingChoices());
     }
     timer = setTimeout(go, 3000);
     window.addEventListener('scroll', onScroll, { passive: true });
