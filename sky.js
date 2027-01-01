@@ -231,13 +231,28 @@
     return el;
   }
 
-  function spritesFor(name) {
-    if (!spriteCache[name]) {
-      var list = [];
-      for (var i = 0; i < SPRITE_COUNT; i++) list.push(buildCloud(131 + i * 37, PALETTES[name].cloud));
-      spriteCache[name] = list;
+  function spritesFor(name, count) {
+    var list = spriteCache[name] || (spriteCache[name] = []);
+    while (list.length < (count || SPRITE_COUNT)) {
+      list.push(buildCloud(131 + list.length * 37, PALETTES[name].cloud));
     }
-    return spriteCache[name];
+    return list;
+  }
+
+  /* Prepare the shared night palette one cloud per frame on approach.
+     Give the last sprite a frame to rasterize before drawing it. */
+  var nightPending = false;
+  function warmNight() {
+    var count = spriteCache.ink ? spriteCache.ink.length : 0;
+    if (count < SPRITE_COUNT) {
+      spritesFor('ink', count + 1);
+      requestAnimationFrame(warmNight);
+      return;
+    }
+    nightPending = false;
+    if (reduce) scenes.forEach(function (s) {
+      if (s.kind === 'night' && s.W) s.draw();
+    });
   }
 
   /* ---------- Shared input ---------- */
@@ -838,6 +853,12 @@
 
   S.draw = function () {
     var s = this, n = s.clouds.length;
+    /* A direct jump can beat the warmup. Paint the moon and stars now,
+       or wait for the complete still when motion is off. */
+    if (s.kind === 'night' && nightPending) {
+      if (reduce) return;
+      n = 0;
+    }
     s.ctx.clearRect(0, 0, s.W, s.H);
     if (s.pal.night) { s.drawStars(); s.drawMeteor(); }
     if (s.cfg.orb) s.drawOrb();
@@ -862,6 +883,7 @@
 
   S.resize = function () {
     var s = this;
+    if (!s.inView && !s.W) return;
     var w = Math.round(s.canvas.clientWidth), h = Math.round(s.canvas.clientHeight);
     if (!w || !h) return;
     var widthChanged = Math.abs(w - s.W) > 2;
@@ -1017,13 +1039,32 @@
     }) : null;
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
-        for (var j = 0; j < scenes.length; j++) if (scenes[j].canvas === entries[i].target) scenes[j].inView = entries[i].isIntersecting;
+        for (var j = 0; j < scenes.length; j++) {
+          var scene = scenes[j];
+          if (scene.canvas !== entries[i].target) continue;
+          scene.inView = entries[i].isIntersecting;
+          if (scene.inView && !scene.W) scene.resize();
+        }
       }
       wake();
     }, { rootMargin: '80px 0px' }) : null;
 
+    var approach = io && new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      approach.disconnect();
+      warmNight();
+    }, { rootMargin: '1600px 0px' });
+
     scenes.forEach(function (s) {
-      s.resize();
+      /* Let the visibility observer size the dark panels on first entry.
+         The hero, ambient sky and pages without observers still paint now. */
+      if (io && (s.kind === 'night' || s.kind === 'stars')) {
+        s.inView = false;
+        if (s.kind === 'night') {
+          nightPending = true;
+          approach.observe(s.canvas);
+        }
+      } else s.resize();
       if (ro) ro.observe(s.canvas);
       if (io && !s.cfg.fixed) io.observe(s.canvas);
     });
@@ -1054,7 +1095,10 @@
     var onMotionChange = function () {
       reduce = motionQuery.matches;
       sleep();
-      scenes.forEach(function (s) { if (reduce) s.still(); else s.layout(); });
+      scenes.forEach(function (s) {
+        if (!s.W) return;
+        if (reduce) s.still(); else s.layout();
+      });
       wake();
     };
     if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
